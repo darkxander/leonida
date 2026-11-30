@@ -14,6 +14,8 @@
   var tipsData = D.tips || {};
   var themes = tipsData.themes || [];
   var cheats = tipsData.cheats || [];
+  var controls = D.controls || {};
+  var ctlGroups = controls.groups || [];
 
   var app = document.getElementById('app');
 
@@ -123,7 +125,8 @@
     mapOff: {},
     mapSel: null,
     eggCat: 'all', eggStatus: 'all', eggQ: '',
-    tipTheme: 'all', tipConf: 'all', tipQ: ''
+    tipTheme: 'all', tipConf: 'all', tipQ: '',
+    ctlGroup: 'all', ctlHidden: false, ctlQ: '', pad: 'ps5'
   };
 
   /* ---------- Accueil ---------- */
@@ -142,13 +145,14 @@
     app.innerHTML =
       '<section class="hero">' +
       '<h1>Tout ce qu’il faut savoir pour <span>profiter de Leonida</span></h1>' +
-      '<p class="lead">Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, sur Reddit, YouTube, TikTok, Instagram et Facebook.</p>' +
+      '<p class="lead">Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, la presse et ce qui circule sur TikTok, Reddit et YouTube.</p>' +
       '<div class="stats">' +
-      stat(countSettings(), 'réglages') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
+      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
       stat(eggs.length, 'easter eggs') + stat(countTips(), 'astuces') +
       '</div></section>' +
       '<div class="grid c3">' +
       nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
+      nav('manette', '🎮', 'Manette', 'Toutes les commandes PS5 et Xbox par situation, et les raccourcis peu connus.') +
       nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
       nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
       nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
@@ -241,12 +245,15 @@
   }
 
   /* ---------- Carte ---------- */
-  var S = 10; // la grille 0-100 des données devient 0-1000 dans le SVG
+  // La grille 0-100 des données devient un cadre 674 x 1000 centré dans un SVG 1000 x 1000
+  var RATIO = (geo.gridReference || {}).aspectRatioWidthOverHeight || 0.674;
+  function PX(x) { return 500 + (x - 50) * 10 * RATIO; }
+  function PY(y) { return y * 10; }
   var PALETTE = ['#ff4fa3', '#2fe0c8', '#ffd166', '#5aa9ff', '#c084fc', '#fb923c', '#4ade80', '#f87171', '#93c5fd', '#f0abfc'];
   var view = { k: 1, x: 0, y: 0 };
   var mapEls = null;
 
-  function pts(poly) { return poly.map(function (p) { return (p[0] * S) + ',' + (p[1] * S); }).join(' '); }
+  function pts(poly) { return poly.map(function (p) { return PX(p[0]).toFixed(1) + ',' + PY(p[1]).toFixed(1); }).join(' '); }
   function validPoly(p) { return Array.isArray(p) && p.length >= 3 && p.every(function (q) { return Array.isArray(q) && num(q[0]) && num(q[1]); }); }
 
   function renderMap(sub) {
@@ -259,30 +266,39 @@
 
     var lands = geo.land || [];
     if (validPoly(lands)) lands = [lands];
+    lands = lands.concat(geo.islands || []);
+    var islets = (geo.regions || []).filter(function (r) { return num(r.x) && num(r.y) && r.type !== 'water' && r.type !== 'region'; }).concat(markers);
     var regions = (geo.regions || []).filter(function (r) { return num(r.x) && num(r.y); });
     var svg = '<svg id="map" viewBox="0 0 1000 1000" role="application" aria-label="Carte schématique de Leonida"><g id="vp">' +
+      islets.map(function (m) { return '<circle class="islet" cx="' + PX(m.x).toFixed(1) + '" cy="' + PY(m.y).toFixed(1) + '" r="9"/>'; }).join('') +
       lands.filter(validPoly).map(function (l) { return '<polygon class="land" points="' + pts(l) + '"/>'; }).join('') +
+      islets.map(function (m) { return '<circle class="islet in" cx="' + PX(m.x).toFixed(1) + '" cy="' + PY(m.y).toFixed(1) + '" r="7.5"/>'; }).join('') +
       regions.map(function (r, i) {
         if (!validPoly(r.polygon) || r.type === 'water') return '';
         var col = PALETTE[i % PALETTE.length];
         return '<polygon class="region" fill="' + col + '" stroke="' + col + '" points="' + pts(r.polygon) + '"><title>' + esc(r.name) + '</title></polygon>';
       }).join('') +
       regions.map(function (r) {
-        if (r.type !== 'water' || !validPoly(r.polygon)) return '';
-        return '<polygon fill="#0a2540" stroke="#e8d9a8" stroke-width="1.5" points="' + pts(r.polygon) + '"/>';
+        if (r.type !== 'water') return '';
+        if (validPoly(r.polygon)) return '<polygon class="lake" points="' + pts(r.polygon) + '"/>';
+        return /lake/i.test(r.name) ? '<ellipse class="lake" cx="' + PX(r.x) + '" cy="' + PY(r.y) + '" rx="16" ry="11"/>' : '';
+      }).join('') +
+      (geo.rivers || []).map(function (r) {
+        if (!Array.isArray(r.points) || r.points.length < 2) return '';
+        return '<polyline class="river" points="' + pts(r.points) + '"><title>' + esc(r.name) + '</title></polyline>';
       }).join('') +
       (geo.roads || []).map(function (r) {
         if (!Array.isArray(r.points) || r.points.length < 2) return '';
         return '<polyline class="road" points="' + pts(r.points) + '"><title>' + esc(r.name) + '</title></polyline>';
       }).join('') +
       regions.map(function (r) {
-        var small = r.type === 'district' || r.type === 'landmark';
-        return '<g class="lb" data-x="' + r.x * S + '" data-y="' + r.y * S + '" data-small="' + (small ? 1 : 0) + '">' +
+        var small = r.type === 'district' || r.type === 'landmark' || (r.type === 'city' && !validPoly(r.polygon)) || (r.type === 'water' && /lake|swamp|sound|bay$/i.test(r.name));
+        return '<g class="lb" data-x="' + PX(r.x) + '" data-y="' + PY(r.y) + '" data-small="' + (small ? 1 : 0) + '">' +
           '<text class="rlabel' + (small ? ' small' : '') + (r.type === 'water' ? ' water' : '') + '">' + esc(r.name) + '</text></g>';
       }).join('') +
       markers.map(function (m) {
         var c = cat(m.kind);
-        return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + m.x * S + '" data-y="' + m.y * S + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
+        return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + PX(m.x) + '" data-y="' + PY(m.y) + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
           '<circle r="11" fill="' + c[1] + '"/><text>' + c[2] + '</text><title>' + esc(m.name) + '</title></g>';
       }).join('') +
       '</g></svg>';
@@ -321,7 +337,7 @@
 
     function apply() {
       vp.setAttribute('transform', 'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
-      var inv = 1 / view.k, linv = 1 / Math.pow(view.k, 0.75);
+      var inv = Math.min(1, 0.5 + 0.17 * view.k) / view.k, linv = 1 / Math.pow(view.k, 0.75);
       mapEls.mks.forEach(function (g) {
         g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + inv + ')');
       });
@@ -344,8 +360,8 @@
     }
     function focus(m, k) {
       view.k = Math.max(view.k, k || 3.5);
-      view.x = 500 - m.x * S * view.k;
-      view.y = 500 - m.y * S * view.k;
+      view.x = 500 - PX(m.x) * view.k;
+      view.y = 500 - PY(m.y) * view.k;
       apply();
     }
     mapEls.apply = apply; mapEls.focus = focus;
@@ -534,7 +550,7 @@
       pill('all', 'Toute fiabilité', null, state.tipConf) + pill('ok', 'Vérifiées', null, state.tipConf) + pill('mid', 'À confirmer', null, state.tipConf) + pill('bad', 'Intox', null, state.tipConf) +
       '</div><input class="filter-input" id="tipq" type="search" placeholder="Filtrer…" aria-label="Filtrer les astuces" value="' + esc(state.tipQ) + '"></div>' +
       '<div id="tiplist"></div>' +
-      (cheats.length ? '<h2 class="section-title">Codes de triche</h2><div class="card table-wrap"><table><thead><tr><th>Nom</th><th>Code</th><th>Effet</th><th>Sources</th></tr></thead><tbody>' +
+      (cheats.length ? '<h2 class="section-title">Codes de triche</h2>' + (tipsData.cheats_notes ? '<p class="note">' + esc(tipsData.cheats_notes) + '</p>' : '') + '<div class="card table-wrap"><table><thead><tr><th>Nom</th><th>Code</th><th>Effet</th><th>Sources</th></tr></thead><tbody>' +
         cheats.map(function (c) { return '<tr><td>' + esc(c.name) + '</td><td><code>' + esc(c.code) + '</code></td><td>' + esc(c.effect) + '</td><td>' + srcLinks(c.sources) + '</td></tr>'; }).join('') +
         '</tbody></table></div>' : '') +
       (online && online.status ? '<h2 class="section-title">GTA Online</h2><div class="card"><p>' + esc(online.status) + '</p><div class="meta">' + srcLinks(online.sources) + '</div></div>' : '');
@@ -556,6 +572,62 @@
     list();
   }
 
+  /* ---------- Manette ---------- */
+  try { if (localStorage.getItem('leonida-pad') === 'xbox') state.pad = 'xbox'; } catch (e) { /* stockage indisponible */ }
+  var PSYM = { croix: ['✕', '#7aa7ff'], rond: ['○', '#ff7a8a'], 'carré': ['□', '#f0a6e0'], triangle: ['△', '#5fe0b0'] };
+  var XSYM = { a: '#6bd66b', b: '#ff6b6b', x: '#5aa9ff', y: '#ffd166' };
+  function keys(str) {
+    if (!str) return '<span class="why">—</span>';
+    return String(str).split(/(\s\+\s|\s(?:ou|puis)\s|\s\/\s|,\s)/).map(function (tok, i) {
+      if (i % 2) return '<span class="ksep">' + esc(tok.trim()) + '</span>';
+      var m = tok.match(/^(.*?)(\s*\(.*\))?$/), name = (m[1] || '').trim(), mod = m[2] || '';
+      if (!name) return esc(tok);
+      var low = name.toLowerCase(), ps = PSYM[low], style = '';
+      if (ps) { name = ps[0] + ' ' + name; style = ' style="border-color:' + ps[1] + ';color:' + ps[1] + '"'; }
+      else if (XSYM[low]) style = ' style="border-color:' + XSYM[low] + ';color:' + XSYM[low] + '"';
+      return '<kbd' + style + '>' + esc(name) + '</kbd>' + (mod ? '<span class="kmod">' + esc(mod) + '</span>' : '');
+    }).join('');
+  }
+  function countControls() { return ctlGroups.reduce(function (n, g) { return n + (g.controls || []).length; }, 0); }
+  function renderControls(sub) {
+    if (sub && (sub === 'all' || ctlGroups.some(function (g) { return g.id === sub; }))) state.ctlGroup = sub;
+    if (!ctlGroups.length) { app.innerHTML = '<h1>Commandes et raccourcis manette</h1><p class="empty">Cette page est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
+    app.innerHTML =
+      '<h1>Commandes et raccourcis manette</h1>' +
+      '<p class="lead">' + esc(controls.intro || 'Toutes les commandes par situation, avec les raccourcis peu connus.') + '</p>' +
+      '<div class="toolbar"><div class="pills" id="pad" style="margin:0">' + pill('ps5', 'PS5 (DualSense)', null, state.pad) + pill('xbox', 'Xbox', null, state.pad) + '</div>' +
+      '<label class="chk"><input type="checkbox" id="ctlhidden"' + (state.ctlHidden ? ' checked' : '') + '> Raccourcis peu connus seulement</label>' +
+      '<input class="filter-input" id="ctlq" type="search" placeholder="Filtrer une action…" aria-label="Filtrer les commandes" value="' + esc(state.ctlQ) + '"></div>' +
+      '<div class="pills" id="ctlgroups">' + pill('all', 'Tout', countControls(), state.ctlGroup) + ctlGroups.map(function (g) {
+        return pill(g.id, g.title, (g.controls || []).length, state.ctlGroup);
+      }).join('') + '</div>' +
+      '<div id="ctllist"></div>' +
+      ((controls.schemes || []).length ? '<h2 class="section-title">Schémas de commandes</h2><div class="grid c2">' + controls.schemes.map(function (s) {
+        return '<div class="card"><h3>' + esc(s.name) + '</h3><p class="why">' + esc(s.description) + '</p></div>';
+      }).join('') + '</div>' : '');
+    function list() {
+      var q = norm(state.ctlQ), html = '';
+      ctlGroups.forEach(function (g) {
+        if (state.ctlGroup !== 'all' && g.id !== state.ctlGroup) return;
+        var l = (g.controls || []).filter(function (c) {
+          return (!state.ctlHidden || c.hidden) && (!q || norm([c.action, c.note, c.ps5, c.xbox].join(' ')).indexOf(q) >= 0);
+        });
+        if (!l.length) return;
+        html += '<h2 class="section-title">' + esc(g.title) + '</h2><div class="card table-wrap"><table class="ctl"><thead><tr><th>Action</th><th>' +
+          (state.pad === 'ps5' ? 'PS5' : 'Xbox') + '</th><th>Précisions</th></tr></thead><tbody>' + l.map(function (c) {
+            return '<tr><td><b>' + esc(c.action) + '</b>' + (c.hidden ? ' <span class="badge b-info">Peu connu</span>' : '') + '</td><td class="keys">' + keys(c[state.pad]) + '</td><td class="why">' +
+              esc(c.note || '') + '<div class="meta" style="margin-top:4px">' + (c.confidence && c.confidence !== 'high' ? confBadge(c.confidence) : '') + srcLinks(c.sources) + '</div></td></tr>';
+          }).join('') + '</tbody></table></div>';
+      });
+      document.getElementById('ctllist').innerHTML = html || '<p class="empty">Aucun résultat.</p>';
+    }
+    bindPills('pad', function (v) { state.pad = v; try { localStorage.setItem('leonida-pad', v); } catch (e) { /* stockage indisponible */ } list(); });
+    bindPills('ctlgroups', function (v) { state.ctlGroup = v; list(); });
+    document.getElementById('ctlhidden').addEventListener('change', function (e) { e.stopPropagation(); state.ctlHidden = e.target.checked; list(); });
+    document.getElementById('ctlq').addEventListener('input', function (e) { state.ctlQ = e.target.value; list(); });
+    list();
+  }
+
   /* ---------- Sources ---------- */
   function renderSources() {
     var hosts = {};
@@ -572,6 +644,7 @@
     eggs.forEach(function (p) { add(p.sources); });
     themes.forEach(function (t) { (t.tips || []).forEach(function (x) { add(x.sources); }); });
     cheats.forEach(function (p) { add(p.sources); });
+    ctlGroups.forEach(function (g) { (g.controls || []).forEach(function (c) { add(c.sources); }); });
     if (tipsData.online) add(tipsData.online.sources);
     var names = Object.keys(hosts).sort();
     app.innerHTML =
@@ -607,6 +680,9 @@
   themes.forEach(function (th) {
     (th.tips || []).forEach(function (t) { index.push({ t: t.title || t.text, s: 'Astuce · ' + th.title, h: '#/astuces/' + th.id, x: norm([t.title, t.text, t.why].join(' ')) }); });
   });
+  ctlGroups.forEach(function (g) {
+    (g.controls || []).forEach(function (c) { index.push({ t: c.action, s: 'Manette · ' + g.title + ' · ' + (c.ps5 || '') + ' / ' + (c.xbox || ''), h: '#/manette/' + g.id, x: norm([c.action, c.note].join(' ')) }); });
+  });
   cheats.forEach(function (c) { index.push({ t: c.name, s: 'Code de triche · ' + c.effect, h: '#/astuces', x: norm(c.name + ' ' + c.effect) }); });
 
   var qInput = document.getElementById('q'), resBox = document.getElementById('results');
@@ -625,7 +701,7 @@
   });
 
   /* ---------- Navigation ---------- */
-  var ROUTES = { accueil: renderHome, reglages: renderSettings, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
   var current = null;
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
