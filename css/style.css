@@ -236,3 +236,6 @@ kbd { display: inline-block; padding: 2px 9px; border-radius: 7px; border: 1px s
 .mk:focus-visible circle { stroke: var(--yellow); stroke-width: 4.5; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+select.filter-input { padding: 7px 12px; }
+.egg h3 small { font-weight: 500; font-size: .8rem; }

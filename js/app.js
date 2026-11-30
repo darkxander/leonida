@@ -16,6 +16,8 @@
   var cheats = tipsData.cheats || [];
   var controls = D.controls || {};
   var ctlGroups = controls.groups || [];
+  var vehData = D.vehicles || {}, vehicles = vehData.vehicles || [];
+  var wpnData = D.weapons || {}, weapons = wpnData.weapons || [], gear = wpnData.gear || [];
 
   var app = document.getElementById('app');
 
@@ -126,7 +128,8 @@
     mapSel: null,
     eggCat: 'all', eggStatus: 'all', eggQ: '',
     tipTheme: 'all', tipConf: 'all', tipQ: '',
-    ctlGroup: 'all', ctlHidden: false, ctlQ: '', pad: 'ps5'
+    ctlGroup: 'all', ctlHidden: false, ctlQ: '', pad: 'ps5',
+    arsView: 'vehicules', arsCat: 'all', arsQ: '', arsSort: 'name'
   };
 
   /* ---------- Accueil ---------- */
@@ -147,13 +150,14 @@
       '<h1>Tout ce qu’il faut savoir pour <span>profiter de Leonida</span></h1>' +
       '<p class="lead">Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, la presse et ce qui circule sur TikTok, Reddit et YouTube.</p>' +
       '<div class="stats">' +
-      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
+      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(vehicles.length, 'véhicules') + stat(weapons.length, 'armes') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
       stat(eggs.length, 'easter eggs') + stat(countTips(), 'astuces') +
       '</div></section>' +
       '<div class="grid c3">' +
       nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
       nav('manette', '🎮', 'Manette', 'Toutes les commandes PS5 et Xbox par situation, et les raccourcis peu connus.') +
       nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
+      nav('arsenal', '🚗', 'Véhicules et armes', 'Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.') +
       nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
       nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
       nav('astuces', '💡', 'Astuces', 'Argent, police, combat, véhicules, applis du téléphone… et les intox à ignorer.') +
@@ -758,6 +762,88 @@
     list();
   }
 
+  /* ---------- Véhicules et armes ---------- */
+  function money(n) { return num(n) ? n.toLocaleString('fr-FR') + ' $' : null; }
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function row(k, v) { return v || v === 0 ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ''; }
+  function yesNo(v) { return v === true ? 'oui' : v === false ? 'non' : null; }
+  function factsBlock(facts) {
+    return (facts || []).length ? '<details><summary>À savoir (' + facts.length + ')</summary><div class="grid c2" style="margin-top:12px">' + facts.map(function (f) {
+      return '<div class="card"><h3>' + esc(f.title) + '</h3><p class="why">' + esc(f.text) + '</p><div class="meta">' + srcLinks(f.sources) + '</div></div>';
+    }).join('') + '</div></details>' : '';
+  }
+  function vehicleCard(v) {
+    return '<article class="card egg"><h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
+      (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
+      row('Prix', money(v.price)) + row('Vitesse max', num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row('Places', v.seats) +
+      row('Obtention', v.howToGet) + row('Inspiré de', v.inspiration) + row('Tuning', yesNo(v.customizable)) + row('Garage', yesNo(v.storable)) + '</dl>' +
+      (v.note ? '<p class="why" style="margin-top:8px">' + esc(v.note) + '</p>' : '') + '<div class="meta">' + srcLinks(v.sources) + '</div></article>';
+  }
+  function weaponCard(w) {
+    var st = w.stats || {}, parts = [];
+    if (st.damage) parts.push('dégâts ' + st.damage);
+    if (st.fireRate) parts.push('cadence ' + st.fireRate);
+    if (st.accuracy) parts.push('précision ' + st.accuracy);
+    if (st.range) parts.push('portée ' + st.range);
+    if (num(st.magazine)) parts.push('chargeur ' + st.magazine);
+    return '<article class="card egg"><h3>' + esc(w.name) + '</h3><div class="meta" style="margin:0">' +
+      (w.highlight ? '<span class="badge b-ok">★ ' + esc(w.highlight) + '</span>' : '') + (w.unique ? '<span class="badge b-info">Unique</span>' : '') +
+      '<span class="badge b-mut">' + esc(cap(w.category)) + '</span>' + confBadge(w.confidence === 'high' ? null : w.confidence) + '</div><dl>' +
+      row('Prix', money(w.price)) + row('Où acheter', w.whereToBuy) + row('Déblocage', w.unlock) + row('Gratuit', w.freeLocation) + row('Munitions', w.ammo) +
+      row('Stats', parts.join(' · ')) + row('Accessoires', (w.attachments || []).join(', ')) + row('Inspiré de', w.inspiration) + '</dl>' +
+      (w.note ? '<p class="why" style="margin-top:8px">' + esc(w.note) + '</p>' : '') + '<div class="meta">' + srcLinks(w.sources) + '</div></article>';
+  }
+  function renderArsenal(sub) {
+    if (sub === 'vehicules' || sub === 'armes') { if (state.arsView !== sub) state.arsCat = 'all'; state.arsView = sub; }
+    if (!vehicles.length && weapons.length) state.arsView = 'armes';
+    var isV = state.arsView === 'vehicules';
+    var items = isV ? vehicles : weapons, key = isV ? 'class' : 'category', data = isV ? vehData : wpnData;
+    var cats = [];
+    items.forEach(function (x) { if (x[key] && cats.indexOf(x[key]) < 0) cats.push(x[key]); });
+    if (!vehicles.length && !weapons.length) { app.innerHTML = '<h1>Véhicules et armes</h1><p class="empty">Cette page est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
+    app.innerHTML =
+      '<h1>Véhicules et armes</h1>' +
+      '<p class="lead">' + esc(data.intro || 'Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.') + '</p>' +
+      '<div class="pills" role="tablist">' +
+      '<button class="pill' + (isV ? ' on' : '') + '" role="tab" aria-selected="' + isV + '" data-go="#/arsenal/vehicules">Véhicules<span class="n">' + vehicles.length + '</span></button>' +
+      '<button class="pill' + (!isV ? ' on' : '') + '" role="tab" aria-selected="' + !isV + '" data-go="#/arsenal/armes">Armes<span class="n">' + weapons.length + '</span></button></div>' +
+      factsBlock(data.facts) +
+      '<div class="pills" id="arscats">' + pill('all', isV ? 'Tous' : 'Toutes', items.length, state.arsCat) + pill('top', '★ À retenir', items.filter(function (x) { return x.highlight; }).length, state.arsCat) +
+      (!isV ? pill('std', 'Armes standard', items.filter(function (x) { return !x.unique; }).length, state.arsCat) + pill('uniq', 'Variantes uniques', items.filter(function (x) { return x.unique; }).length, state.arsCat) : '') +
+      cats.map(function (c) { return pill(c, cap(c), items.filter(function (x) { return x[key] === c; }).length, state.arsCat); }).join('') + '</div>' +
+      '<div class="toolbar"><input class="filter-input" id="arsq" type="search" placeholder="Filtrer…" aria-label="Filtrer" value="' + esc(state.arsQ) + '">' +
+      '<label class="chk">Trier par <select id="arssort" class="filter-input" style="width:auto"><option value="name">nom</option><option value="price">prix croissant</option><option value="priceD">prix décroissant</option>' +
+      (isV ? '<option value="speed">vitesse max</option>' : '') + '</select></label><small class="why" id="arscount" role="status"></small></div>' +
+      '<div class="grid c3" id="arslist"></div>' +
+      (!isV && gear.length ? '<h2 class="section-title">Équipement</h2><div class="card table-wrap"><table><thead><tr><th>Objet</th><th>Type</th><th>Prix</th><th>Où</th><th>À savoir</th></tr></thead><tbody>' +
+        gear.map(function (g) {
+          return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + esc(cap(g.type)) + '</td><td>' + esc(money(g.price) || '—') + '</td><td>' + esc(g.where || '—') + '</td><td class="why">' + esc(g.note || '') + '<div class="meta" style="margin-top:4px">' + srcLinks(g.sources) + '</div></td></tr>';
+        }).join('') + '</tbody></table></div>' : '');
+    var sel = document.getElementById('arssort');
+    if (!isV && state.arsSort === 'speed') state.arsSort = 'name';
+    sel.value = state.arsSort;
+    function list() {
+      var q = norm(state.arsQ);
+      var l = items.filter(function (x) {
+        return (state.arsCat === 'all' || (state.arsCat === 'top' ? !!x.highlight : state.arsCat === 'std' ? !x.unique : state.arsCat === 'uniq' ? !!x.unique : x[key] === state.arsCat)) &&
+          (!q || norm([x.name, x.brand, x[key], x.howToGet, x.unlock, x.whereToBuy, x.freeLocation, x.note, x.inspiration, x.highlight].join(' ')).indexOf(q) >= 0);
+      });
+      var so = state.arsSort, big = Infinity;
+      l.sort(function (a, b) {
+        if (so === 'price') return (num(a.price) ? a.price : big) - (num(b.price) ? b.price : big) || a.name.localeCompare(b.name);
+        if (so === 'priceD') return (num(b.price) ? b.price : -1) - (num(a.price) ? a.price : -1) || a.name.localeCompare(b.name);
+        if (so === 'speed') return (num(b.topSpeedKmh) ? b.topSpeedKmh : -1) - (num(a.topSpeedKmh) ? a.topSpeedKmh : -1) || a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name);
+      });
+      document.getElementById('arscount').textContent = l.length + (l.length > 1 ? ' résultats' : ' résultat');
+      document.getElementById('arslist').innerHTML = l.length ? l.map(isV ? vehicleCard : weaponCard).join('') : '<p class="empty">Aucun résultat.</p>';
+    }
+    bindPills('arscats', function (v) { state.arsCat = v; list(); });
+    document.getElementById('arsq').addEventListener('input', function (e) { state.arsQ = e.target.value; list(); });
+    sel.addEventListener('change', function (e) { e.stopPropagation(); state.arsSort = sel.value; list(); });
+    list();
+  }
+
   /* ---------- Sources ---------- */
   function renderSources() {
     var hosts = {};
@@ -775,6 +861,7 @@
     themes.forEach(function (t) { (t.tips || []).forEach(function (x) { add(x.sources); }); });
     cheats.forEach(function (p) { add(p.sources); });
     ctlGroups.forEach(function (g) { (g.controls || []).forEach(function (c) { add(c.sources); }); });
+    vehicles.concat(weapons, gear, vehData.facts || [], wpnData.facts || []).forEach(function (x) { add(x.sources); });
     if (tipsData.online) add(tipsData.online.sources);
     var names = Object.keys(hosts).sort();
     app.innerHTML =
@@ -814,6 +901,8 @@
   ctlGroups.forEach(function (g) {
     (g.controls || []).forEach(function (c) { index.push({ t: c.action, s: 'Manette · ' + g.title + ' · ' + (c.ps5 || '') + ' / ' + (c.xbox || ''), h: '#/manette/' + g.id, x: norm([c.action, c.note].join(' ')) }); });
   });
+  vehicles.forEach(function (v) { index.push({ t: v.name, s: 'Véhicule · ' + cap(v['class']) + (v.highlight ? ' · ' + v.highlight : ''), h: '#/arsenal/vehicules', x: norm([v.name, v.brand, v['class'], v.howToGet, v.note, v.inspiration].join(' ')) }); });
+  weapons.forEach(function (w) { index.push({ t: w.name, s: 'Arme · ' + cap(w.category) + (w.highlight ? ' · ' + w.highlight : ''), h: '#/arsenal/armes', x: norm([w.name, w.category, w.unlock, w.whereToBuy, w.freeLocation, w.note].join(' ')) }); });
   LM.forEach(function (l, i) { index.push({ t: l[0], s: 'Lieu nommé sur la carte' + (l[1] ? ' · ' + l[1] : ''), h: '#/carte/l' + i, x: norm(l[0] + ' ' + l[1] + ' ' + l[5]) }); });
   cheats.forEach(function (c) { index.push({ t: c.name, s: 'Code de triche · ' + c.effect, h: '#/astuces', x: norm(c.name + ' ' + c.effect) }); });
 
@@ -833,7 +922,7 @@
   });
 
   /* ---------- Navigation ---------- */
-  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
   var current = null;
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
