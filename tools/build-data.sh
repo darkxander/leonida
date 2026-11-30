@@ -4,6 +4,8 @@
 #   data/src/en/NOM.json   -> data/en/NOM.js   (anglais ; à défaut de traduction, le fichier français est repris)
 #   index.html             -> en/index.html    (page anglaise générée : ne pas la modifier à la main)
 cd "$(dirname "$0")/.." || exit 1
+# Adresse publique du site, avec le / final : à changer ici si le site passe sur son propre nom de domaine
+SITE_URL="https://darkxander.github.io/GTA6_website/"
 NAMES="settings chapters map eastereggs tips controls vehicles weapons trophies"
 mkdir -p data/en en
 
@@ -55,9 +57,6 @@ sub(r'<html lang="fr">', '<html lang="en">')
 sub(r'<title>.*?</title>', lambda m: '<title>' + TITLE + '</title>')
 sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + DESCRIPTION + m.group(2))
 sub(r"window\.GTA6_LANG = 'fr'; window\.GTA6_BASE = '';", "window.GTA6_LANG = 'en'; window.GTA6_BASE = '../';")
-# liens entre les deux langues, vus depuis en/
-sub(r'(<link rel="alternate" hreflang="(?:fr|x-default)" href=")\./(")', r'\1../\2', 2)
-sub(r'(<link rel="alternate" hreflang="en" href=")en/(")', r'\1./\2')
 # données traduites, puis tous les autres fichiers du site un dossier plus haut
 sub(r'src="data/(%s)\.js' % '|'.join(names), r'src="data/en/\1.js', len(names))
 html, n = re.subn(r'\b(href|src)="(css|js|data)/', r'\1="../\2/', html)
@@ -68,4 +67,6 @@ if re.search(r'\b(?:href|src)="(?!\.\./|\./|https?:|#)', html):
     sys.exit('en/index.html : il reste un chemin relatif non converti')
 open('en/index.html', 'w', encoding='utf-8').write(html)
 PY
+# Référencement : balises de partage et adresses canoniques des deux pages, sitemap.xml, robots.txt, 404.html
+python3 tools/seo.py "$SITE_URL" || { echo "référencement : échec"; exit 1; }
 echo "ok"

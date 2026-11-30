@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://darkxander.github.io/GTA6_website/sitemap.xml

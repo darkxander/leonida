@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 30 novembre 2026. Déjà faits : onglet Trophées avec cases à cocher (sans PSN), version anglaise sous `/en/`, numéro de version en bas de page, bouton de retours par e-mail, export et import de l'avancement (pied de page), bouton de dons prêt mais masqué tant que `donateUrl` est vide dans `js/config.js`. Le site est statique (GitHub Pages) : pas de serveur, pas de base de données. Deux des quatre points ci-dessous demandent d'en ajouter un.
+État au 30 novembre 2026. Déjà faits : onglet Trophées avec cases à cocher (sans PSN), version anglaise sous `/en/`, numéro de version en bas de page, bouton de retours par e-mail, export et import de l'avancement (pied de page), mentions légales et confidentialité, balises de référencement et de partage, plan du site, bouton de dons prêt mais masqué tant que `donateUrl` est vide dans `js/config.js`. Le site est statique (GitHub Pages) : pas de serveur, pas de base de données. Deux des quatre points ci-dessous demandent d'en ajouter un.
 
 ## 1. Onglet Trophées
 

@@ -38,7 +38,7 @@
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
   /* Adresses : le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux */
-  var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', sources: 'sources' };
+  var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', sources: 'sources', mentions: 'legal' };
   var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' }; // sous-pages de « arsenal »
   var SLUG_FR = {}, SUB_FR = {};
   Object.keys(SLUG_EN).forEach(function (k) { SLUG_FR[SLUG_EN[k]] = k; });
@@ -943,6 +943,39 @@
     list();
   }
 
+  /* ---------- Mentions légales ---------- */
+  function renderLegal() {
+    var mail = CFG.feedbackEmail || '';
+    var mailLink = mail ? '<a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : t('l’adresse de contact indiquée en bas de page');
+    function link(u, label) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + '</a>'; }
+    function p(html) { return '<p>' + html + '</p>'; }
+    function sec(title, body) { return '<section class="card legal"><h2>' + t(title) + '</h2>' + body + '</section>'; }
+    app.innerHTML =
+      '<h1>' + t('Mentions légales et confidentialité') + '</h1>' +
+      '<p class="lead">' + t('Qui édite ce site, qui l’héberge, et ce qu’il fait de vos données.') + '</p>' +
+      '<div class="grid">' +
+      sec('Éditeur du site',
+        p(t('Leonida Guide est un site personnel, édité à titre non professionnel par un particulier. Comme la loi pour la confiance dans l’économie numérique (loi n° 2004-575 du 21 juin 2004) le permet aux particuliers, l’éditeur ne publie pas son identité ; elle est connue de l’hébergeur.')) +
+        p(t('Contact :') + ' ' + mailLink)) +
+      sec('Hébergeur',
+        p(t('Le site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.') + ' ' + link('https://github.com', 'github.com'))) +
+      sec('Propriété intellectuelle',
+        p(t('Grand Theft Auto, GTA, Rockstar Games et les noms, lieux et personnages du jeu sont des marques et des œuvres de Take-Two Interactive Software et de Rockstar Games. Ce site est un guide de fans non officiel : il n’est ni affilié à ces sociétés, ni approuvé par elles, et n’utilise aucune image tirée du jeu.')) +
+        p(t('Les textes du guide sont rédigés pour ce site à partir des sources citées sur chaque fiche et dans l’onglet Sources.') + ' <a href="' + href('sources') + '">' + t('Sources') + '</a>') +
+        p(t('Le fond de la carte et les lieux nommés viennent du projet communautaire gtadb.org, sous licence Creative Commons Attribution 4.0.') + ' ' + link('https://map.gtadb.org', 'map.gtadb.org') + ' · ' + link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'))) +
+      sec('Exactitude des informations',
+        p(t('Les informations viennent de guides et de publications de joueurs, pas de l’éditeur du jeu. Elles peuvent être incomplètes, dépassées par une mise à jour du jeu ou fausses ; chaque fiche indique son niveau de fiabilité. Le site ne peut pas être tenu responsable d’une erreur, ni du contenu des sites vers lesquels il renvoie.'))) +
+      sec('Vos données',
+        p(t('Le site ne demande aucun compte, ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.')) +
+        p(t('Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
+        p(t('Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, dont l’adresse IP, pour faire fonctionner et sécuriser le service. L’éditeur du site n’y a pas accès.')) +
+        p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre. Vous pouvez demander leur suppression à la même adresse, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
+      sec('Signaler un problème',
+        p(t('Une erreur, un contenu qui vous appartient ou qui ne devrait pas figurer ici ? Écrivez à cette adresse, la correction ou le retrait sera fait rapidement :') + ' ' + mailLink)) +
+      '</div>' +
+      (buildDate() ? '<p class="why" style="margin-top:14px">' + tf('Page mise à jour le {d}.', { d: buildDate() }) + '</p>' : '');
+  }
+
   /* ---------- Sources ---------- */
   function renderSources() {
     var hosts = {};
@@ -1026,7 +1059,7 @@
   });
 
   /* ---------- Navigation ---------- */
-  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources, mentions: renderLegal };
   var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['sources', 'Sources']];
   var current = null;
 
@@ -1184,6 +1217,7 @@
   })();
 
   document.getElementById('sitelinks').innerHTML =
+    '<a class="btn" href="' + href('mentions') + '">' + t('Mentions légales et confidentialité') + '</a>' +
     (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
       '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +
     (okUrl(CFG.donateUrl) ? '<a class="btn btn-give" href="' + esc(CFG.donateUrl) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');

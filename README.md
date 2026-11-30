@@ -29,3 +29,10 @@ Le site français est à la racine (`index.html`), le site anglais dans `en/` (`
 Fond de la carte interactive (`tiles/`) : « GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org », atlas communautaire de gtadb.org et de ses contributeurs, recadré à la zone de la carte. Bâtiments et lieux nommés (`data/landmarks.js`) : « GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org », filtrés aux lieux portant un nom. Licence : https://creativecommons.org/licenses/by/4.0/
 
 Sans lien avec Rockstar Games ni Take-Two Interactive.
+
+## Référencement et mentions légales
+
+- L'adresse publique du site est définie une seule fois, dans `tools/build-data.sh` (`SITE_URL`). À changer si le site passe sur son propre nom de domaine.
+- `tools/seo.py`, appelé par le script de construction, écrit les balises de partage et les adresses canoniques des deux pages, ainsi que `sitemap.xml`, `robots.txt` et `404.html`.
+- L'image de partage `og.png` se régénère avec `rsvg-convert -w 1200 -h 630 tools/og.svg -o og.png`.
+- Le texte des mentions légales est dans `js/app.js` (fonction `renderLegal`) et sa traduction dans `js/i18n.js`.
