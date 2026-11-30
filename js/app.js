@@ -973,7 +973,8 @@
       sec('Exactitude des informations',
         p(t('Les informations viennent de guides et de publications de joueurs, pas de l’éditeur du jeu. Elles peuvent être incomplètes, dépassées par une mise à jour du jeu ou fausses ; chaque fiche indique son niveau de fiabilité. Le site ne peut pas être tenu responsable d’une erreur, ni du contenu des sites vers lesquels il renvoie.'))) +
       sec('Vos données',
-        p(t('Le site ne demande aucun compte, ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.')) +
+        p(counterOn() ? t('Le site ne demande aucun compte, ne dépose aucun cookie et n’affiche aucune publicité.') : t('Le site ne demande aucun compte, ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.')) +
+        (counterOn() ? p(t('Les visites sont comptées avec GoatCounter, un outil libre et sans cookie. Pour chaque page vue, il reçoit la page consultée, son titre et le nom du site d’où vous venez. Il ne stocke rien sur votre appareil, ne conserve pas votre adresse IP et ne vous suit pas d’un site à l’autre. Aucune visite n’est comptée si votre navigateur envoie le signal « Ne pas me pister ».') + ' ' + link('https://www.goatcounter.com/help/privacy', 'goatcounter.com')) : '') +
         p(t('Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
         p(t('Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, dont l’adresse IP, pour faire fonctionner et sécuriser le service. L’éditeur du site n’y a pas accès.')) +
         p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre. Vous pouvez demander leur suppression à la même adresse, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
@@ -1131,6 +1132,35 @@
     return { tab: tab, sub: sub, old: old };
   }
   var shown = null; // adresse affichée, pour ne pas redessiner deux fois quand popstate et hashchange arrivent ensemble
+  /* ---------- Compteur de visites (GoatCounter, sans cookie) ---------- */
+  // Une requête par page vue, avec seulement : la page, son titre et le site d'où vient le visiteur.
+  // Rien n'est lu ni écrit sur l'appareil. Aucun envoi sans identifiant dans js/config.js, en local,
+  // pour un robot, ou si le navigateur demande à ne pas être pisté.
+  var counted = 0;
+  function counterOn() {
+    var c = window.GTA6_CONFIG || {};
+    return /^[a-z0-9][a-z0-9-]{0,62}$/.test(c.goatcounter || '');
+  }
+  function countVisit(tab) {
+    if (!counterOn()) return;
+    var n = navigator, h = location.hostname;
+    if (n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl) return;
+    if (n.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(n.userAgent || '')) return;
+    if (location.protocol !== 'https:' || /(localhost$|^127\.|^10\.|^192\.168\.|^0\.0\.0\.0$|\.local$|\.test$)/.test(h)) return;
+    if (document.visibilityState === 'prerender') return;
+    var ref = '';
+    if (!counted && document.referrer) { // seulement le nom du site d'origine, sans l'adresse complète
+      try { var u = new URL(document.referrer); if (u.hostname !== h) ref = u.hostname; } catch (e) { ref = ''; }
+    }
+    counted++;
+    var path = '/' + linkFor(LANG, tab, null).slice(ROOT.length).replace(/#.*$/, '');
+    var url = 'https://' + window.GTA6_CONFIG.goatcounter + '.goatcounter.com/count?p=' + encodeURIComponent(path) +
+      '&t=' + encodeURIComponent(document.title) + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&rnd=' + Math.random().toString(36).slice(2, 7);
+    try {
+      if (!n.sendBeacon || !n.sendBeacon(url)) { var img = new Image(); img.src = url; }
+    } catch (e) { /* le comptage ne doit jamais gêner la page */ }
+  }
+
   function route() {
     var r = parseLoc(), tab = r.tab, sub = r.sub;
     if (r.old) { // ancienne adresse : on la remplace par la nouvelle, sans recharger si le navigateur le permet
@@ -1154,6 +1184,7 @@
     // au changement d'onglet, le focus passe au contenu pour que les lecteurs d'écran annoncent la nouvelle page
     if (current && current !== tab) app.focus({ preventScroll: true });
     window.scrollTo(0, keepScroll ? y : 0);
+    if (current !== tab) countVisit(tab);
     current = tab;
   }
   // Change d'adresse sans recharger la page, puis affiche ; si le navigateur refuse, on charge la page demandée

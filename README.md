@@ -92,3 +92,7 @@ Sans lien avec Rockstar Games ni Take-Two Interactive.
 - `tools/seo.py`, appelé par le script de construction, écrit pour chaque page les balises de partage, l'adresse canonique et les liens vers la page équivalente dans l'autre langue, ainsi que `sitemap.xml`, `robots.txt` et `404.html` (page « introuvable », avec un lien vers chaque accueil).
 - L'image de partage `og.png` se régénère avec `rsvg-convert -w 1200 -h 630 tools/og.svg -o og.png`.
 - Le texte des mentions légales est dans `js/app.js` (fonction `renderLegal`) et sa traduction dans `js/i18n.js`.
+
+## Compteur de visites
+
+Le site peut compter ses visites avec [GoatCounter](https://www.goatcounter.com) (sans cookie). Il est désactivé tant que `goatcounter` est vide dans `js/config.js`. Pour l'activer : créer un compte GoatCounter, mettre le nom choisi (la partie avant `.goatcounter.com`) dans `js/config.js`, puis relancer `./tools/build-data.sh` pour que la page de confidentialité mentionne le compteur. Rien n'est compté en local, pour les robots, ni pour les navigateurs qui demandent à ne pas être pistés.
