@@ -308,7 +308,7 @@
     var bb = T && T.bbox;
     var tileLayer = T ? '<defs><clipPath id="mapclip"><rect x="' + GXtoSvg(bb.x0) + '" y="' + GYtoSvg(bb.y1) + '" width="' + (GXtoSvg(bb.x1) - GXtoSvg(bb.x0)) + '" height="' + (GYtoSvg(bb.y0) - GYtoSvg(bb.y1)) + '"/></clipPath></defs>' +
       '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g><g id="lms"></g>' : '';
-    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" role="application" aria-label="Carte de Leonida"><g id="vp">' +
+    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" tabindex="0" role="application" aria-label="Carte de Leonida : flèches pour se déplacer, plus et moins pour zoomer, Tab pour parcourir les points, Entrée pour ouvrir une fiche"><g id="vp">' +
       (T ? tileLayer : schematic) +
       markers.map(function (m) {
         var c = cat(m.kind);
@@ -325,7 +325,7 @@
     app.innerHTML =
       '<h1>Carte interactive</h1>' +
       '<p class="lead">' + (T ? 'Atlas communautaire de Leonida, avec les rues et les bâtiments : zoomez jusqu’au niveau de la rue. Les points du guide sont placés par-dessus (contour en pointillé = position incertaine).' :
-        'Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine).') + ' Molette ou pincement pour zoomer, glisser pour se déplacer.</p>' +
+        'Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine).') + ' Molette ou pincement pour zoomer, glisser pour se déplacer. Au clavier : flèches, + et −, puis Tab et Entrée pour ouvrir un point.</p>' +
       '<div class="map-wrap"><div class="map-box">' + svg +
       '<div class="map-ctl"><button data-zoom="1.5" aria-label="Zoomer">+</button><button data-zoom="0.667" aria-label="Dézoomer">−</button><button data-zoom="0" aria-label="Vue d’ensemble">⌂</button></div>' +
       '<div class="map-hint">' + (T ? 'Fond : atlas communautaire, gtadb.org (CC BY 4.0)' : 'N ↑ · positions approximatives') + '</div></div>' +
@@ -418,11 +418,16 @@
       if (lmHint) lmHint.textContent = state.mapOff.lm ? '' : show ? vis.length + ' lieux nommés affichés dans cette zone.' : 'Zoomez pour afficher les bâtiments et lieux nommés.';
       if (!show) { lmLayer.innerHTML = ''; return; }
       var inv = 1 / view.k, names = vis.length <= 90;
+      var act = document.activeElement, keep = act && lmLayer.contains(act) ? act.getAttribute('data-i') : null;
       lmLayer.innerHTML = vis.map(function (i) {
         var l = LM[i];
-        return '<g class="lm' + (state.lmSel === i ? ' sel' : '') + (l[6] ? ' low' : '') + '" data-i="' + i + '" transform="translate(' + GXtoSvg(l[2]).toFixed(2) + ' ' + GYtoSvg(l[3]).toFixed(2) + ') scale(' + inv + ')">' +
+        return '<g class="lm' + (state.lmSel === i ? ' sel' : '') + (l[6] ? ' low' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(l[0] + (l[1] ? ', ' + l[1] : '')) + '" transform="translate(' + GXtoSvg(l[2]).toFixed(2) + ' ' + GYtoSvg(l[3]).toFixed(2) + ') scale(' + inv + ')">' +
           '<circle r="5.5"/>' + (names || state.lmSel === i ? '<text x="9" y="4">' + esc(l[0]) + '</text>' : '') + '<title>' + esc(l[0]) + '</title></g>';
       }).join('');
+      if (keep !== null) { // le calque est redessiné à chaque mouvement : on rend le focus clavier au même lieu
+        var again = lmLayer.querySelector('.lm[data-i="' + keep + '"]');
+        if (again) again.focus({ preventScroll: true });
+      }
     }
     function selectLm(i, center) {
       var l = LM[i];
@@ -508,7 +513,14 @@
     });
     svg.addEventListener('keydown', function (e) {
       var g = e.target.closest && e.target.closest('.mk');
-      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id, false); }
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id, false); return; }
+      var lm = e.target.closest && e.target.closest('.lm');
+      if (lm && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectLm(+lm.dataset.i, false); return; }
+      // flèches pour déplacer la carte, + et - pour zoomer
+      var pan = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+      if (pan) { e.preventDefault(); view.x += pan[0]; view.y += pan[1]; apply(); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt({ x: 500, y: 500 }, 1.5); }
+      else if (e.key === '-') { e.preventDefault(); zoomAt({ x: 500, y: 500 }, 1 / 1.5); }
     });
 
     app.querySelector('.map-ctl').addEventListener('click', function (e) {
@@ -532,6 +544,10 @@
       var li = e.target.closest('li[data-id]');
       if (li) select(li.dataset.id, true);
     });
+    document.getElementById('plist').addEventListener('keydown', function (e) {
+      var li = e.target.closest('li[data-lm], li[data-id]');
+      if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); li.click(); }
+    });
     document.getElementById('mapq').addEventListener('input', filter);
 
     function filter() {
@@ -543,7 +559,7 @@
       shown.forEach(function (m) { ok[m.id] = 1; });
       mapEls.mks.forEach(function (g) { g.style.display = ok[g.dataset.id] ? '' : 'none'; });
       document.getElementById('plist').innerHTML = shown.length ? shown.map(function (m) {
-        return '<li data-id="' + m.id + '" class="' + (m.id === state.mapSel ? 'sel' : '') + '"><span class="dot" style="background:' + cat(m.kind)[1] + '"></span><span>' + esc(m.name) +
+        return '<li data-id="' + m.id + '" tabindex="0" role="button" class="' + (m.id === state.mapSel ? 'sel' : '') + '"><span class="dot" style="background:' + cat(m.kind)[1] + '"></span><span>' + esc(m.name) +
           (m.region ? ' <small>' + esc(m.region) + '</small>' : '') + '</span></li>';
       }).join('') : '';
       var lmHits = [];
@@ -552,7 +568,7 @@
       }
       var pl = document.getElementById('plist');
       pl.innerHTML += lmHits.map(function (i) {
-        return '<li data-lm="' + i + '"><span class="dot" style="background:#fff"></span><span>' + esc(LM[i][0]) + (LM[i][1] ? ' <small>' + esc(LM[i][1]) + '</small>' : '') + '</span></li>';
+        return '<li data-lm="' + i + '" tabindex="0" role="button"><span class="dot" style="background:#fff"></span><span>' + esc(LM[i][0]) + (LM[i][1] ? ' <small>' + esc(LM[i][1]) + '</small>' : '') + '</span></li>';
       }).join('');
       if (!pl.innerHTML) pl.innerHTML = '<li class="why">Aucun lieu ne correspond.</li>';
       else if (LM.length && q.length < 2) pl.innerHTML += '<li class="why">Tapez un nom pour chercher aussi parmi les ' + LM.length + ' bâtiments et lieux nommés.</li>';
