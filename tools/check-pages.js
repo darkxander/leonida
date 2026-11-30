@@ -54,7 +54,7 @@ pages.forEach(function (p) {
   // contenu pré-rendu : présent, sans rien qui dépende du visiteur, liens relatifs qui mènent à des pages existantes
   var main = /<main id="app"[^>]*>([\s\S]*?)<\/main>/.exec(src)[1];
   ok(/<h1>/.test(main), name + ' contenu pré-rendu');
-  ok(!/\schecked|<svg|<image/.test(main), name + ' pré-rendu sans case cochée ni dessin');
+  ok(!/<input[^>]*\schecked|<svg|<image/.test(main), name + ' pré-rendu sans case cochée ni dessin');
   var h1a = /<h1>([\s\S]*?)<\/h1>/.exec(main), h1b = /<h1>([\s\S]*?)<\/h1>/.exec(html);
   ok(h1a && h1b && h1a[1] === h1b[1], name + ' même titre h1 pré-rendu et affiché');
   eq((main.match(/<h1>/g) || []).length, 1, name + ' un seul h1 pré-rendu');

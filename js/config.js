@@ -10,8 +10,8 @@ window.GTA6_CONFIG = {
   // Comptes et synchronisation de l'avancement (Supabase) : adresse du projet (https://xxxx.supabase.co)
   // et clé publique (« anon » ou « publishable » : elle est faite pour être visible, la sécurité vient
   // des règles de la base, voir tools/supabase.sql). Vides = pas de connexion sur le site.
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://egbaygdovuvlprzobnjj.supabase.co',
+  supabaseKey: 'sb_publishable_2PIXHtXpabrnjfGDOl2IrQ_Q0jkuGof',
   // Adresse e-mail des retours, visible publiquement sur le site. Vide = bouton masqué.
   feedbackEmail: 'guideleonida@gmail.com'
 };

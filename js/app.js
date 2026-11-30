@@ -1331,6 +1331,34 @@
     var session = null, step = 'idle', email = '', msg = '', busy = false, timer = null;
     try { session = JSON.parse(localStorage.getItem('leonida-session') || 'null'); } catch (e) { session = null; }
     if (session && !(session.access_token && session.refresh_token && session.user)) session = null;
+    // Retour d'un lien de connexion reçu par e-mail : Supabase renvoie sur le site avec les jetons après le #.
+    // On les retire tout de suite de l'adresse, avant que le site ne lise le # pour autre chose.
+    var link = null;
+    (function () {
+      var h = location.hash.replace(/^#/, '');
+      if (!/(^|&)(access_token|error|error_code)=/.test(h)) return;
+      var q = {};
+      h.split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        try { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* paramètre illisible : ignoré */ }
+      });
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+      if (q.access_token && q.refresh_token) link = q;
+      else msg = t('Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau.');
+    })();
+    function useLink() {
+      var q = link; link = null;
+      busy = true; msg = t('Connexion…'); draw();
+      call('/auth/v1/user', 'GET', undefined, q.access_token).then(function (r) {
+        busy = false;
+        if (!r.ok || !r.data || !r.data.id) { msg = t('Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau.'); draw(); return; }
+        setSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_in: parseInt(q.expires_in, 10) || 3600, user: r.data });
+        step = 'idle'; msg = '';
+        draw();
+        box.scrollIntoView({ block: 'center' });
+        return sync(true);
+      }).catch(function () { busy = false; msg = t('Connexion impossible pour l’instant. Réessayez avec le lien reçu, ou demandez-en un nouveau.'); draw(); });
+    }
 
     function store() {
       try {
@@ -1423,14 +1451,14 @@
     }
     function sendCode() {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg = t('Saisissez une adresse e-mail valide.'); draw(); return; }
-      busy = true; msg = t('Envoi du code…'); draw();
-      call('/auth/v1/otp', 'POST', { email: email, create_user: true }).then(function (r) {
+      busy = true; msg = t('Envoi de l’e-mail…'); draw();
+      call('/auth/v1/otp?redirect_to=' + encodeURIComponent(ROOT + (LANG === 'en' ? 'en/' : '')), 'POST', { email: email, create_user: true }).then(function (r) {
         busy = false;
-        if (r.ok) { step = 'code'; msg = tf('Un code a été envoyé à {m}. Il peut mettre une minute à arriver ; pensez aux courriers indésirables.', { m: email }); }
-        else msg = r.status === 429 ? t('Trop de demandes : réessayez dans quelques minutes.') : t('Le code n’a pas pu être envoyé. Réessayez plus tard.');
+        if (r.ok) { step = 'code'; msg = tf('Un e-mail de connexion a été envoyé à {m}. Ouvrez-le sur cet appareil et cliquez sur son lien de connexion ; s’il contient un code, saisissez-le ici. Il peut mettre une minute à arriver : pensez aux courriers indésirables.', { m: email }); }
+        else msg = r.status === 429 ? t('Trop de demandes : réessayez dans quelques minutes.') : t('L’e-mail n’a pas pu être envoyé. Réessayez plus tard.');
         draw();
         if (step === 'code') { var c = document.getElementById('acctcode'); if (c) c.focus(); }
-      }).catch(function () { busy = false; msg = t('Le code n’a pas pu être envoyé. Réessayez plus tard.'); draw(); });
+      }).catch(function () { busy = false; msg = t('L’e-mail n’a pas pu être envoyé. Réessayez plus tard.'); draw(); });
     }
     function verify(code) {
       if (!/^\d{6,10}$/.test(code)) { msg = t('Le code est une suite de chiffres, sans espace.'); draw(); return; }
@@ -1470,12 +1498,12 @@
             : '<button type="button" class="btn" data-acct="sync"' + dis + '>' + t('Synchroniser maintenant') + '</button>' +
               '<button type="button" class="btn" data-acct="out"' + dis + '>' + t('Se déconnecter') + '</button>' +
               '<button type="button" class="btn" data-acct="delete"' + dis + '>' + t('Supprimer mon compte') + '</button>') + '</div>'
-        : '<p>' + t('Connectez-vous pour retrouver votre avancement sur tous vos appareils. Pas de mot de passe : vous recevez un code par e-mail.') + '</p>' +
+        : '<p>' + t('Connectez-vous pour retrouver votre avancement sur tous vos appareils. Pas de mot de passe : vous recevez un e-mail de connexion.') + '</p>' +
           '<div class="sitelinks">' + (step === 'code'
-            ? '<label class="chk">' + t('Code reçu') + ' <input class="filter-input" id="acctcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:9em"' + dis + '></label>' +
+            ? '<label class="chk">' + t('Code (si l’e-mail en contient un)') + ' <input class="filter-input" id="acctcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:9em"' + dis + '></label>' +
               '<button type="button" class="btn" data-acct="verify"' + dis + '>' + t('Valider') + '</button><button type="button" class="btn" data-acct="cancel"' + dis + '>' + t('Annuler') + '</button>'
             : '<label class="chk">' + t('E-mail') + ' <input class="filter-input" id="acctmail" type="email" autocomplete="email" value="' + esc(email) + '" style="width:16em"' + dis + '></label>' +
-              '<button type="button" class="btn" data-acct="send"' + dis + '>' + t('Recevoir un code') + '</button>') + '</div>') +
+              '<button type="button" class="btn" data-acct="send"' + dis + '>' + t('Recevoir l’e-mail de connexion') + '</button>') + '</div>') +
         '<p class="why" role="status" id="acctmsg">' + esc(msg) + '</p>';
     }
     function act(a) {
@@ -1506,7 +1534,7 @@
       timer = setTimeout(function () { if (session && !busy) push().then(function () { msg = t('Avancement enregistré en ligne.'); draw(); }).catch(function () { /* nouvel essai au prochain changement ou chargement */ }); }, 1500);
     };
     draw();
-    return { on: true, start: function () { if (session) sync(false); } };
+    return { on: true, start: function () { if (link) useLink(); else if (session) sync(false); } };
   })();
 
   document.getElementById('sitelinks').innerHTML =

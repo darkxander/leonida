@@ -105,8 +105,8 @@ Mise en place (les noms de menus de Supabase peuvent avoir changé) :
 
 1. Créer un compte et un projet sur supabase.com, de préférence dans une région européenne.
 2. Dans l'éditeur SQL du projet, coller le contenu de `tools/supabase.sql` et l'exécuter : il crée la table `progress`, ses règles de sécurité et la fonction de suppression de compte.
-3. Dans Authentication > Emails, modifier les modèles « Magic Link » et « Confirm signup » pour qu'ils affichent le code : `Votre code Leonida Guide : {{ .Token }}`.
-4. Dans Authentication > URL Configuration, mettre l'adresse du site comme « Site URL ».
+3. Par défaut, Supabase envoie un e-mail contenant un lien de connexion : le site le gère (le lien ramène sur le site, déjà connecté). Les modèles d'e-mail ne sont modifiables qu'après avoir branché un service d'envoi (étape 5) ; on peut alors y afficher un code avec `{{ .Token }}`, que le visiteur saisit sur le site.
+4. Dans Authentication > URL Configuration, mettre l'adresse du site comme « Site URL ». Ajouter aussi l'adresse du site suivie de `**` dans « Redirect URLs », pour que le lien de connexion puisse ramener sur la version anglaise.
 5. Brancher un service d'envoi d'e-mails (SMTP) dans Authentication > Emails : l'envoi intégré à Supabase est prévu pour les essais, très limité en nombre et en destinataires.
 6. Dans les réglages du projet, rubrique API, copier l'adresse du projet et la clé **publique** (« anon » ou « publishable ») dans `js/config.js`. Ne jamais y mettre la clé secrète (« service_role » ou « secret »).
 7. Relancer `./tools/build-data.sh` (la page de confidentialité mentionne alors les comptes) et pousser.
