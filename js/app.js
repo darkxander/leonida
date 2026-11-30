@@ -17,9 +17,39 @@
   var controls = D.controls || {};
   var ctlGroups = controls.groups || [];
   var vehData = D.vehicles || {}, vehicles = vehData.vehicles || [];
+  var troData = D.trophies || {}, trophies = troData.trophies || [];
   var wpnData = D.weapons || {}, weapons = wpnData.weapons || [], gear = wpnData.gear || [];
 
   var app = document.getElementById('app');
+
+  /* ---------- Langue ---------- */
+  // La page choisit la langue : index.html (français, à la racine) ou en/index.html (anglais, avec GTA6_BASE = '../')
+  var LANG = window.GTA6_LANG === 'en' ? 'en' : 'fr';
+  var BASE = window.GTA6_BASE || '';
+  var EN = (window.GTA6_I18N || {}).en || {};
+  // Les textes de l'interface sont écrits en français ici ; js/i18n.js en donne la traduction, indexée par le texte français
+  function t(s) { return LANG === 'en' && EN[s] !== undefined ? EN[s] : s; }
+  // Même mot, deux sens (« Argent » : la monnaie ou le rang d'un trophée) : le dictionnaire peut préciser avec « contexte|mot »
+  function tc(ctx, s) { return LANG === 'en' && EN[ctx + '|' + s] !== undefined ? EN[ctx + '|' + s] : t(s); }
+  function tf(s, o) { return t(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? m : o[k]; }); }
+  // Pluriel : en français 0 et 1 sont au singulier, en anglais seul 1 l'est
+  function pl(n, one, many) { return tf((LANG === 'en' ? n === 1 : n <= 1) ? one : many, { n: n }); }
+  function pct(n) { return LANG === 'en' ? n + '%' : String(n).replace('.', ',') + ' %'; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* Adresses : le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux */
+  var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', sources: 'sources' };
+  var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' }; // sous-pages de « arsenal »
+  var SLUG_FR = {}, SUB_FR = {};
+  Object.keys(SLUG_EN).forEach(function (k) { SLUG_FR[SLUG_EN[k]] = k; });
+  Object.keys(SUB_EN).forEach(function (k) { SUB_FR[SUB_EN[k]] = k; });
+  function linkFor(lang, tab, sub) {
+    var en = lang === 'en', none = sub == null || sub === '';
+    if (!none && en && tab === 'arsenal' && has(SUB_EN, sub)) sub = SUB_EN[sub];
+    return '#/' + (en && has(SLUG_EN, tab) ? SLUG_EN[tab] : tab) + (none ? '' : '/' + sub);
+  }
+  // Lien interne dans la langue de la page : href('arsenal', 'armes') donne #/arsenal/armes ou #/garage/weapons
+  function href(tab, sub) { return linkFor(LANG, tab, sub); }
 
   /* ---------- Outils ---------- */
   function esc(s) {
@@ -61,7 +91,7 @@
   };
   function confBadge(c) {
     var v = CONF[c];
-    return v ? '<span class="badge ' + v[1] + '">' + v[0] + '</span>' : '';
+    return v ? '<span class="badge ' + v[1] + '">' + t(v[0]) + '</span>' : '';
   }
   function confGroup(c) {
     if (c === 'debunked') return 'bad';
@@ -80,7 +110,7 @@
     var done = ids.filter(function (i) { return checks[i]; }).length;
     var pct = ids.length ? Math.round(done / ids.length * 100) : 0;
     return '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
-      '<small class="why">' + done + ' / ' + ids.length + '<span class="sr"> faits</span></small>';
+      '<small class="why">' + done + ' / ' + ids.length + '<span class="sr"> ' + t('faits') + '</span></small>';
   }
 
   /* ---------- Catégories de la carte ---------- */
@@ -99,7 +129,7 @@
     viewpoint: ['Lieux à voir', '#f0abfc', '📷'],
     egg: ['Easter eggs', '#ff4fa3', '🥚']
   };
-  function cat(c) { return CATS[c] || ['Autres', '#cbd5e1', '📍']; }
+  function cat(c) { var v = has(CATS, c) ? CATS[c] : ['Autres', '#cbd5e1', '📍']; return [t(v[0]), v[1], v[2]]; }
   function num(v) { return typeof v === 'number' && isFinite(v); }
 
   var markers = [];
@@ -129,28 +159,29 @@
     eggCat: 'all', eggStatus: 'all', eggQ: '',
     tipTheme: 'all', tipConf: 'all', tipQ: '',
     ctlGroup: 'all', ctlHidden: false, ctlQ: '', pad: 'ps5',
-    arsView: 'vehicules', arsCat: 'all', arsQ: '', arsSort: 'name'
+    arsView: 'vehicules', arsCat: 'all', arsQ: '', arsSort: 'name',
+    troGrade: 'all', troFilter: 'all', troQ: ''
   };
 
   /* ---------- Accueil ---------- */
-  function countTips() { return themes.reduce(function (n, t) { return n + (t.tips || []).length; }, 0); }
+  function countTips() { return themes.reduce(function (n, th) { return n + (th.tips || []).length; }, 0); }
   function countSettings() { return settings.categories.reduce(function (n, c) { return n + (c.settings || []).length; }, 0); }
 
   function renderHome() {
     var ch1 = chapters[0] || {};
     var warn = (ch1.dontDo || []).slice(0, 4);
     var first = [];
-    themes.forEach(function (t) {
-      if (first.length < 6 && /start|debut|début|premi/i.test((t.id || '') + ' ' + (t.title || ''))) {
-        first = (t.tips || []).filter(function (x) { return x.confidence !== 'debunked'; }).slice(0, 6);
+    themes.forEach(function (th) {
+      if (first.length < 6 && /start|debut|début|premi/i.test((th.id || '') + ' ' + (th.title || ''))) {
+        first = (th.tips || []).filter(function (x) { return x.confidence !== 'debunked'; }).slice(0, 6);
       }
     });
     app.innerHTML =
       '<section class="hero">' +
-      '<h1>Tout ce qu’il faut savoir pour <span>profiter de Leonida</span></h1>' +
-      '<p class="lead">Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, la presse et ce qui circule sur TikTok, Reddit et YouTube.</p>' +
+      '<h1>' + t('Tout ce qu’il faut savoir pour <span>profiter de Leonida</span>') + '</h1>' +
+      '<p class="lead">' + t('Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, la presse et ce qui circule sur TikTok, Reddit et YouTube.') + '</p>' +
       '<div class="stats">' +
-      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(vehicles.length, 'véhicules') + stat(weapons.length, 'armes') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
+      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(vehicles.length, 'véhicules') + stat(weapons.length, 'armes') + stat(trophies.length, 'trophées') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
       stat(eggs.length, 'easter eggs') + stat(countTips(), 'astuces') +
       '</div></section>' +
       '<div class="grid c3">' +
@@ -158,35 +189,37 @@
       nav('manette', '🎮', 'Manette', 'Toutes les commandes PS5 et Xbox par situation, et les raccourcis peu connus.') +
       nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
       nav('arsenal', '🚗', 'Véhicules et armes', 'Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.') +
+      nav('trophees', '🏆', 'Trophées', 'La liste complète, les trophées manquables et la feuille de route du platine, avec suivi de votre avancement.') +
       nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
       nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
       nav('astuces', '💡', 'Astuces', 'Argent, police, combat, véhicules, applis du téléphone… et les intox à ignorer.') +
       nav('sources', '🔗', 'Sources', 'Tous les sites et publications utilisés pour ce guide.') +
       '</div>' +
-      (warn.length ? '<h2 class="section-title">À savoir avant de lancer la partie</h2><div class="grid c2">' +
+      (warn.length ? '<h2 class="section-title">' + t('À savoir avant de lancer la partie') + '</h2><div class="grid c2">' +
         warn.map(function (w) {
           return '<div class="card dont"><h3>' + esc(w.text) + '</h3><p class="why">' + esc(w.why) + '</p><div class="meta">' + confBadge(w.confidence) + srcLinks(w.sources) + '</div></div>';
         }).join('') + '</div>' : '') +
-      (first.length ? '<h2 class="section-title">Les premières heures</h2><div class="grid c3">' + first.map(tipCard).join('') + '</div>' : '');
+      (first.length ? '<h2 class="section-title">' + t('Les premières heures') + '</h2><div class="grid c3">' + first.map(tipCard).join('') + '</div>' : '');
   }
-  function stat(n, l) { return '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>'; }
-  function nav(t, i, h, p) {
-    return '<a class="card navcard" href="#/' + t + '"><div class="ico">' + i + '</div><h3>' + h + '</h3><p>' + p + '</p></a>';
+  function stat(n, l) { return '<div class="stat"><b>' + n + '</b><span>' + t(l) + '</span></div>'; }
+  function nav(tab, i, h, p) {
+    return '<a class="card navcard" href="' + href(tab) + '"><div class="ico">' + i + '</div><h3>' + t(h) + '</h3><p>' + t(p) + '</p></a>';
   }
 
   /* ---------- Réglages ---------- */
-  function settingId(c, s) { return 's-' + hash(c.id + '|' + s.name + '|' + (s.platform || '')); }
+  // _k : nom français d'origine dans les données anglaises, pour que la case cochée soit la même dans les deux langues
+  function settingId(c, s) { return 's-' + hash(c.id + '|' + (s._k || s.name) + '|' + (s.platform || '')); }
   function renderSettings(sub) {
     var cats = settings.categories;
     if (sub && cats.some(function (c) { return c.id === sub; })) state.settingsCat = sub;
     var c = cats.filter(function (x) { return x.id === state.settingsCat; })[0] || cats[0];
-    if (!c) { app.innerHTML = '<p class="empty">Aucun réglage disponible.</p>'; return; }
+    if (!c) { app.innerHTML = '<p class="empty">' + t('Aucun réglage disponible.') + '</p>'; return; }
     var ids = (c.settings || []).map(function (s) { return settingId(c, s); });
     app.innerHTML =
-      '<h1>Réglages à changer</h1>' +
-      '<p class="lead">Les valeurs sont des points de départ : pour le HDR en particulier, ajustez avec les mires du jeu sur votre propre écran. Cochez ce que vous avez déjà réglé.</p>' +
+      '<h1>' + t('Réglages à changer') + '</h1>' +
+      '<p class="lead">' + t('Les valeurs sont des points de départ : pour le HDR en particulier, ajustez avec les mires du jeu sur votre propre écran. Cochez ce que vous avez déjà réglé.') + '</p>' +
       '<div class="pills" role="tablist">' + cats.map(function (x) {
-        return '<button class="pill' + (x === c ? ' on' : '') + '" role="tab" aria-selected="' + (x === c) + '" data-go="#/reglages/' + esc(x.id) + '">' +
+        return '<button class="pill' + (x === c ? ' on' : '') + '" role="tab" aria-selected="' + (x === c) + '" data-go="' + href('reglages', esc(x.id)) + '">' +
           esc(x.title) + '<span class="n">' + (x.settings || []).length + '</span></button>';
       }).join('') + '</div>' +
       (c.intro ? '<p class="note">' + esc(c.intro) + '</p>' : '') +
@@ -194,58 +227,58 @@
       '<div class="grid c2">' + (c.settings || []).map(function (s, i) {
         var id = ids[i];
         return '<label class="card setting' + (checks[id] ? ' done' : '') + '">' +
-          '<input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="Fait : ' + esc(s.name) + '">' +
+          '<input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="' + t('Fait :') + ' ' + esc(s.name) + '">' +
           '<div><h3>' + esc(s.name) + '</h3>' +
           (s.path ? '<div class="path">' + esc(s.path) + '</div>' : '') +
           '<div><span class="value">' + esc(s.recommended) + '</span>' +
-          (s['default'] ? '<span class="default">par défaut : ' + esc(s['default']) + '</span>' : '') + '</div>' +
+          (s['default'] ? '<span class="default">' + t('par défaut :') + ' ' + esc(s['default']) + '</span>' : '') + '</div>' +
           '<p class="why">' + esc(s.why) + '</p>' +
-          '<div class="meta">' + (s.platform && s.platform !== 'all' ? '<span class="badge b-info">' + esc(s.platform) + '</span>' : '') +
+          '<div class="meta">' + (s.platform && s.platform !== 'all' ? '<span class="badge b-info">' + esc(t(s.platform)) + '</span>' : '') +
           confBadge(s.confidence) + srcLinks(s.sources) + '</div></div></label>';
       }).join('') + '</div>';
   }
 
   /* ---------- Chapitres ---------- */
   function renderChapters(sub) {
-    if (!chapters.length) { app.innerHTML = '<p class="empty">Aucun chapitre disponible.</p>'; return; }
+    if (!chapters.length) { app.innerHTML = '<p class="empty">' + t('Aucun chapitre disponible.') + '</p>'; return; }
     var n = parseInt(sub, 10);
     if (n >= 1 && n <= chapters.length) state.chapter = n - 1;
     var c = chapters[state.chapter];
     var key = 'c' + c.number + '-';
-    var ids = (c.mustDo || []).map(function (m) { return key + hash(m.text); });
+    var ids = (c.mustDo || []).map(function (m) { return key + hash(m._k || m.text); });
     var notes = (chaptersData.general || {}).notes || [];
     app.innerHTML =
-      '<h1>Chapitre par chapitre</h1>' +
-      '<p class="lead">Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.</p>' +
+      '<h1>' + t('Chapitre par chapitre') + '</h1>' +
+      '<p class="lead">' + t('Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.') + '</p>' +
       '<div class="pills" role="tablist">' + chapters.map(function (x, i) {
-        return '<button class="pill' + (i === state.chapter ? ' on' : '') + '" role="tab" aria-selected="' + (i === state.chapter) + '" data-go="#/chapitres/' + x.number + '">Chapitre ' + x.number + '</button>';
+        return '<button class="pill' + (i === state.chapter ? ' on' : '') + '" role="tab" aria-selected="' + (i === state.chapter) + '" data-go="' + href('chapitres', x.number) + '">' + tf('Chapitre {n}', { n: x.number }) + '</button>';
       }).join('') + '</div>' +
-      '<div class="card"><div class="chapter-head"><span class="num">' + c.number + '</span><div><h2>' + esc(c.name || 'Chapitre ' + c.number) + '</h2>' +
-      '<div class="why">' + (c.missionCount ? c.missionCount + ' missions' : '') + (c.area ? ' · ' + esc(c.area) : '') + '</div></div></div>' +
+      '<div class="card"><div class="chapter-head"><span class="num">' + c.number + '</span><div><h2>' + esc(c.name || tf('Chapitre {n}', { n: c.number })) + '</h2>' +
+      '<div class="why">' + (c.missionCount ? pl(c.missionCount, '{n} mission', '{n} missions') : '') + (c.area ? ' · ' + esc(c.area) : '') + '</div></div></div>' +
       (c.summary ? '<p style="margin-top:12px">' + esc(c.summary) + '</p>' : '') +
-      ((c.unlocks || []).length ? '<h3 style="margin-top:14px">Ce que le chapitre débloque</h3><ul class="taglist">' + c.unlocks.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' : '') +
+      ((c.unlocks || []).length ? '<h3 style="margin-top:14px">' + t('Ce que le chapitre débloque') + '</h3><ul class="taglist">' + c.unlocks.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' : '') +
       '</div>' +
-      (c.pointOfNoReturn ? '<p class="note"><b>Point de non-retour :</b> ' + esc(c.pointOfNoReturn) + '</p>' : '') +
+      (c.pointOfNoReturn ? '<p class="note"><b>' + t('Point de non-retour :') + '</b> ' + esc(c.pointOfNoReturn) + '</p>' : '') +
       '<div class="grid c2" style="margin-top:14px">' +
-      '<div class="card do"><h2>✔ À faire absolument</h2><div class="toolbar">' + progress(ids) + '</div><ul class="checklist">' +
+      '<div class="card do"><h2>' + t('✔ À faire absolument') + '</h2><div class="toolbar">' + progress(ids) + '</div><ul class="checklist">' +
       (c.mustDo || []).map(function (m, i) {
-        return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="Fait : ' + esc(m.text) + '">' +
+        return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="' + t('Fait :') + ' ' + esc(m.text) + '">' +
           '<div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
           '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
       }).join('') + '</ul></div>' +
-      '<div class="card dont"><h2>✘ À ne pas faire</h2><ul class="checklist">' +
+      '<div class="card dont"><h2>' + t('✘ À ne pas faire') + '</h2><ul class="checklist">' +
       (c.dontDo || []).map(function (m) {
         return '<li><span class="x" aria-hidden="true">✘</span><div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
           '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
       }).join('') + '</ul></div></div>' +
-      ((c.choices || []).length ? '<details><summary>Choix et conséquences (' + c.choices.length + ')</summary><ul class="checklist">' +
+      ((c.choices || []).length ? '<details><summary>' + t('Choix et conséquences') + ' (' + c.choices.length + ')</summary><ul class="checklist">' +
         c.choices.map(function (x) { return '<li><div class="txt"><b>' + esc(x.text) + '</b><div class="why">' + esc(x.consequence) + '</div></div></li>'; }).join('') + '</ul></details>' : '') +
-      ((c.missions || []).length ? '<details><summary>Liste des missions principales (' + c.missions.length + ')</summary><ol class="missions">' +
+      ((c.missions || []).length ? '<details><summary>' + t('Liste des missions principales') + ' (' + c.missions.length + ')</summary><ol class="missions">' +
         c.missions.map(function (m) { return '<li>' + esc(typeof m === 'string' ? m : (m.title || m.name)) + '</li>'; }).join('') + '</ol>' +
         (c.missionCountNote ? '<p class="why" style="margin-top:12px">' + esc(c.missionCountNote) + '</p>' : '') + '</details>' : '') +
-      ((c.optionalMissions || []).length ? '<details><summary>Missions optionnelles et tâches annexes (' + c.optionalMissions.length + ')</summary><ul class="missions">' +
+      ((c.optionalMissions || []).length ? '<details><summary>' + t('Missions optionnelles et tâches annexes') + ' (' + c.optionalMissions.length + ')</summary><ul class="missions">' +
         c.optionalMissions.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></details>' : '') +
-      (notes.length ? '<details><summary>Remarques générales (sauvegardes, argent, fins)</summary><ul>' + notes.map(function (x) { return '<li class="why">' + linkify(x) + '</li>'; }).join('') + '</ul></details>' : '');
+      (notes.length ? '<details><summary>' + t('Remarques générales (sauvegardes, argent, fins)') + '</summary><ul>' + notes.map(function (x) { return '<li class="why">' + linkify(x) + '</li>'; }).join('') + '</ul></details>' : '');
   }
 
   /* ---------- Carte ---------- */
@@ -276,7 +309,7 @@
 
   function renderMap(sub) {
     if (sub) state.mapSel = sub;
-    if (!geo.land || !geo.land.length) { app.innerHTML = '<h1>Carte interactive</h1><p class="empty">La carte est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
+    if (!geo.land || !geo.land.length) { app.innerHTML = '<h1>' + t('Carte interactive') + '</h1><p class="empty">' + t('La carte est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
     var kinds = [];
     markers.forEach(function (m) { if (kinds.indexOf(m.kind) < 0) kinds.push(m.kind); });
     var order = Object.keys(CATS).concat(['other']);
@@ -312,7 +345,7 @@
     var bb = T && T.bbox;
     var tileLayer = T ? '<defs><clipPath id="mapclip"><rect x="' + GXtoSvg(bb.x0) + '" y="' + GYtoSvg(bb.y1) + '" width="' + (GXtoSvg(bb.x1) - GXtoSvg(bb.x0)) + '" height="' + (GYtoSvg(bb.y0) - GYtoSvg(bb.y1)) + '"/></clipPath></defs>' +
       '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g><g id="lms"></g>' : '';
-    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" tabindex="0" role="application" aria-label="Carte de Leonida. Flèches pour se déplacer, plus et moins pour zoomer. Une fois zoomé, Tab parcourt les points visibles et Entrée ouvre leur fiche. La liste des lieux sous les filtres donne accès à tous les points."><g id="vp">' +
+    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" tabindex="0" role="application" aria-label="' + t('Carte de Leonida. Flèches pour se déplacer, plus et moins pour zoomer. Une fois zoomé, Tab parcourt les points visibles et Entrée ouvre leur fiche. La liste des lieux sous les filtres donne accès à tous les points.') + '"><g id="vp">' +
       (T ? tileLayer : schematic) +
       markers.map(function (m) {
         var c = cat(m.kind);
@@ -327,23 +360,23 @@
       '</g></svg>';
 
     app.innerHTML =
-      '<h1>Carte interactive</h1>' +
-      '<p class="lead">' + (T ? 'Atlas communautaire de Leonida, avec les rues et les bâtiments : zoomez jusqu’au niveau de la rue. Les points du guide sont placés par-dessus (contour en pointillé = position incertaine).' :
-        'Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine).') + ' Molette ou pincement pour zoomer, glisser pour se déplacer. Au clavier : flèches, + et −, puis Tab et Entrée pour ouvrir un point.</p>' +
+      '<h1>' + t('Carte interactive') + '</h1>' +
+      '<p class="lead">' + (T ? t('Atlas communautaire de Leonida, avec les rues et les bâtiments : zoomez jusqu’au niveau de la rue. Les points du guide sont placés par-dessus (contour en pointillé = position incertaine).') :
+        t('Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine).')) + ' ' + t('Molette ou pincement pour zoomer, glisser pour se déplacer. Au clavier : flèches, + et −, puis Tab et Entrée pour ouvrir un point.') + '</p>' +
       '<div class="map-wrap"><div class="map-box">' + svg +
-      '<div class="map-ctl"><button data-zoom="1.5" aria-label="Zoomer">+</button><button data-zoom="0.667" aria-label="Dézoomer">−</button><button data-zoom="0" aria-label="Vue d’ensemble">⌂</button></div>' +
-      '<div class="map-hint">' + (T ? 'Fond : atlas communautaire, gtadb.org (CC BY 4.0)' : 'N ↑ · positions approximatives') + '</div></div>' +
-      '<div class="side"><div class="card"><h3>Filtres</h3><div class="legend">' +
+      '<div class="map-ctl"><button data-zoom="1.5" aria-label="' + t('Zoomer') + '">+</button><button data-zoom="0.667" aria-label="' + t('Dézoomer') + '">−</button><button data-zoom="0" aria-label="' + t('Vue d’ensemble') + '">⌂</button></div>' +
+      '<div class="map-hint">' + (T ? t('Fond : atlas communautaire, gtadb.org (CC BY 4.0)') : t('N ↑ · positions approximatives')) + '</div></div>' +
+      '<div class="side"><div class="card"><h3>' + t('Filtres') + '</h3><div class="legend">' +
       kinds.map(function (k) {
         var c = cat(k), n = markers.filter(function (m) { return m.kind === k; }).length;
         return '<button class="pill' + (state.mapOff[k] ? '' : ' on') + '" data-kind="' + k + '" aria-pressed="' + !state.mapOff[k] + '"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + '<span class="n">' + n + '</span></button>';
-      }).join('') + (LM.length ? '<button class="pill' + (state.mapOff.lm ? '' : ' on') + '" data-kind="lm" aria-pressed="' + !state.mapOff.lm + '"><span class="dot" style="background:#fff;border:2px solid #111"></span>Bâtiments et lieux nommés<span class="n">' + LM.length + '</span></button>' : '') +
-      '</div>' + (LM.length ? '<p class="why" id="lmhint" style="margin:8px 0 0;font-size:.82rem"></p>' : '') + '<div class="toolbar"><button class="linkbtn" data-all="1">Tout afficher</button><button class="linkbtn" data-all="0">Tout masquer</button></div></div>' +
-      '<div class="card detail" id="detail" role="region" aria-live="polite" aria-label="Fiche du lieu sélectionné"></div>' +
-      '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="Filtrer les lieux…" aria-label="Filtrer les lieux"><ul class="plist" id="plist"></ul></div>' +
+      }).join('') + (LM.length ? '<button class="pill' + (state.mapOff.lm ? '' : ' on') + '" data-kind="lm" aria-pressed="' + !state.mapOff.lm + '"><span class="dot" style="background:#fff;border:2px solid #111"></span>' + t('Bâtiments et lieux nommés') + '<span class="n">' + LM.length + '</span></button>' : '') +
+      '</div>' + (LM.length ? '<p class="why" id="lmhint" style="margin:8px 0 0;font-size:.82rem"></p>' : '') + '<div class="toolbar"><button class="linkbtn" data-all="1">' + t('Tout afficher') + '</button><button class="linkbtn" data-all="0">' + t('Tout masquer') + '</button></div></div>' +
+      '<div class="card detail" id="detail" role="region" aria-live="polite" aria-label="' + t('Fiche du lieu sélectionné') + '"></div>' +
+      '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="' + t('Filtrer les lieux…') + '" aria-label="' + t('Filtrer les lieux') + '"><ul class="plist" id="plist"></ul></div>' +
       '</div></div>' +
-      (T ? '<p class="why" style="margin-top:10px">Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, ainsi que leurs données de lieux nommés (GTA VI Landmarks Data), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.</p>' : '') +
-      (collectibles.length ? '<h2 class="section-title">Collectibles</h2><div class="card table-wrap"><table><thead><tr><th>Type</th><th>Nombre</th><th>Récompense</th><th>Sources</th></tr></thead><tbody>' +
+      (T ? '<p class="why" style="margin-top:10px">' + t('Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, ainsi que leurs données de lieux nommés (GTA VI Landmarks Data), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.') + '</p>' : '') +
+      (collectibles.length ? '<h2 class="section-title">' + t('Collectibles') + '</h2><div class="card table-wrap"><table><thead><tr><th>' + t('Type') + '</th><th>' + t('Nombre') + '</th><th>' + t('Récompense') + '</th><th>' + t('Sources') + '</th></tr></thead><tbody>' +
         collectibles.map(function (c) {
           return '<tr><td>' + esc(c.type) + '</td><td>' + esc(c.count || '?') + '</td><td>' + esc(c.reward || '—') + '</td><td>' + srcLinks(c.sources) + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '');
@@ -401,7 +434,7 @@
           im.setAttribute('x', sx); im.setAttribute('y', sy);
           im.setAttribute('width', sw * 1.004); im.setAttribute('height', sw * 1.004);
           im.setAttribute('preserveAspectRatio', 'none');
-          im.setAttribute('href', 'tiles/' + lv + '/' + key + '.jpg');
+          im.setAttribute('href', BASE + 'tiles/' + lv + '/' + key + '.jpg');
           tileGroups[lv].appendChild(im);
         }
       });
@@ -425,7 +458,7 @@
         }
       }
       var show = vis.length && vis.length <= 260;
-      if (lmHint) lmHint.textContent = state.mapOff.lm ? '' : show ? vis.length + ' lieux nommés affichés dans cette zone.' : 'Zoomez pour afficher les bâtiments et lieux nommés.';
+      if (lmHint) lmHint.textContent = state.mapOff.lm ? '' : show ? pl(vis.length, '{n} lieu nommé affiché dans cette zone.', '{n} lieux nommés affichés dans cette zone.') : t('Zoomez pour afficher les bâtiments et lieux nommés.');
       if (!show) { lmLayer.innerHTML = ''; return; }
       var inv = 1 / view.k, names = vis.length <= 90;
       var act = document.activeElement, keep = act && lmLayer.contains(act) ? act.getAttribute('data-i') : null;
@@ -444,11 +477,11 @@
       select(null);
       if (!l) return;
       state.lmSel = i; state.mapSel = 'l' + i;
-      document.getElementById('detail').innerHTML = '<div class="meta" style="margin:0 0 6px"><span class="dot" style="background:#fff"></span>Lieu nommé' + (l[1] ? ' · ' + esc(l[1]) : '') + '</div>' +
+      document.getElementById('detail').innerHTML = '<div class="meta" style="margin:0 0 6px"><span class="dot" style="background:#fff"></span>' + t('Lieu nommé') + (l[1] ? ' · ' + esc(l[1]) : '') + '</div>' +
         '<h3>' + esc(l[0]) + '</h3>' +
-        (l[4] ? '<p>' + esc(LMT[l[4] - 1]) + (l[7] ? ' · on peut y entrer' : '') + '</p>' : (l[7] ? '<p>On peut y entrer.</p>' : '')) +
-        (l[5] ? '<p class="why"><b>Inspiré de :</b> ' + esc(l[5]) + ' (lieu réel)</p>' : '') +
-        '<div class="meta">' + (l[6] ? '<span class="badge b-low">Non confirmé</span>' : '') +
+        (l[4] ? '<p>' + esc(tc('lieu', LMT[l[4] - 1])) + (l[7] ? ' · ' + t('on peut y entrer') : '') + '</p>' : (l[7] ? '<p>' + t('On peut y entrer.') + '</p>' : '')) +
+        (l[5] ? '<p class="why"><b>' + t('Inspiré de :') + '</b> ' + esc(l[5]) + ' (' + t('lieu réel') + ')</p>' : '') +
+        '<div class="meta">' + (l[6] ? '<span class="badge b-low">' + t('Non confirmé') + '</span>' : '') +
         '<a class="src" href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org (CC BY 4.0)</a></div>';
       if (center) focus(lmGrid(l), 24); else apply();
     }
@@ -580,8 +613,8 @@
       pl.innerHTML += lmHits.map(function (i) {
         return '<li data-lm="' + i + '" tabindex="0" role="button"><span class="dot" style="background:#fff"></span><span>' + esc(LM[i][0]) + (LM[i][1] ? ' <small>' + esc(LM[i][1]) + '</small>' : '') + '</span></li>';
       }).join('');
-      if (!pl.innerHTML) pl.innerHTML = '<li class="why">Aucun lieu ne correspond.</li>';
-      else if (LM.length && q.length < 2) pl.innerHTML += '<li class="why">Tapez un nom pour chercher aussi parmi les ' + LM.length + ' bâtiments et lieux nommés.</li>';
+      if (!pl.innerHTML) pl.innerHTML = '<li class="why">' + t('Aucun lieu ne correspond.') + '</li>';
+      else if (LM.length && q.length < 2) pl.innerHTML += '<li class="why">' + tf('Tapez un nom pour chercher aussi parmi les {n} bâtiments et lieux nommés.', { n: LM.length }) + '</li>';
       if (T) apply();
     }
     function select(id, center) {
@@ -591,15 +624,15 @@
       state.mapSel = m ? id : null;
       mapEls.mks.forEach(function (g) { g.classList.toggle('sel', g.dataset.id === id); });
       [].forEach.call(document.querySelectorAll('#plist li'), function (li) { li.classList.toggle('sel', li.dataset.id === id); });
-      if (!m) { box.innerHTML = '<p class="why">Cliquez sur un point de la carte ou sur un lieu de la liste pour voir sa fiche.</p>'; return; }
+      if (!m) { box.innerHTML = '<p class="why">' + t('Cliquez sur un point de la carte ou sur un lieu de la liste pour voir sa fiche.') + '</p>'; return; }
       var c = cat(m.kind);
       box.innerHTML = '<div class="meta" style="margin:0 0 6px"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + (m.region ? ' · ' + esc(m.region) : '') + '</div>' +
         '<h3>' + esc(m.name) + '</h3>' +
         (m.desc ? '<p>' + esc(m.desc) + '</p>' : '') +
-        (m.tip ? '<p class="why"><b>' + (m.kind === 'egg' ? 'Conditions' : 'Conseil') + ' :</b> ' + esc(m.tip) + '</p>' : '') +
-        (m.reward ? '<p class="why"><b>Récompense :</b> ' + esc(m.reward) + '</p>' : '') +
+        (m.tip ? '<p class="why"><b>' + (m.kind === 'egg' ? t('Conditions :') : t('Conseil :')) + '</b> ' + esc(m.tip) + '</p>' : '') +
+        (m.reward ? '<p class="why"><b>' + t('Récompense :') + '</b> ' + esc(m.reward) + '</p>' : '') +
         '<div class="meta">' + (m.status ? confBadge(m.status) : '') +
-        (m.conf === 'low' ? '<span class="badge b-low">Position incertaine</span>' : m.conf === 'medium' ? '<span class="badge b-mid">Position approximative</span>' : '') +
+        (m.conf === 'low' ? '<span class="badge b-low">' + t('Position incertaine') + '</span>' : m.conf === 'medium' ? '<span class="badge b-mid">' + t('Position approximative') + '</span>' : '') +
         srcLinks(m.sources) + '</div>';
       if (center) focus(m);
     }
@@ -615,18 +648,19 @@
     'reference-gta': 'Références GTA', 'reference-film-tv': 'Films et séries', 'creature-paranormal': 'Créatures et paranormal',
     'hidden-encounter': 'Rencontres cachées', 'secret-reward': 'Récompenses secrètes', 'unsolved-mystery': 'Mystères non résolus', 'funny-detail': 'Détails amusants'
   };
+  function eggCat(c) { return has(EGG_CATS, c) ? t(EGG_CATS[c]) : c || ''; }
   function renderEggs() {
     var cats = [];
     eggs.forEach(function (e) { if (cats.indexOf(e.category) < 0) cats.push(e.category); });
     app.innerHTML =
-      '<h1>Easter eggs et secrets</h1>' +
-      '<p class="lead">Tout ce que les joueurs ont trouvé jusqu’ici. Les trouvailles confirmées sont séparées des rumeurs : méfiez-vous des vidéos virales non recoupées.</p>' +
-      '<div class="pills" id="eggcats">' + pill('all', 'Tous', eggs.length, state.eggCat) + cats.map(function (c) {
-        return pill(c, EGG_CATS[c] || c, eggs.filter(function (e) { return e.category === c; }).length, state.eggCat);
+      '<h1>' + t('Easter eggs et secrets') + '</h1>' +
+      '<p class="lead">' + t('Tout ce que les joueurs ont trouvé jusqu’ici. Les trouvailles confirmées sont séparées des rumeurs : méfiez-vous des vidéos virales non recoupées.') + '</p>' +
+      '<div class="pills" id="eggcats">' + pill('all', t('Tous'), eggs.length, state.eggCat) + cats.map(function (c) {
+        return pill(c, eggCat(c), eggs.filter(function (e) { return e.category === c; }).length, state.eggCat);
       }).join('') + '</div>' +
       '<div class="toolbar"><div class="pills" id="eggstatus" style="margin:0">' +
-      pill('all', 'Tout statut', null, state.eggStatus) + pill('confirmed', 'Confirmés', null, state.eggStatus) + pill('disputed', 'Discutés', null, state.eggStatus) + pill('rumor', 'Rumeurs', null, state.eggStatus) +
-      '</div><input class="filter-input" id="eggq" type="search" placeholder="Filtrer…" aria-label="Filtrer les easter eggs" value="' + esc(state.eggQ) + '"></div>' +
+      pill('all', t('Tout statut'), null, state.eggStatus) + pill('confirmed', t('Confirmés'), null, state.eggStatus) + pill('disputed', t('Discutés'), null, state.eggStatus) + pill('rumor', t('Rumeurs'), null, state.eggStatus) +
+      '</div><input class="filter-input" id="eggq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les easter eggs') + '" value="' + esc(state.eggQ) + '"></div>' +
       '<div class="grid c2" id="egglist"></div>';
     function list() {
       var q = norm(state.eggQ);
@@ -636,13 +670,13 @@
       });
       document.getElementById('egglist').innerHTML = l.length ? l.map(function (e) {
         return '<article class="card egg"><h3>' + esc(e.name) + '</h3><div class="meta" style="margin:0">' + confBadge(e.status) +
-          '<span class="badge b-mut">' + esc(EGG_CATS[e.category] || e.category || '') + '</span></div><dl>' +
-          (e.region ? '<dt>Zone</dt><dd>' + esc(e.region) + '</dd>' : '') +
-          (e.howToFind ? '<dt>Où</dt><dd>' + esc(e.howToFind) + '</dd>' : '') +
-          (e.conditions ? '<dt>Conditions</dt><dd>' + esc(e.conditions) + '</dd>' : '') +
-          (e.reward ? '<dt>Récompense</dt><dd>' + esc(e.reward) + '</dd>' : '') + '</dl>' +
-          '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="#/carte/' + e._id + '">Voir sur la carte</a>' : '') + srcLinks(e.sources) + '</div></article>';
-      }).join('') : '<p class="empty">Aucun résultat.</p>';
+          '<span class="badge b-mut">' + esc(eggCat(e.category)) + '</span></div><dl>' +
+          (e.region ? '<dt>' + t('Zone') + '</dt><dd>' + esc(e.region) + '</dd>' : '') +
+          (e.howToFind ? '<dt>' + t('Où') + '</dt><dd>' + esc(e.howToFind) + '</dd>' : '') +
+          (e.conditions ? '<dt>' + t('Conditions') + '</dt><dd>' + esc(e.conditions) + '</dd>' : '') +
+          (e.reward ? '<dt>' + t('Récompense') + '</dt><dd>' + esc(e.reward) + '</dd>' : '') + '</dl>' +
+          '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="' + href('carte', e._id) + '">' + t('Voir sur la carte') + '</a>' : '') + srcLinks(e.sources) + '</div></article>';
+      }).join('') : '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     bindPills('eggcats', function (v) { state.eggCat = v; list(); });
     bindPills('eggstatus', function (v) { state.eggStatus = v; list(); });
@@ -663,42 +697,42 @@
 
   /* ---------- Astuces ---------- */
   var PLAT = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', reddit: 'Reddit', youtube: 'YouTube', press: 'Presse', x: 'X' };
-  function tipCard(t) {
-    var bad = t.confidence === 'debunked';
-    return '<article class="card tip' + (bad ? ' debunked' : '') + '"><h3>' + (bad ? '🚫 ' : '') + esc(t.title || '') + '</h3><p>' + esc(t.text) + '</p>' +
-      (t.why ? '<p class="why">' + esc(t.why) + '</p>' : '') +
-      '<div class="meta">' + confBadge(t.confidence) +
-      String(t.platform || '').split(/[|,\/]/).map(function (p) { p = p.trim().toLowerCase(); return PLAT[p] ? '<span class="badge b-mut">' + PLAT[p] + '</span>' : ''; }).join('') +
-      srcLinks(t.sources) + '</div></article>';
+  function tipCard(tp) {
+    var bad = tp.confidence === 'debunked';
+    return '<article class="card tip' + (bad ? ' debunked' : '') + '"><h3>' + (bad ? '🚫 ' : '') + esc(tp.title || '') + '</h3><p>' + esc(tp.text) + '</p>' +
+      (tp.why ? '<p class="why">' + esc(tp.why) + '</p>' : '') +
+      '<div class="meta">' + confBadge(tp.confidence) +
+      String(tp.platform || '').split(/[|,\/]/).map(function (p) { p = p.trim().toLowerCase(); return PLAT[p] ? '<span class="badge b-mut">' + t(PLAT[p]) + '</span>' : ''; }).join('') +
+      srcLinks(tp.sources) + '</div></article>';
   }
   function renderTips(sub) {
-    if (sub && (sub === 'all' || themes.some(function (t) { return t.id === sub; }))) state.tipTheme = sub;
+    if (sub && (sub === 'all' || themes.some(function (th) { return th.id === sub; }))) state.tipTheme = sub;
     var online = tipsData.online;
     app.innerHTML =
-      '<h1>Astuces et mécaniques cachées</h1>' +
-      '<p class="lead">Classées par thème, avec leur niveau de fiabilité. Le filtre « Intox » regroupe les fausses astuces virales à ne pas croire.</p>' +
-      '<div class="pills" id="tipthemes">' + pill('all', 'Toutes', countTips(), state.tipTheme) + themes.map(function (t) {
-        return pill(t.id, t.title, (t.tips || []).length, state.tipTheme);
+      '<h1>' + t('Astuces et mécaniques cachées') + '</h1>' +
+      '<p class="lead">' + t('Classées par thème, avec leur niveau de fiabilité. Le filtre « Intox » regroupe les fausses astuces virales à ne pas croire.') + '</p>' +
+      '<div class="pills" id="tipthemes">' + pill('all', t('Toutes'), countTips(), state.tipTheme) + themes.map(function (th) {
+        return pill(th.id, th.title, (th.tips || []).length, state.tipTheme);
       }).join('') + '</div>' +
       '<div class="toolbar"><div class="pills" id="tipconf" style="margin:0">' +
-      pill('all', 'Toute fiabilité', null, state.tipConf) + pill('ok', 'Vérifiées', null, state.tipConf) + pill('mid', 'À confirmer', null, state.tipConf) + pill('bad', 'Intox', null, state.tipConf) +
-      '</div><input class="filter-input" id="tipq" type="search" placeholder="Filtrer…" aria-label="Filtrer les astuces" value="' + esc(state.tipQ) + '"></div>' +
+      pill('all', t('Toute fiabilité'), null, state.tipConf) + pill('ok', t('Vérifiées'), null, state.tipConf) + pill('mid', t('À confirmer'), null, state.tipConf) + pill('bad', t('Intox'), null, state.tipConf) +
+      '</div><input class="filter-input" id="tipq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les astuces') + '" value="' + esc(state.tipQ) + '"></div>' +
       '<div id="tiplist"></div>' +
-      (cheats.length ? '<h2 class="section-title">Codes de triche</h2>' + (tipsData.cheats_notes ? '<p class="note">' + esc(tipsData.cheats_notes) + '</p>' : '') + '<div class="card table-wrap"><table><thead><tr><th>Nom</th><th>Code</th><th>Effet</th><th>Sources</th></tr></thead><tbody>' +
+      (cheats.length ? '<h2 class="section-title">' + t('Codes de triche') + '</h2>' + (tipsData.cheats_notes ? '<p class="note">' + esc(tipsData.cheats_notes) + '</p>' : '') + '<div class="card table-wrap"><table><thead><tr><th>' + t('Nom') + '</th><th>' + t('Code') + '</th><th>' + t('Effet') + '</th><th>' + t('Sources') + '</th></tr></thead><tbody>' +
         cheats.map(function (c) { return '<tr><td>' + esc(c.name) + '</td><td><code>' + esc(c.code) + '</code></td><td>' + esc(c.effect) + '</td><td>' + srcLinks(c.sources) + '</td></tr>'; }).join('') +
         '</tbody></table></div>' : '') +
-      (online && online.status ? '<h2 class="section-title">GTA Online</h2><div class="card"><p>' + esc(online.status) + '</p><div class="meta">' + srcLinks(online.sources) + '</div></div>' : '');
+      (online && online.status ? '<h2 class="section-title">' + t('GTA Online') + '</h2><div class="card"><p>' + esc(online.status) + '</p><div class="meta">' + srcLinks(online.sources) + '</div></div>' : '');
     function list() {
       var q = norm(state.tipQ), html = '';
       themes.forEach(function (th) {
         if (state.tipTheme !== 'all' && th.id !== state.tipTheme) return;
-        var l = (th.tips || []).filter(function (t) {
-          return (state.tipConf === 'all' || confGroup(t.confidence) === state.tipConf) &&
-            (!q || norm([t.title, t.text, t.why].join(' ')).indexOf(q) >= 0);
+        var l = (th.tips || []).filter(function (x) {
+          return (state.tipConf === 'all' || confGroup(x.confidence) === state.tipConf) &&
+            (!q || norm([x.title, x.text, x.why].join(' ')).indexOf(q) >= 0);
         });
         if (l.length) html += '<h2 class="section-title">' + esc(th.title) + '</h2><div class="grid c2">' + l.map(tipCard).join('') + '</div>';
       });
-      document.getElementById('tiplist').innerHTML = html || '<p class="empty">Aucun résultat.</p>';
+      document.getElementById('tiplist').innerHTML = html || '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     bindPills('tipthemes', function (v) { state.tipTheme = v; list(); });
     bindPills('tipconf', function (v) { state.tipConf = v; list(); });
@@ -708,35 +742,37 @@
 
   /* ---------- Manette ---------- */
   try { if (localStorage.getItem('leonida-pad') === 'xbox') state.pad = 'xbox'; } catch (e) { /* stockage indisponible */ }
+  // Noms des touches PlayStation en français et en anglais (les données anglaises disent Cross, Circle, Square)
   var PSYM = { croix: ['✕', '#7aa7ff'], rond: ['○', '#ff7a8a'], 'carré': ['□', '#f0a6e0'], triangle: ['△', '#5fe0b0'] };
+  PSYM.cross = PSYM.croix; PSYM.circle = PSYM.rond; PSYM.square = PSYM['carré'];
   var XSYM = { a: '#6bd66b', b: '#ff6b6b', x: '#5aa9ff', y: '#ffd166' };
   function keys(str) {
     if (!str) return '<span class="why">—</span>';
-    return String(str).split(/(\s\+\s|\s(?:ou|puis)\s|\s\/\s|\s>\s|,\s)/).map(function (tok, i) {
+    return String(str).split(/(\s\+\s|\s(?:ou|puis|or|then)\s|\s\/\s|\s>\s|,\s)/).map(function (tok, i) {
       if (i % 2) return '<span class="ksep">' + esc(tok.trim()) + '</span>';
       var m = tok.match(/^(.*?)(\s*\(.*\))?$/), name = (m[1] || '').trim(), mod = m[2] || '';
       if (!name) return esc(tok);
-      var low = name.toLowerCase(), ps = PSYM[low], style = '';
+      var low = name.toLowerCase(), ps = has(PSYM, low) ? PSYM[low] : null, style = '';
       if (ps) { name = ps[0] + ' ' + name; style = ' style="border-color:' + ps[1] + ';color:' + ps[1] + '"'; }
-      else if (XSYM[low]) style = ' style="border-color:' + XSYM[low] + ';color:' + XSYM[low] + '"';
+      else if (has(XSYM, low)) style = ' style="border-color:' + XSYM[low] + ';color:' + XSYM[low] + '"';
       return '<kbd' + style + '>' + esc(name) + '</kbd>' + (mod ? '<span class="kmod">' + esc(mod) + '</span>' : '');
     }).join('');
   }
   function countControls() { return ctlGroups.reduce(function (n, g) { return n + (g.controls || []).length; }, 0); }
   function renderControls(sub) {
     if (sub && (sub === 'all' || ctlGroups.some(function (g) { return g.id === sub; }))) state.ctlGroup = sub;
-    if (!ctlGroups.length) { app.innerHTML = '<h1>Commandes et raccourcis manette</h1><p class="empty">Cette page est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
+    if (!ctlGroups.length) { app.innerHTML = '<h1>' + t('Commandes et raccourcis manette') + '</h1><p class="empty">' + t('Cette page est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
     app.innerHTML =
-      '<h1>Commandes et raccourcis manette</h1>' +
-      '<p class="lead">' + esc(controls.intro || 'Toutes les commandes par situation, avec les raccourcis peu connus.') + '</p>' +
-      '<div class="toolbar"><div class="pills" id="pad" style="margin:0">' + pill('ps5', 'PS5 (DualSense)', null, state.pad) + pill('xbox', 'Xbox', null, state.pad) + '</div>' +
-      '<label class="chk"><input type="checkbox" id="ctlhidden"' + (state.ctlHidden ? ' checked' : '') + '> Raccourcis peu connus seulement</label>' +
-      '<input class="filter-input" id="ctlq" type="search" placeholder="Filtrer une action…" aria-label="Filtrer les commandes" value="' + esc(state.ctlQ) + '"></div>' +
-      '<div class="pills" id="ctlgroups">' + pill('all', 'Tout', countControls(), state.ctlGroup) + ctlGroups.map(function (g) {
+      '<h1>' + t('Commandes et raccourcis manette') + '</h1>' +
+      '<p class="lead">' + esc(controls.intro || t('Toutes les commandes par situation, avec les raccourcis peu connus.')) + '</p>' +
+      '<div class="toolbar"><div class="pills" id="pad" style="margin:0">' + pill('ps5', t('PS5 (DualSense)'), null, state.pad) + pill('xbox', t('Xbox'), null, state.pad) + '</div>' +
+      '<label class="chk"><input type="checkbox" id="ctlhidden"' + (state.ctlHidden ? ' checked' : '') + '> ' + t('Raccourcis peu connus seulement') + '</label>' +
+      '<input class="filter-input" id="ctlq" type="search" placeholder="' + t('Filtrer une action…') + '" aria-label="' + t('Filtrer les commandes') + '" value="' + esc(state.ctlQ) + '"></div>' +
+      '<div class="pills" id="ctlgroups">' + pill('all', t('Tout'), countControls(), state.ctlGroup) + ctlGroups.map(function (g) {
         return pill(g.id, g.title, (g.controls || []).length, state.ctlGroup);
       }).join('') + '</div>' +
       '<div id="ctllist"></div>' +
-      ((controls.schemes || []).length ? '<h2 class="section-title">Schémas de commandes</h2><div class="grid c2">' + controls.schemes.map(function (s) {
+      ((controls.schemes || []).length ? '<h2 class="section-title">' + t('Schémas de commandes') + '</h2><div class="grid c2">' + controls.schemes.map(function (s) {
         return '<div class="card"><h3>' + esc(s.name) + '</h3><p class="why">' + esc(s.description) + '</p></div>';
       }).join('') + '</div>' : '');
     function list() {
@@ -747,13 +783,13 @@
           return (!state.ctlHidden || c.hidden) && (!q || norm([c.action, c.note, c.ps5, c.xbox].join(' ')).indexOf(q) >= 0);
         });
         if (!l.length) return;
-        html += '<h2 class="section-title">' + esc(g.title) + '</h2><div class="card table-wrap"><table class="ctl"><thead><tr><th>Action</th><th>' +
-          (state.pad === 'ps5' ? 'PS5' : 'Xbox') + '</th><th>Précisions</th></tr></thead><tbody>' + l.map(function (c) {
-            return '<tr><td><b>' + esc(c.action) + '</b>' + (c.hidden ? ' <span class="badge b-info">Peu connu</span>' : '') + '</td><td class="keys">' + keys(c[state.pad]) + '</td><td class="why">' +
+        html += '<h2 class="section-title">' + esc(g.title) + '</h2><div class="card table-wrap"><table class="ctl"><thead><tr><th>' + t('Action') + '</th><th>' +
+          t(state.pad === 'ps5' ? 'PS5' : 'Xbox') + '</th><th>' + t('Précisions') + '</th></tr></thead><tbody>' + l.map(function (c) {
+            return '<tr><td><b>' + esc(c.action) + '</b>' + (c.hidden ? ' <span class="badge b-info">' + t('Peu connu') + '</span>' : '') + '</td><td class="keys">' + keys(c[state.pad]) + '</td><td class="why">' +
               esc(c.note || '') + '<div class="meta" style="margin-top:4px">' + (c.confidence && c.confidence !== 'high' ? confBadge(c.confidence) : '') + srcLinks(c.sources) + '</div></td></tr>';
           }).join('') + '</tbody></table></div>';
       });
-      document.getElementById('ctllist').innerHTML = html || '<p class="empty">Aucun résultat.</p>';
+      document.getElementById('ctllist').innerHTML = html || '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     bindPills('pad', function (v) { state.pad = v; try { localStorage.setItem('leonida-pad', v); } catch (e) { /* stockage indisponible */ } list(); });
     bindPills('ctlgroups', function (v) { state.ctlGroup = v; list(); });
@@ -763,34 +799,35 @@
   }
 
   /* ---------- Véhicules et armes ---------- */
-  function money(n) { return num(n) ? n.toLocaleString('fr-FR') + ' $' : null; }
+  // Prix en dollars du jeu : « 100 000 $ » en français, « $100,000 » en anglais
+  function money(n) { return !num(n) ? null : LANG === 'en' ? '$' + n.toLocaleString('en-US') : n.toLocaleString('fr-FR') + ' $'; }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function row(k, v) { return v || v === 0 ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ''; }
-  function yesNo(v) { return v === true ? 'oui' : v === false ? 'non' : null; }
-  function factsBlock(facts) {
-    return (facts || []).length ? '<details><summary>À savoir (' + facts.length + ')</summary><div class="grid c2" style="margin-top:12px">' + facts.map(function (f) {
+  function yesNo(v) { return v === true ? t('oui') : v === false ? t('non') : null; }
+  function factsBlock(facts, title) {
+    return (facts || []).length ? '<details><summary>' + t(title || 'À savoir') + ' (' + facts.length + ')</summary><div class="grid c2" style="margin-top:12px">' + facts.map(function (f) {
       return '<div class="card"><h3>' + esc(f.title) + '</h3><p class="why">' + esc(f.text) + '</p><div class="meta">' + srcLinks(f.sources) + '</div></div>';
     }).join('') + '</div></details>' : '';
   }
   function vehicleCard(v) {
     return '<article class="card egg"><h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
       (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
-      row('Immatriculation', money(v.price)) + row('Vitesse max', num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row('Places', v.seats) +
-      row('Obtention', v.howToGet) + row('Inspiré de', v.inspiration) + row('Tuning', yesNo(v.customizable)) + row('Garage', yesNo(v.storable)) + '</dl>' +
+      row(t('Immatriculation'), money(v.price)) + row(t('Vitesse max'), num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row(t('Places'), v.seats) +
+      row(t('Obtention'), v.howToGet) + row(t('Inspiré de'), v.inspiration) + row(t('Tuning'), yesNo(v.customizable)) + row(t('Garage'), yesNo(v.storable)) + '</dl>' +
       (v.note ? '<p class="why" style="margin-top:8px">' + esc(v.note) + '</p>' : '') + '<div class="meta">' + srcLinks(v.sources) + '</div></article>';
   }
   function weaponCard(w) {
     var st = w.stats || {}, parts = [];
-    if (st.damage) parts.push('dégâts ' + st.damage);
-    if (st.fireRate) parts.push('cadence ' + st.fireRate);
-    if (st.accuracy) parts.push('précision ' + st.accuracy);
-    if (st.range) parts.push('portée ' + st.range);
-    if (num(st.magazine)) parts.push('chargeur ' + st.magazine);
+    if (st.damage) parts.push(t('dégâts') + ' ' + st.damage);
+    if (st.fireRate) parts.push(t('cadence') + ' ' + st.fireRate);
+    if (st.accuracy) parts.push(t('précision') + ' ' + st.accuracy);
+    if (st.range) parts.push(t('portée') + ' ' + st.range);
+    if (num(st.magazine)) parts.push(t('chargeur') + ' ' + st.magazine);
     return '<article class="card egg"><h3>' + esc(w.name) + '</h3><div class="meta" style="margin:0">' +
-      (w.highlight ? '<span class="badge b-ok">★ ' + esc(w.highlight) + '</span>' : '') + (w.unique ? '<span class="badge b-info">Unique</span>' : '') +
+      (w.highlight ? '<span class="badge b-ok">★ ' + esc(w.highlight) + '</span>' : '') + (w.unique ? '<span class="badge b-info">' + t('Unique') + '</span>' : '') +
       '<span class="badge b-mut">' + esc(cap(w.category)) + '</span>' + confBadge(w.confidence === 'high' ? null : w.confidence) + '</div><dl>' +
-      row('Prix', money(w.price)) + row('Où acheter', w.whereToBuy) + row('Déblocage', w.unlock) + row('Gratuit', w.freeLocation) + row('Munitions', w.ammo) +
-      row('Stats', parts.join(' · ')) + row('Accessoires', (w.attachments || []).join(', ')) + row('Inspiré de', w.inspiration) + '</dl>' +
+      row(t('Prix'), money(w.price)) + row(t('Où acheter'), w.whereToBuy) + row(t('Déblocage'), w.unlock) + row(t('Gratuit'), w.freeLocation) + row(t('Munitions'), w.ammo) +
+      row(t('Stats'), parts.join(' · ')) + row(t('Accessoires'), (w.attachments || []).join(', ')) + row(t('Inspiré de'), w.inspiration) + '</dl>' +
       (w.note ? '<p class="why" style="margin-top:8px">' + esc(w.note) + '</p>' : '') + '<div class="meta">' + srcLinks(w.sources) + '</div></article>';
   }
   function renderArsenal(sub) {
@@ -800,22 +837,22 @@
     var items = isV ? vehicles : weapons, key = isV ? 'class' : 'category', data = isV ? vehData : wpnData;
     var cats = [];
     items.forEach(function (x) { if (x[key] && cats.indexOf(x[key]) < 0) cats.push(x[key]); });
-    if (!vehicles.length && !weapons.length) { app.innerHTML = '<h1>Véhicules et armes</h1><p class="empty">Cette page est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
+    if (!vehicles.length && !weapons.length) { app.innerHTML = '<h1>' + t('Véhicules et armes') + '</h1><p class="empty">' + t('Cette page est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
     app.innerHTML =
-      '<h1>Véhicules et armes</h1>' +
-      '<p class="lead">' + esc(data.intro || 'Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.') + '</p>' +
+      '<h1>' + t('Véhicules et armes') + '</h1>' +
+      '<p class="lead">' + esc(data.intro || t('Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.')) + '</p>' +
       '<div class="pills" role="tablist">' +
-      '<button class="pill' + (isV ? ' on' : '') + '" role="tab" aria-selected="' + isV + '" data-go="#/arsenal/vehicules">Véhicules<span class="n">' + vehicles.length + '</span></button>' +
-      '<button class="pill' + (!isV ? ' on' : '') + '" role="tab" aria-selected="' + !isV + '" data-go="#/arsenal/armes">Armes<span class="n">' + weapons.length + '</span></button></div>' +
+      '<button class="pill' + (isV ? ' on' : '') + '" role="tab" aria-selected="' + isV + '" data-go="' + href('arsenal', 'vehicules') + '">' + t('Véhicules') + '<span class="n">' + vehicles.length + '</span></button>' +
+      '<button class="pill' + (!isV ? ' on' : '') + '" role="tab" aria-selected="' + !isV + '" data-go="' + href('arsenal', 'armes') + '">' + t('Armes') + '<span class="n">' + weapons.length + '</span></button></div>' +
       factsBlock(data.facts) +
-      '<div class="pills" id="arscats">' + pill('all', isV ? 'Tous' : 'Toutes', items.length, state.arsCat) + pill('top', '★ À retenir', items.filter(function (x) { return x.highlight; }).length, state.arsCat) +
-      (!isV ? pill('std', 'Armes standard', items.filter(function (x) { return !x.unique; }).length, state.arsCat) + pill('uniq', 'Variantes uniques', items.filter(function (x) { return x.unique; }).length, state.arsCat) : '') +
+      '<div class="pills" id="arscats">' + pill('all', t(isV ? 'Tous' : 'Toutes'), items.length, state.arsCat) + pill('top', t('★ À retenir'), items.filter(function (x) { return x.highlight; }).length, state.arsCat) +
+      (!isV ? pill('std', t('Armes standard'), items.filter(function (x) { return !x.unique; }).length, state.arsCat) + pill('uniq', t('Variantes uniques'), items.filter(function (x) { return x.unique; }).length, state.arsCat) : '') +
       cats.map(function (c) { return pill(c, cap(c), items.filter(function (x) { return x[key] === c; }).length, state.arsCat); }).join('') + '</div>' +
-      '<div class="toolbar"><input class="filter-input" id="arsq" type="search" placeholder="Filtrer…" aria-label="Filtrer" value="' + esc(state.arsQ) + '">' +
-      '<label class="chk">Trier par <select id="arssort" class="filter-input" style="width:auto"><option value="name">nom</option><option value="price">' + (isV ? 'coût' : 'prix') + ' croissant</option><option value="priceD">' + (isV ? 'coût' : 'prix') + ' décroissant</option>' +
-      (isV && vehicles.some(function (x) { return num(x.topSpeedKmh); }) ? '<option value="speed">vitesse max</option>' : '') + '</select></label><small class="why" id="arscount" role="status"></small></div>' +
+      '<div class="toolbar"><input class="filter-input" id="arsq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer') + '" value="' + esc(state.arsQ) + '">' +
+      '<label class="chk">' + t('Trier par') + ' <select id="arssort" class="filter-input" style="width:auto"><option value="name">' + t('nom') + '</option><option value="price">' + t(isV ? 'coût croissant' : 'prix croissant') + '</option><option value="priceD">' + t(isV ? 'coût décroissant' : 'prix décroissant') + '</option>' +
+      (isV && vehicles.some(function (x) { return num(x.topSpeedKmh); }) ? '<option value="speed">' + t('vitesse max') + '</option>' : '') + '</select></label><small class="why" id="arscount" role="status"></small></div>' +
       '<div class="grid c3" id="arslist"></div>' +
-      (!isV && gear.length ? '<h2 class="section-title">Équipement</h2><div class="card table-wrap"><table><thead><tr><th>Objet</th><th>Type</th><th>Prix</th><th>Où</th><th>À savoir</th></tr></thead><tbody>' +
+      (!isV && gear.length ? '<h2 class="section-title">' + t('Équipement') + '</h2><div class="card table-wrap"><table><thead><tr><th>' + t('Objet') + '</th><th>' + t('Type') + '</th><th>' + t('Prix') + '</th><th>' + t('Où') + '</th><th>' + t('À savoir') + '</th></tr></thead><tbody>' +
         gear.map(function (g) {
           return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + esc(cap(g.type)) + '</td><td>' + esc(money(g.price) || '—') + '</td><td>' + esc(g.where || '—') + '</td><td class="why">' + esc(g.note || '') + '<div class="meta" style="margin-top:4px">' + srcLinks(g.sources) + '</div></td></tr>';
         }).join('') + '</tbody></table></div>' : '');
@@ -835,12 +872,73 @@
         if (so === 'speed') return (num(b.topSpeedKmh) ? b.topSpeedKmh : -1) - (num(a.topSpeedKmh) ? a.topSpeedKmh : -1) || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
       });
-      document.getElementById('arscount').textContent = l.length + (l.length > 1 ? ' résultats' : ' résultat');
-      document.getElementById('arslist').innerHTML = l.length ? l.map(isV ? vehicleCard : weaponCard).join('') : '<p class="empty">Aucun résultat.</p>';
+      document.getElementById('arscount').textContent = pl(l.length, '{n} résultat', '{n} résultats');
+      document.getElementById('arslist').innerHTML = l.length ? l.map(isV ? vehicleCard : weaponCard).join('') : '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     bindPills('arscats', function (v) { state.arsCat = v; list(); });
     document.getElementById('arsq').addEventListener('input', function (e) { state.arsQ = e.target.value; list(); });
     sel.addEventListener('change', function (e) { e.stopPropagation(); state.arsSort = sel.value; list(); });
+    list();
+  }
+
+  /* ---------- Trophées ---------- */
+  var GRADES = { platine: ['Platine', '#b9d6f2'], or: ['Or', '#ffd166'], argent: ['Argent', '#cfd8e3'], bronze: ['Bronze', '#d99a6c'] };
+  var GRADE_FR = { platinum: 'platine', gold: 'or', silver: 'argent' }; // au cas où les données anglaises nomment les rangs en anglais
+  function gradeOf(x) { return has(GRADE_FR, x.grade) ? GRADE_FR[x.grade] : x.grade; }
+  function gradeInfo(x) { var g = gradeOf(x); return has(GRADES, g) ? [tc('grade', GRADES[g][0]), GRADES[g][1]] : ['', '#cbd5e1']; }
+  // _k : nom français d'origine dans les données anglaises, pour que la case cochée soit la même dans les deux langues
+  function troId(x) { return 't-' + hash(x._k || x.name); }
+  // le nom français d'un trophée ne s'affiche que sur le site français (il reste cherchable partout)
+  function troNameFr(x) { return LANG === 'fr' && x.nameFr && x.nameFr !== x.name ? x.nameFr : ''; }
+  function renderTrophies() {
+    if (!trophies.length) { app.innerHTML = '<h1>' + t('Trophées') + '</h1><p class="empty">' + t('Cette page est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
+    var ids = trophies.map(troId), xb = troData.xbox || {};
+    var grades = ['platine', 'or', 'argent', 'bronze'].filter(function (g) { return trophies.some(function (x) { return gradeOf(x) === g; }); });
+    app.innerHTML =
+      '<h1>' + t('Trophées') + '</h1>' +
+      '<p class="lead">' + esc(troData.intro || t('La liste des trophées, comment les obtenir et lesquels peuvent être manqués. Cochez ceux que vous avez déjà.')) + '</p>' +
+      '<p class="note">' + t('L’avancement est enregistré dans ce navigateur uniquement. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.') +
+      (xb.count ? ' ' + tf('Sur Xbox : {n} succès', { n: esc(xb.count) }) + (xb.gamerscore ? ' ' + tf('pour {g} G', { g: esc(xb.gamerscore) }) : '') + '.' + (xb.note ? ' ' + esc(xb.note) : '') : '') + '</p>' +
+      factsBlock(troData.roadmap, 'Feuille de route du platine') +
+      '<div class="toolbar">' + progress(ids) + '</div>' +
+      '<div class="pills" id="trogrades">' + pill('all', t('Tous'), trophies.length, state.troGrade) + grades.map(function (g) {
+        return pill(g, tc('grade', GRADES[g][0]), trophies.filter(function (x) { return gradeOf(x) === g; }).length, state.troGrade);
+      }).join('') + '</div>' +
+      '<div class="toolbar"><div class="pills" id="trofilter" style="margin:0">' + pill('all', t('Tout'), null, state.troFilter) + pill('todo', t('Restants'), null, state.troFilter) +
+      pill('missable', t('Manquables'), trophies.filter(function (x) { return x.missable; }).length, state.troFilter) +
+      pill('hidden', t('Cachés'), trophies.filter(function (x) { return x.hidden; }).length, state.troFilter) + '</div>' +
+      '<input class="filter-input" id="troq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les trophées') + '" value="' + esc(state.troQ) + '"><small class="why" id="trocount" role="status"></small></div>' +
+      '<ul class="checklist card" id="trolist"></ul>';
+    function list() {
+      var q = norm(state.troQ);
+      var l = trophies.filter(function (x) {
+        var f = state.troFilter;
+        return (state.troGrade === 'all' || gradeOf(x) === state.troGrade) &&
+          (f === 'all' || (f === 'todo' ? !checks[troId(x)] : f === 'missable' ? x.missable : x.hidden)) &&
+          (!q || norm([x.name, x.nameFr, x.condition, x.tip, x.category].join(' ')).indexOf(q) >= 0);
+      });
+      document.getElementById('trocount').textContent = pl(l.length, '{n} trophée', '{n} trophées');
+      document.getElementById('trolist').innerHTML = l.length ? l.map(function (x) {
+        var id = troId(x), g = gradeInfo(x);
+        return '<li class="' + (checks[id] ? 'done' : '') + '"><input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="' + t('Obtenu :') + ' ' + esc(x.name) + '">' +
+          '<div class="txt"><b>' + esc(x.name) + '</b>' + (troNameFr(x) ? ' <span class="why">· ' + esc(troNameFr(x)) + '</span>' : '') +
+          '<div class="meta" style="margin:4px 0 6px"><span class="badge" style="color:' + g[1] + '">' + g[0] + '</span>' +
+          (num(x.gamerscore) ? '<span class="badge b-mut">' + x.gamerscore + ' G</span>' : '') +
+          (x.missable ? '<span class="badge b-bad">' + t('Manquable') + '</span>' : '') + (x.hidden ? '<span class="badge b-info">' + t('Caché') + '</span>' : '') +
+          (x.chapter ? '<a class="badge b-mut" href="' + href('chapitres', esc(x.chapter)) + '">' + tf('Chapitre {n}', { n: esc(x.chapter) }) + '</a>' : '') +
+          (x.category ? '<span class="badge b-mut">' + esc(cap(x.category)) + '</span>' : '') +
+          (num(x.rarityPct) ? '<span class="badge b-mut">' + tf('{p} des joueurs', { p: pct(x.rarityPct) }) + '</span>' : '') +
+          confBadge(x.confidence === 'high' ? null : x.confidence) + '</div>' +
+          '<div>' + esc(x.condition) + '</div>' +
+          (x.tip ? '<div class="why"><b>' + t('Conseil :') + '</b> ' + esc(x.tip) + '</div>' : '') +
+          (x.missable && x.missableWhy ? '<div class="why"><b>' + t('Manquable :') + '</b> ' + esc(x.missableWhy) + '</div>' : '') +
+          (x.difficulty ? '<div class="why"><b>' + t('Difficulté :') + '</b> ' + esc(x.difficulty) + '</div>' : '') +
+          '<div class="meta">' + srcLinks(x.sources) + '</div></div></li>';
+      }).join('') : '<li class="why">' + t('Aucun trophée ne correspond.') + '</li>';
+    }
+    bindPills('trogrades', function (v) { state.troGrade = v; list(); });
+    bindPills('trofilter', function (v) { state.troFilter = v; list(); });
+    document.getElementById('troq').addEventListener('input', function (e) { state.troQ = e.target.value; list(); });
     list();
   }
 
@@ -858,17 +956,17 @@
     places.forEach(function (p) { add(p.sources); });
     collectibles.forEach(function (p) { add(p.sources); });
     eggs.forEach(function (p) { add(p.sources); });
-    themes.forEach(function (t) { (t.tips || []).forEach(function (x) { add(x.sources); }); });
+    themes.forEach(function (th) { (th.tips || []).forEach(function (x) { add(x.sources); }); });
     cheats.forEach(function (p) { add(p.sources); });
     ctlGroups.forEach(function (g) { (g.controls || []).forEach(function (c) { add(c.sources); }); });
-    vehicles.concat(weapons, gear, vehData.facts || [], wpnData.facts || []).forEach(function (x) { add(x.sources); });
+    vehicles.concat(weapons, gear, vehData.facts || [], wpnData.facts || [], trophies, troData.roadmap || []).forEach(function (x) { add(x.sources); });
     if (tipsData.online) add(tipsData.online.sources);
     var names = Object.keys(hosts).sort();
     app.innerHTML =
-      '<h1>Sources</h1>' +
-      '<p class="lead">Ce guide reformule et recoupe les informations de ' + names.length + ' sites et comptes. Chaque fiche renvoie vers ses sources ; voici la liste complète.</p>' +
-      '<p class="note">TikTok, Instagram et Facebook ne sont pas consultables librement sans compte : les astuces venant de ces réseaux ont été retrouvées par la recherche web ou par les articles qui les relaient, et sont marquées « viral » tant qu’elles ne sont pas recoupées.</p>' +
-      (T ? '<p class="note">Fond de la carte interactive : « GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">map.gtadb.org</a> », atlas dessiné par la communauté et ses contributeurs, recadré pour ce guide. Bâtiments et lieux nommés : « GTA VI Landmarks Data (CC BY 4.0) — map.gtadb.org », filtrés et traduits. Licence : <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>' : '') +
+      '<h1>' + t('Sources') + '</h1>' +
+      '<p class="lead">' + tf('Ce guide reformule et recoupe les informations de {n} sites et comptes. Chaque fiche renvoie vers ses sources ; voici la liste complète.', { n: names.length }) + '</p>' +
+      '<p class="note">' + t('TikTok, Instagram et Facebook ne sont pas consultables librement sans compte : les astuces venant de ces réseaux ont été retrouvées par la recherche web ou par les articles qui les relaient, et sont marquées « viral » tant qu’elles ne sont pas recoupées.') + '</p>' +
+      (T ? '<p class="note">' + t('Fond de la carte interactive : « GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">map.gtadb.org</a> », atlas dessiné par la communauté et ses contributeurs, recadré pour ce guide. Bâtiments et lieux nommés : « GTA VI Landmarks Data (CC BY 4.0) — map.gtadb.org », filtrés et traduits. Licence : <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.') + '</p>' : '') +
       '<div class="card"><ul class="srclist">' + names.map(function (h) {
         var urls = Object.keys(hosts[h]);
         return '<li><b>' + esc(h) + '</b> <small>' + urls.map(function (u, i) {
@@ -881,30 +979,32 @@
   var index = [];
   settings.categories.forEach(function (c) {
     (c.settings || []).forEach(function (s) {
-      index.push({ t: s.name, s: 'Réglage · ' + c.title + ' · ' + s.recommended, h: '#/reglages/' + c.id, x: norm([s.name, s.path, s.recommended, s.why].join(' ')) });
+      index.push({ t: s.name, s: t('Réglage') + ' · ' + c.title + ' · ' + s.recommended, h: href('reglages', c.id), x: norm([s.name, s.path, s.recommended, s.why].join(' ')) });
     });
   });
   chapters.forEach(function (c) {
-    (c.mustDo || []).forEach(function (m) { index.push({ t: m.text, s: 'Chapitre ' + c.number + ' · à faire', h: '#/chapitres/' + c.number, x: norm(m.text + ' ' + m.why) }); });
-    (c.dontDo || []).forEach(function (m) { index.push({ t: m.text, s: 'Chapitre ' + c.number + ' · à éviter', h: '#/chapitres/' + c.number, x: norm(m.text + ' ' + m.why) }); });
-    (c.missions || []).forEach(function (m) { m = typeof m === 'string' ? m : (m.title || m.name || ''); index.push({ t: m, s: 'Mission · chapitre ' + c.number, h: '#/chapitres/' + c.number, x: norm(m) }); });
+    var ch = tf('Chapitre {n}', { n: c.number }), h = href('chapitres', c.number);
+    (c.mustDo || []).forEach(function (m) { index.push({ t: m.text, s: ch + ' · ' + t('à faire'), h: h, x: norm(m.text + ' ' + m.why) }); });
+    (c.dontDo || []).forEach(function (m) { index.push({ t: m.text, s: ch + ' · ' + t('à éviter'), h: h, x: norm(m.text + ' ' + m.why) }); });
+    (c.missions || []).forEach(function (m) { m = typeof m === 'string' ? m : (m.title || m.name || ''); index.push({ t: m, s: t('Mission') + ' · ' + tf('chapitre {n}', { n: c.number }), h: h, x: norm(m) }); });
   });
   markers.forEach(function (m) {
-    index.push({ t: m.name, s: cat(m.kind)[0] + (m.region ? ' · ' + m.region : ''), h: '#/carte/' + m.id, x: norm([m.name, m.region, m.desc, m.tip].join(' ')) });
+    index.push({ t: m.name, s: cat(m.kind)[0] + (m.region ? ' · ' + m.region : ''), h: href('carte', m.id), x: norm([m.name, m.region, m.desc, m.tip].join(' ')) });
   });
   eggs.forEach(function (e) {
-    if (!e._onMap) index.push({ t: e.name, s: 'Easter egg' + (e.region ? ' · ' + e.region : ''), h: '#/secrets', x: norm([e.name, e.region, e.howToFind].join(' ')) });
+    if (!e._onMap) index.push({ t: e.name, s: t('Easter egg') + (e.region ? ' · ' + e.region : ''), h: href('secrets'), x: norm([e.name, e.region, e.howToFind].join(' ')) });
   });
   themes.forEach(function (th) {
-    (th.tips || []).forEach(function (t) { index.push({ t: t.title || t.text, s: 'Astuce · ' + th.title, h: '#/astuces/' + th.id, x: norm([t.title, t.text, t.why].join(' ')) }); });
+    (th.tips || []).forEach(function (x) { index.push({ t: x.title || x.text, s: t('Astuce') + ' · ' + th.title, h: href('astuces', th.id), x: norm([x.title, x.text, x.why].join(' ')) }); });
   });
   ctlGroups.forEach(function (g) {
-    (g.controls || []).forEach(function (c) { index.push({ t: c.action, s: 'Manette · ' + g.title + ' · ' + (c.ps5 || '') + ' / ' + (c.xbox || ''), h: '#/manette/' + g.id, x: norm([c.action, c.note].join(' ')) }); });
+    (g.controls || []).forEach(function (c) { index.push({ t: c.action, s: t('Manette') + ' · ' + g.title + ' · ' + (c.ps5 || '') + ' / ' + (c.xbox || ''), h: href('manette', g.id), x: norm([c.action, c.note].join(' ')) }); });
   });
-  vehicles.forEach(function (v) { index.push({ t: v.name, s: 'Véhicule · ' + cap(v['class']) + (v.highlight ? ' · ' + v.highlight : ''), h: '#/arsenal/vehicules', x: norm([v.name, v.brand, v['class'], v.howToGet, v.note, v.inspiration].join(' ')) }); });
-  weapons.forEach(function (w) { index.push({ t: w.name, s: 'Arme · ' + cap(w.category) + (w.highlight ? ' · ' + w.highlight : ''), h: '#/arsenal/armes', x: norm([w.name, w.category, w.unlock, w.whereToBuy, w.freeLocation, w.note].join(' ')) }); });
-  LM.forEach(function (l, i) { index.push({ t: l[0], s: 'Lieu nommé sur la carte' + (l[1] ? ' · ' + l[1] : ''), h: '#/carte/l' + i, x: norm(l[0] + ' ' + l[1] + ' ' + l[5]) }); });
-  cheats.forEach(function (c) { index.push({ t: c.name, s: 'Code de triche · ' + c.effect, h: '#/astuces', x: norm(c.name + ' ' + c.effect) }); });
+  vehicles.forEach(function (v) { index.push({ t: v.name, s: t('Véhicule') + ' · ' + cap(v['class']) + (v.highlight ? ' · ' + v.highlight : ''), h: href('arsenal', 'vehicules'), x: norm([v.name, v.brand, v['class'], v.howToGet, v.note, v.inspiration].join(' ')) }); });
+  weapons.forEach(function (w) { index.push({ t: w.name, s: t('Arme') + ' · ' + cap(w.category) + (w.highlight ? ' · ' + w.highlight : ''), h: href('arsenal', 'armes'), x: norm([w.name, w.category, w.unlock, w.whereToBuy, w.freeLocation, w.note].join(' ')) }); });
+  trophies.forEach(function (x) { index.push({ t: x.name + (troNameFr(x) ? ' · ' + troNameFr(x) : ''), s: t('Trophée') + ' · ' + gradeInfo(x)[0] + (x.missable ? ' · ' + t('manquable') : ''), h: href('trophees'), x: norm([x.name, x.nameFr, x.condition, x.tip].join(' ')) }); });
+  LM.forEach(function (l, i) { index.push({ t: l[0], s: t('Lieu nommé sur la carte') + (l[1] ? ' · ' + l[1] : ''), h: href('carte', 'l' + i), x: norm(l[0] + ' ' + l[1] + ' ' + l[5]) }); });
+  cheats.forEach(function (c) { index.push({ t: c.name, s: t('Code de triche') + ' · ' + c.effect, h: href('astuces'), x: norm(c.name + ' ' + c.effect) }); });
 
   var qInput = document.getElementById('q'), resBox = document.getElementById('results');
   qInput.addEventListener('input', function () {
@@ -912,11 +1012,11 @@
     if (!words.length || words.join('').length < 2) { resBox.hidden = true; return; }
     var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); });
     // les fiches dont le titre contient les mots cherchés passent en premier
-    function rank(i) { var t = norm(i.t); return words.every(function (w) { return t.indexOf(w) >= 0; }) ? (t.indexOf(words[0]) === 0 ? 0 : 1) : 2; }
+    function rank(i) { var ti = norm(i.t); return words.every(function (w) { return ti.indexOf(w) >= 0; }) ? (ti.indexOf(words[0]) === 0 ? 0 : 1) : 2; }
     hits = hits.map(function (i, n) { return [rank(i), n, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 30).map(function (r) { return r[2]; });
     resBox.innerHTML = hits.length ? hits.map(function (i) {
       return '<a href="' + i.h + '">' + esc(i.t.length > 90 ? i.t.slice(0, 90) + '…' : i.t) + '<small>' + esc(i.s) + '</small></a>';
-    }).join('') : '<div class="none">Aucun résultat.</div>';
+    }).join('') : '<div class="none">' + t('Aucun résultat.') + '</div>';
     resBox.hidden = false;
   });
   qInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { resBox.hidden = true; qInput.blur(); } });
@@ -925,17 +1025,52 @@
   });
 
   /* ---------- Navigation ---------- */
-  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['sources', 'Sources']];
   var current = null;
-  function route() {
+
+  /* Textes fixes de la page (en-tête, pied de page) : écrits ici pour que en/index.html n'ait rien à traduire */
+  var tabsBox = document.getElementById('tabs'), langBox = document.getElementById('lang'), brand = document.getElementById('brand');
+  tabsBox.setAttribute('aria-label', t('Sections'));
+  tabsBox.innerHTML = TABS.map(function (x) { return '<a href="' + href(x[0]) + '" data-tab="' + x[0] + '">' + t(x[1]) + '</a>'; }).join('');
+  if (brand) { brand.setAttribute('href', href('accueil')); brand.setAttribute('aria-label', t('Accueil')); }
+  qInput.setAttribute('placeholder', t('Rechercher partout…'));
+  qInput.setAttribute('aria-label', t('Rechercher dans tout le guide'));
+  resBox.setAttribute('aria-label', t('Résultats de la recherche'));
+  app.setAttribute('aria-label', t('Contenu'));
+  var disclaimer = document.getElementById('disclaimer');
+  if (disclaimer) disclaimer.textContent = t('Guide de fans non officiel, sans lien avec Rockstar Games ni Take-Two Interactive. Grand Theft Auto est une marque de Take-Two Interactive.') + ' ' +
+    t('Les informations viennent de guides et de publications de joueurs, reformulées et vérifiées autant que possible : le niveau de fiabilité est indiqué sur chaque fiche.');
+
+  /* Choix de la langue : même page et même sous-page dans l'autre langue */
+  var LANGS = [['fr', 'FR', 'Français', 'index.html'], ['en', 'EN', 'English', 'en/index.html']];
+  if (langBox) langBox.setAttribute('aria-label', t('Langue'));
+  function renderLang(tab, sub) {
+    if (!langBox) return;
+    var s = sub == null ? null : encodeURIComponent(sub);
+    langBox.innerHTML = LANGS.map(function (l, i) {
+      var cur = l[0] === LANG, name = l[2] + ' (' + l[1] + ')';
+      return (i ? '<span aria-hidden="true">|</span>' : '') +
+        '<a href="' + (cur ? '' : BASE + l[3]) + linkFor(l[0], tab, s) + '" lang="' + l[0] + '" hreflang="' + l[0] + '" aria-label="' + name + '" title="' + name + '"' + (cur ? ' aria-current="true"' : '') + '>' + l[1] + '</a>';
+    }).join('');
+  }
+
+  // L'adresse peut utiliser les noms français ou anglais, quelle que soit la langue de la page (liens partagés)
+  function parseHash() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
-    var tab = ROUTES[parts[0]] ? parts[0] : 'accueil';
+    var tab = has(ROUTES, parts[0]) ? parts[0] : has(SLUG_FR, parts[0]) ? SLUG_FR[parts[0]] : 'accueil';
     var sub = parts[1] ? decodeURIComponent(parts[1]) : null;
+    if (sub && tab === 'arsenal' && has(SUB_FR, sub)) sub = SUB_FR[sub];
+    return { tab: tab, sub: sub };
+  }
+  function route() {
+    var r = parseHash(), tab = r.tab, sub = r.sub;
     [].forEach.call(document.querySelectorAll('#tabs a'), function (a) {
       var on = a.dataset.tab === tab;
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    renderLang(tab, sub);
     var keepScroll = current === tab && tab !== 'carte';
     var y = window.scrollY;
     ROUTES[tab](sub);
@@ -961,6 +1096,15 @@
     if (again) again.focus({ preventScroll: true }); // la page est redessinée : on rend le focus à la case
   });
   window.addEventListener('hashchange', route);
-  document.getElementById('updated').textContent = 'Dernière mise à jour : ' + (D.updated || '30 novembre 2026') + '.';
+  var CFG = window.GTA6_CONFIG || {}, BUILD = window.GTA6_BUILD || {};
+  function buildDate() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(BUILD.date || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  }
+  document.getElementById('updated').textContent = t('Version') + ' ' + (CFG.version || '1.0.0') + (buildDate() ? ' · ' + tf('mise à jour du {d}', { d: buildDate() }) : '') + (BUILD.stamp ? ' (build ' + BUILD.stamp + ')' : '') + '.';
+  document.getElementById('sitelinks').innerHTML =
+    (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
+      '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +
+    (okUrl(CFG.donateUrl) ? '<a class="btn btn-give" href="' + esc(CFG.donateUrl) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');
   route();
 })();

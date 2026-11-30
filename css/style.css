@@ -76,6 +76,13 @@ button, input, select { font: inherit; color: inherit; }
 .results small { display: block; color: var(--muted); }
 .results .none { padding: 12px; color: var(--muted); }
 
+/* Choix de la langue (FR | EN) */
+.lang { display: flex; align-items: center; gap: 2px; flex: none; color: var(--line); font-weight: 700; font-size: .85rem; }
+.lang a { min-width: 38px; padding: 8px 9px; border-radius: 999px; text-align: center; text-decoration: none; color: var(--muted); }
+.lang a:hover { color: var(--text); background: var(--card); }
+.lang a[aria-current] { color: var(--text); background: var(--card2); }
+.lang a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
 main { max-width: 1240px; margin: 0 auto; padding: 28px clamp(12px, 3vw, 32px) 60px; outline: none; }
 .lead { color: var(--muted); max-width: 70ch; font-size: 1.05rem; }
 .foot { border-top: 1px solid var(--line); padding: 22px clamp(12px, 3vw, 32px); color: var(--muted); font-size: .85rem; max-width: 1240px; margin: 0 auto; }
@@ -206,7 +213,7 @@ code { font-family: ui-monospace, Menlo, monospace; background: var(--bg2); padd
   .map-wrap { grid-template-columns: 1fr; }
   .side { max-height: none; }
   .map-box { height: 62vh; }
-  .search { width: 100%; }
+  .search { width: auto; flex: 1 1 200px; } /* la recherche partage sa ligne avec le choix de la langue */
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
@@ -239,3 +246,9 @@ kbd { display: inline-block; padding: 2px 9px; border-radius: 7px; border: 1px s
 
 select.filter-input { padding: 7px 12px; }
 .egg h3 small { font-weight: 500; font-size: .8rem; }
+
+.sitelinks { display: flex; flex-wrap: wrap; gap: 10px; }
+.sitelinks:empty { display: none; }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.btn:hover { border-color: var(--teal); }
+.btn-give { background: var(--grad); color: #1a0b1c; border-color: transparent; }

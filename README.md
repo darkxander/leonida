@@ -2,7 +2,7 @@
 
 Guide de fans non officiel pour GTA 6 : réglages (HDR, conduite, visée…), à faire et à éviter par chapitre, carte interactive schématique, easter eggs et astuces.
 
-Site statique, sans dépendance : ouvrir `index.html` ou publier avec GitHub Pages.
+Site statique, sans dépendance : ouvrir `index.html` (français) ou `en/index.html` (anglais), ou publier avec GitHub Pages.
 
 ## Mettre à jour le contenu
 
@@ -11,6 +11,18 @@ Les données sont dans `data/src/*.json`. Après toute modification (données, `
 ```sh
 ./tools/build-data.sh
 ```
+
+## Deux langues : français et anglais
+
+Le site français est à la racine (`index.html`), le site anglais dans `en/` (`en/index.html`). Le bouton « FR | EN » de l'en-tête passe de l'un à l'autre en gardant la page ouverte, et les cases cochées sont communes aux deux langues.
+
+- **Données en français** : `data/src/*.json` (la référence), converties en `data/*.js`.
+- **Données en anglais** : `data/src/en/*.json`, converties en `data/en/*.js`. Un fichier absent est remplacé par sa version française, et le script le signale. Dans ces fichiers, le champ `_k` garde le nom français d'origine : il sert d'identifiant commun pour les cases cochées, ne pas le modifier.
+- **Textes de l'interface** (menus, titres, boutons, messages) : écrits en français dans `js/app.js` à travers la fonction `t('…')`, et traduits dans `js/i18n.js`, un dictionnaire « texte français → texte anglais ». Un texte absent du dictionnaire s'affiche en français sur le site anglais.
+- **Page anglaise** : `en/index.html` est générée à partir de `index.html` (langue, titre, description, chemins en `../`, données de `data/en/`). Ne pas la modifier à la main : changer `index.html`, ou le titre et la description en anglais dans `tools/build-data.sh`.
+- **Adresses** : `#/reglages`, `#/arsenal/armes`… en français, `#/settings`, `#/garage/weapons`… en anglais. Les deux jeux d'adresses fonctionnent sur les deux sites.
+
+`./tools/build-data.sh` reconstruit les deux sites d'un coup : données françaises et anglaises, `en/index.html` et numéro de version des fichiers.
 
 ## Crédits
 
