@@ -100,11 +100,12 @@
   }
 
   /* Cases cochées, mémorisées dans le navigateur */
-  var checks = {};
+  var checks = {}, onChecks = null;
   try { checks = JSON.parse(localStorage.getItem('leonida-checks') || '{}'); } catch (e) { checks = {}; }
   function setCheck(id, on) {
     if (on) checks[id] = 1; else delete checks[id];
     try { localStorage.setItem('leonida-checks', JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ }
+    if (onChecks) onChecks();
   }
   function progress(ids) {
     var done = ids.filter(function (i) { return checks[i]; }).length;
@@ -1102,6 +1103,86 @@
     return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   }
   document.getElementById('updated').textContent = t('Version') + ' ' + (CFG.version || '1.0.0') + (buildDate() ? ' · ' + tf('mise à jour du {d}', { d: buildDate() }) : '') + (BUILD.stamp ? ' (build ' + BUILD.stamp + ')' : '') + '.';
+  /* ---------- Export et import de l'avancement ---------- */
+  (function () {
+    var box = document.getElementById('progressbox');
+    if (!box) return;
+    var pending = null; // avancement lu dans un fichier, en attente du choix « fusionner » ou « remplacer »
+    var ID_OK = /^[a-z0-9-]{2,40}$/;
+    function count(o) { return Object.keys(o).length; }
+    function draw(msg) {
+      var n = count(checks);
+      box.innerHTML = '<h3>' + t('Mon avancement') + '</h3>' +
+        '<p>' + pl(n, '{n} case cochée', '{n} cases cochées') + t('. Votre avancement est enregistré dans ce navigateur uniquement : exportez-le dans un fichier pour le retrouver sur un autre appareil ou après avoir vidé le navigateur.') + '</p>' +
+        '<div class="sitelinks">' +
+        (pending ? '<span>' + pl(count(pending), 'Fichier lu : {n} case cochée.', 'Fichier lu : {n} cases cochées.') + '</span>' +
+          '<button type="button" class="btn" data-pg="merge">' + t('Fusionner avec mon avancement') + '</button>' +
+          '<button type="button" class="btn" data-pg="replace">' + t('Remplacer mon avancement') + '</button>' +
+          '<button type="button" class="btn" data-pg="cancel">' + t('Annuler') + '</button>'
+          : '<button type="button" class="btn" data-pg="export"' + (n ? '' : ' disabled') + '>' + t('⬇ Exporter mon avancement') + '</button>' +
+          '<button type="button" class="btn" data-pg="import">' + t('⬆ Importer un fichier') + '</button>' +
+          '<input type="file" id="pgfile" accept="application/json,.json" hidden>') +
+        '</div><p class="why" role="status" id="pgmsg">' + esc(msg || '') + '</p>';
+    }
+    function save() {
+      try { localStorage.setItem('leonida-checks', JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ }
+    }
+    function exportFile() {
+      var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var data = { app: 'leonida-guide', format: 1, exported: d.toISOString(), checks: Object.keys(checks) };
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+      a.download = (LANG === 'en' ? 'leonida-guide-progress-' : 'leonida-guide-avancement-') + day + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      draw(tf('Fichier « {f} » téléchargé.', { f: a.download }));
+    }
+    function readFile(file) {
+      if (!file) return;
+      if (file.size > 500000) { draw(t('Ce fichier est trop volumineux pour être un export du guide.')); return; }
+      var r = new FileReader();
+      r.onload = function () {
+        var list = null;
+        try {
+          var d = JSON.parse(r.result);
+          if (d && d.app === 'leonida-guide' && Array.isArray(d.checks)) list = d.checks;
+        } catch (e) { list = null; }
+        if (!list) { draw(t('Ce fichier n’est pas un export du guide : rien n’a été modifié.')); return; }
+        pending = {};
+        list.forEach(function (id) { if (typeof id === 'string' && ID_OK.test(id) && count(pending) < 5000) pending[id] = 1; });
+        draw('');
+      };
+      r.onerror = function () { draw(t('Le fichier n’a pas pu être lu.')); };
+      r.readAsText(file);
+    }
+    function apply(replace) {
+      var before = count(checks);
+      if (replace) Object.keys(checks).forEach(function (k) { delete checks[k]; });
+      Object.keys(pending).forEach(function (k) { checks[k] = 1; });
+      var n = count(checks);
+      pending = null;
+      save();
+      route();
+      draw(replace ? pl(n, 'Avancement remplacé : {n} case cochée.', 'Avancement remplacé : {n} cases cochées.')
+        : pl(n - before, 'Import terminé : {n} case ajoutée.', 'Import terminé : {n} cases ajoutées.'));
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pg]');
+      if (!b) return;
+      var a = b.dataset.pg;
+      if (a === 'export') exportFile();
+      else if (a === 'import') document.getElementById('pgfile').click();
+      else if (a === 'merge') apply(false);
+      else if (a === 'replace') apply(true);
+      else { pending = null; draw(t('Import annulé : rien n’a été modifié.')); }
+    });
+    box.addEventListener('change', function (e) {
+      if (e.target.id === 'pgfile') readFile(e.target.files[0]);
+    });
+    onChecks = function () { if (!pending) draw(''); };
+    draw('');
+  })();
+
   document.getElementById('sitelinks').innerHTML =
     (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
       '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +

@@ -252,3 +252,11 @@ select.filter-input { padding: 7px 12px; }
 .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; font-size: .92rem; }
 .btn:hover { border-color: var(--teal); }
 .btn-give { background: var(--grad); color: #1a0b1c; border-color: transparent; }
+
+.progressbox { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px 18px; margin: 0 0 16px; color: var(--text); }
+.progressbox h3 { margin-bottom: 4px; }
+.progressbox p { color: var(--muted); margin: 0 0 10px; }
+.progressbox .sitelinks { align-items: center; }
+.progressbox #pgmsg { margin: 8px 0 0; min-height: 1.2em; }
+button.btn { cursor: pointer; font: inherit; font-weight: 600; font-size: .92rem; }
+button.btn:disabled { opacity: .45; cursor: not-allowed; }
