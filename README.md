@@ -6,7 +6,7 @@ Site statique, sans dépendance : ouvrir `index.html` ou publier avec GitHub Pag
 
 ## Mettre à jour le contenu
 
-Les données sont dans `data/src/*.json`. Après modification :
+Les données sont dans `data/src/*.json`. Après toute modification (données, `js/` ou `css/`), lancer ce script : il régénère les données et change le numéro de version des fichiers pour que les navigateurs ne gardent pas l'ancienne version en cache.
 
 ```sh
 ./tools/build-data.sh
