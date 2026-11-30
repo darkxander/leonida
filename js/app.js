@@ -1,0 +1,651 @@
+(function () {
+  'use strict';
+
+  /* ---------- Données ---------- */
+  var D = window.GTA6 || {};
+  var settings = D.settings || { categories: [] };
+  var chaptersData = D.chapters || { chapters: [] };
+  var chapters = chaptersData.chapters || [];
+  var mapData = D.map || {};
+  var geo = mapData.geography || {};
+  var places = mapData.places || [];
+  var collectibles = mapData.collectibles || [];
+  var eggs = (D.eastereggs || {}).eggs || [];
+  var tipsData = D.tips || {};
+  var themes = tipsData.themes || [];
+  var cheats = tipsData.cheats || [];
+
+  var app = document.getElementById('app');
+
+  /* ---------- Outils ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function host(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return null; }
+  }
+  function okUrl(u) { return /^https?:\/\//i.test(u || ''); }
+  function srcLinks(list) {
+    var seen = {};
+    return (list || []).filter(okUrl).map(function (u) {
+      var h = host(u);
+      if (!h || seen[h]) return '';
+      seen[h] = 1;
+      return '<a class="src" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(h) + '</a>';
+    }).join(' ');
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  var CONF = {
+    high: ['Vérifié', 'b-ok'], verified: ['Vérifié', 'b-ok'], confirmed: ['Confirmé', 'b-ok'],
+    medium: ['Probable', 'b-mid'], single: ['Source unique', 'b-mid'], disputed: ['Discuté', 'b-mid'],
+    low: ['Non vérifié', 'b-low'], 'viral-unverified': ['Viral, non vérifié', 'b-low'], rumor: ['Rumeur', 'b-low'],
+    debunked: ['Intox', 'b-bad']
+  };
+  function confBadge(c) {
+    var v = CONF[c];
+    return v ? '<span class="badge ' + v[1] + '">' + v[0] + '</span>' : '';
+  }
+  function confGroup(c) {
+    if (c === 'debunked') return 'bad';
+    if (c === 'high' || c === 'verified' || c === 'confirmed') return 'ok';
+    return 'mid';
+  }
+
+  /* Cases cochées, mémorisées dans le navigateur */
+  var checks = {};
+  try { checks = JSON.parse(localStorage.getItem('leonida-checks') || '{}'); } catch (e) { checks = {}; }
+  function setCheck(id, on) {
+    if (on) checks[id] = 1; else delete checks[id];
+    try { localStorage.setItem('leonida-checks', JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ }
+  }
+  function progress(ids) {
+    var done = ids.filter(function (i) { return checks[i]; }).length;
+    var pct = ids.length ? Math.round(done / ids.length * 100) : 0;
+    return '<div class="progress" title="' + done + ' / ' + ids.length + '"><i style="width:' + pct + '%"></i></div>' +
+      '<small class="why">' + done + ' / ' + ids.length + '</small>';
+  }
+
+  /* ---------- Catégories de la carte ---------- */
+  var CATS = {
+    safehouse: ['Planques et propriétés', '#4ade80', '🏠'],
+    'shop-weapons': ['Armureries', '#ff6b6b', '🔫'],
+    'shop-clothes': ['Vêtements et look', '#c084fc', '👕'],
+    'shop-mods': ['Garages et tuning', '#fb923c', '🔧'],
+    activity: ['Activités', '#5aa9ff', '🎯'],
+    money: ['Argent', '#ffd166', '💰'],
+    vehicle: ['Véhicules rares', '#2fe0c8', '🚗'],
+    weapon: ['Armes et gilets', '#f87171', '🗡️'],
+    collectible: ['Collectibles', '#fde68a', '⭐'],
+    travel: ['Transports', '#93c5fd', '✈️'],
+    service: ['Services', '#e5e7eb', '➕'],
+    viewpoint: ['Lieux à voir', '#f0abfc', '📷'],
+    egg: ['Easter eggs', '#ff4fa3', '🥚']
+  };
+  function cat(c) { return CATS[c] || ['Autres', '#cbd5e1', '📍']; }
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+
+  var markers = [];
+  places.forEach(function (p, i) {
+    if (!num(p.x) || !num(p.y)) return;
+    markers.push({
+      id: 'p' + i, kind: CATS[p.category] ? p.category : 'other', name: p.name, x: p.x, y: p.y, region: p.region,
+      desc: p.description, tip: p.tip, conf: p.confidence, sources: p.sources
+    });
+  });
+  eggs.forEach(function (e, i) {
+    e._id = 'e' + i;
+    if (!num(e.x) || !num(e.y)) return;
+    e._onMap = true;
+    markers.push({
+      id: e._id, kind: 'egg', name: e.name, x: e.x, y: e.y, region: e.region,
+      desc: e.howToFind, tip: e.conditions, reward: e.reward, conf: e.posConfidence, status: e.status, sources: e.sources
+    });
+  });
+
+  /* ---------- État ---------- */
+  var state = {
+    settingsCat: (settings.categories[0] || {}).id,
+    chapter: 0,
+    mapOff: {},
+    mapSel: null,
+    eggCat: 'all', eggStatus: 'all', eggQ: '',
+    tipTheme: 'all', tipConf: 'all', tipQ: ''
+  };
+
+  /* ---------- Accueil ---------- */
+  function countTips() { return themes.reduce(function (n, t) { return n + (t.tips || []).length; }, 0); }
+  function countSettings() { return settings.categories.reduce(function (n, c) { return n + (c.settings || []).length; }, 0); }
+
+  function renderHome() {
+    var ch1 = chapters[0] || {};
+    var warn = (ch1.dontDo || []).slice(0, 4);
+    var first = [];
+    themes.forEach(function (t) {
+      if (first.length < 6 && /start|debut|début|premi/i.test((t.id || '') + ' ' + (t.title || ''))) {
+        first = (t.tips || []).filter(function (x) { return x.confidence !== 'debunked'; }).slice(0, 6);
+      }
+    });
+    app.innerHTML =
+      '<section class="hero">' +
+      '<h1>Tout ce qu’il faut savoir pour <span>profiter de Leonida</span></h1>' +
+      '<p class="lead">Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, sur Reddit, YouTube, TikTok, Instagram et Facebook.</p>' +
+      '<div class="stats">' +
+      stat(countSettings(), 'réglages') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
+      stat(eggs.length, 'easter eggs') + stat(countTips(), 'astuces') +
+      '</div></section>' +
+      '<div class="grid c3">' +
+      nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
+      nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
+      nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
+      nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
+      nav('astuces', '💡', 'Astuces', 'Argent, police, combat, véhicules, applis du téléphone… et les intox à ignorer.') +
+      nav('sources', '🔗', 'Sources', 'Tous les sites et publications utilisés pour ce guide.') +
+      '</div>' +
+      (warn.length ? '<h2 class="section-title">À savoir avant de lancer la partie</h2><div class="grid c2">' +
+        warn.map(function (w) {
+          return '<div class="card dont"><h3>' + esc(w.text) + '</h3><p class="why">' + esc(w.why) + '</p><div class="meta">' + confBadge(w.confidence) + srcLinks(w.sources) + '</div></div>';
+        }).join('') + '</div>' : '') +
+      (first.length ? '<h2 class="section-title">Les premières heures</h2><div class="grid c3">' + first.map(tipCard).join('') + '</div>' : '');
+  }
+  function stat(n, l) { return '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>'; }
+  function nav(t, i, h, p) {
+    return '<a class="card navcard" href="#/' + t + '"><div class="ico">' + i + '</div><h3>' + h + '</h3><p>' + p + '</p></a>';
+  }
+
+  /* ---------- Réglages ---------- */
+  function settingId(c, s) { return 's-' + hash(c.id + '|' + s.name + '|' + (s.platform || '')); }
+  function renderSettings(sub) {
+    var cats = settings.categories;
+    if (sub && cats.some(function (c) { return c.id === sub; })) state.settingsCat = sub;
+    var c = cats.filter(function (x) { return x.id === state.settingsCat; })[0] || cats[0];
+    if (!c) { app.innerHTML = '<p class="empty">Aucun réglage disponible.</p>'; return; }
+    var ids = (c.settings || []).map(function (s) { return settingId(c, s); });
+    app.innerHTML =
+      '<h1>Réglages à changer</h1>' +
+      '<p class="lead">Les valeurs sont des points de départ : pour le HDR en particulier, ajustez avec les mires du jeu sur votre propre écran. Cochez ce que vous avez déjà réglé.</p>' +
+      '<div class="pills" role="tablist">' + cats.map(function (x) {
+        return '<button class="pill' + (x === c ? ' on' : '') + '" role="tab" aria-selected="' + (x === c) + '" data-go="#/reglages/' + esc(x.id) + '">' +
+          esc(x.title) + '<span class="n">' + (x.settings || []).length + '</span></button>';
+      }).join('') + '</div>' +
+      (c.intro ? '<p class="note">' + esc(c.intro) + '</p>' : '') +
+      '<div class="toolbar">' + progress(ids) + '</div>' +
+      '<div class="grid c2">' + (c.settings || []).map(function (s, i) {
+        var id = ids[i];
+        return '<label class="card setting' + (checks[id] ? ' done' : '') + '">' +
+          '<input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="Réglage fait">' +
+          '<div><h3>' + esc(s.name) + '</h3>' +
+          (s.path ? '<div class="path">' + esc(s.path) + '</div>' : '') +
+          '<div><span class="value">' + esc(s.recommended) + '</span>' +
+          (s['default'] ? '<span class="default">par défaut : ' + esc(s['default']) + '</span>' : '') + '</div>' +
+          '<p class="why">' + esc(s.why) + '</p>' +
+          '<div class="meta">' + (s.platform && s.platform !== 'all' ? '<span class="badge b-info">' + esc(s.platform) + '</span>' : '') +
+          confBadge(s.confidence) + srcLinks(s.sources) + '</div></div></label>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- Chapitres ---------- */
+  function renderChapters(sub) {
+    if (!chapters.length) { app.innerHTML = '<p class="empty">Aucun chapitre disponible.</p>'; return; }
+    var n = parseInt(sub, 10);
+    if (n >= 1 && n <= chapters.length) state.chapter = n - 1;
+    var c = chapters[state.chapter];
+    var key = 'c' + c.number + '-';
+    var ids = (c.mustDo || []).map(function (m) { return key + hash(m.text); });
+    var notes = (chaptersData.general || {}).notes || [];
+    app.innerHTML =
+      '<h1>Chapitre par chapitre</h1>' +
+      '<p class="lead">Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.</p>' +
+      '<div class="pills" role="tablist">' + chapters.map(function (x, i) {
+        return '<button class="pill' + (i === state.chapter ? ' on' : '') + '" role="tab" aria-selected="' + (i === state.chapter) + '" data-go="#/chapitres/' + x.number + '">Chapitre ' + x.number + '</button>';
+      }).join('') + '</div>' +
+      '<div class="card"><div class="chapter-head"><span class="num">' + c.number + '</span><div><h2>' + esc(c.name || 'Chapitre ' + c.number) + '</h2>' +
+      '<div class="why">' + (c.missionCount ? c.missionCount + ' missions' : '') + (c.area ? ' · ' + esc(c.area) : '') + '</div></div></div>' +
+      (c.summary ? '<p style="margin-top:12px">' + esc(c.summary) + '</p>' : '') +
+      ((c.unlocks || []).length ? '<h3 style="margin-top:14px">Ce que le chapitre débloque</h3><ul class="taglist">' + c.unlocks.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>' +
+      (c.pointOfNoReturn ? '<p class="note"><b>Point de non-retour :</b> ' + esc(c.pointOfNoReturn) + '</p>' : '') +
+      '<div class="grid c2" style="margin-top:14px">' +
+      '<div class="card do"><h2>✔ À faire absolument</h2><div class="toolbar">' + progress(ids) + '</div><ul class="checklist">' +
+      (c.mustDo || []).map(function (m, i) {
+        return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="Fait">' +
+          '<div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
+          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
+      }).join('') + '</ul></div>' +
+      '<div class="card dont"><h2>✘ À ne pas faire</h2><ul class="checklist">' +
+      (c.dontDo || []).map(function (m) {
+        return '<li><span class="x" aria-hidden="true">✘</span><div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
+          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
+      }).join('') + '</ul></div></div>' +
+      ((c.choices || []).length ? '<details><summary>Choix et conséquences (' + c.choices.length + ')</summary><ul class="checklist">' +
+        c.choices.map(function (x) { return '<li><div class="txt"><b>' + esc(x.text) + '</b><div class="why">' + esc(x.consequence) + '</div></div></li>'; }).join('') + '</ul></details>' : '') +
+      ((c.missions || []).length ? '<details><summary>Liste des missions (' + c.missions.length + ')</summary><ol class="missions">' +
+        c.missions.map(function (m) { return '<li>' + esc(typeof m === 'string' ? m : (m.title || m.name)) + '</li>'; }).join('') + '</ol></details>' : '') +
+      (notes.length ? '<details><summary>Remarques générales</summary><ul>' + notes.map(function (x) { return '<li class="why">' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '');
+  }
+
+  /* ---------- Carte ---------- */
+  var S = 10; // la grille 0-100 des données devient 0-1000 dans le SVG
+  var PALETTE = ['#ff4fa3', '#2fe0c8', '#ffd166', '#5aa9ff', '#c084fc', '#fb923c', '#4ade80', '#f87171', '#93c5fd', '#f0abfc'];
+  var view = { k: 1, x: 0, y: 0 };
+  var mapEls = null;
+
+  function pts(poly) { return poly.map(function (p) { return (p[0] * S) + ',' + (p[1] * S); }).join(' '); }
+  function validPoly(p) { return Array.isArray(p) && p.length >= 3 && p.every(function (q) { return Array.isArray(q) && num(q[0]) && num(q[1]); }); }
+
+  function renderMap(sub) {
+    if (sub) state.mapSel = sub;
+    var kinds = [];
+    markers.forEach(function (m) { if (kinds.indexOf(m.kind) < 0) kinds.push(m.kind); });
+    var order = Object.keys(CATS).concat(['other']);
+    kinds.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+
+    var lands = geo.land || [];
+    if (validPoly(lands)) lands = [lands];
+    var regions = (geo.regions || []).filter(function (r) { return num(r.x) && num(r.y); });
+    var svg = '<svg id="map" viewBox="0 0 1000 1000" role="application" aria-label="Carte schématique de Leonida"><g id="vp">' +
+      lands.filter(validPoly).map(function (l) { return '<polygon class="land" points="' + pts(l) + '"/>'; }).join('') +
+      regions.map(function (r, i) {
+        if (!validPoly(r.polygon) || r.type === 'water') return '';
+        var col = PALETTE[i % PALETTE.length];
+        return '<polygon class="region" fill="' + col + '" stroke="' + col + '" points="' + pts(r.polygon) + '"><title>' + esc(r.name) + '</title></polygon>';
+      }).join('') +
+      regions.map(function (r) {
+        if (r.type !== 'water' || !validPoly(r.polygon)) return '';
+        return '<polygon fill="#0a2540" stroke="#e8d9a8" stroke-width="1.5" points="' + pts(r.polygon) + '"/>';
+      }).join('') +
+      (geo.roads || []).map(function (r) {
+        if (!Array.isArray(r.points) || r.points.length < 2) return '';
+        return '<polyline class="road" points="' + pts(r.points) + '"><title>' + esc(r.name) + '</title></polyline>';
+      }).join('') +
+      regions.map(function (r) {
+        var small = r.type === 'district' || r.type === 'landmark';
+        return '<g class="lb" data-x="' + r.x * S + '" data-y="' + r.y * S + '" data-small="' + (small ? 1 : 0) + '">' +
+          '<text class="rlabel' + (small ? ' small' : '') + (r.type === 'water' ? ' water' : '') + '">' + esc(r.name) + '</text></g>';
+      }).join('') +
+      markers.map(function (m) {
+        var c = cat(m.kind);
+        return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + m.x * S + '" data-y="' + m.y * S + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
+          '<circle r="11" fill="' + c[1] + '"/><text>' + c[2] + '</text><title>' + esc(m.name) + '</title></g>';
+      }).join('') +
+      '</g></svg>';
+
+    app.innerHTML =
+      '<h1>Carte interactive</h1>' +
+      '<p class="lead">Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine). Molette ou pincement pour zoomer, glisser pour se déplacer.</p>' +
+      '<div class="map-wrap"><div class="map-box">' + svg +
+      '<div class="map-ctl"><button data-zoom="1.5" aria-label="Zoomer">+</button><button data-zoom="0.667" aria-label="Dézoomer">−</button><button data-zoom="0" aria-label="Vue d’ensemble">⌂</button></div>' +
+      '<div class="map-hint">N ↑ · positions approximatives</div></div>' +
+      '<div class="side"><div class="card"><h3>Filtres</h3><div class="legend">' +
+      kinds.map(function (k) {
+        var c = cat(k), n = markers.filter(function (m) { return m.kind === k; }).length;
+        return '<button class="pill' + (state.mapOff[k] ? '' : ' on') + '" data-kind="' + k + '" aria-pressed="' + !state.mapOff[k] + '"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + '<span class="n">' + n + '</span></button>';
+      }).join('') + '</div><div class="toolbar"><button class="linkbtn" data-all="1">Tout afficher</button><button class="linkbtn" data-all="0">Tout masquer</button></div></div>' +
+      '<div class="card detail" id="detail"></div>' +
+      '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="Filtrer les lieux…" aria-label="Filtrer les lieux"><ul class="plist" id="plist"></ul></div>' +
+      '</div></div>' +
+      (collectibles.length ? '<h2 class="section-title">Collectibles</h2><div class="card table-wrap"><table><thead><tr><th>Type</th><th>Nombre</th><th>Récompense</th><th>Sources</th></tr></thead><tbody>' +
+        collectibles.map(function (c) {
+          return '<tr><td>' + esc(c.type) + '</td><td>' + esc(c.count || '?') + '</td><td>' + esc(c.reward || '—') + '</td><td>' + srcLinks(c.sources) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '');
+
+    setupMap();
+  }
+
+  function setupMap() {
+    var svg = document.getElementById('map');
+    var vp = document.getElementById('vp');
+    mapEls = {
+      svg: svg, vp: vp,
+      mks: [].slice.call(svg.querySelectorAll('.mk')),
+      lbs: [].slice.call(svg.querySelectorAll('.lb'))
+    };
+    view = { k: 1, x: 0, y: 0 };
+
+    function apply() {
+      vp.setAttribute('transform', 'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
+      var inv = 1 / view.k, linv = 1 / Math.pow(view.k, 0.75);
+      mapEls.mks.forEach(function (g) {
+        g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + inv + ')');
+      });
+      mapEls.lbs.forEach(function (g) {
+        g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + linv + ')');
+        g.style.display = (g.dataset.small === '1' && view.k < 2) ? 'none' : '';
+      });
+    }
+    function point(e) {
+      var p = svg.createSVGPoint();
+      p.x = e.clientX; p.y = e.clientY;
+      return p.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    function zoomAt(p, f) {
+      var k2 = Math.max(0.8, Math.min(14, view.k * f));
+      view.x = p.x - (p.x - view.x) * (k2 / view.k);
+      view.y = p.y - (p.y - view.y) * (k2 / view.k);
+      view.k = k2;
+      apply();
+    }
+    function focus(m, k) {
+      view.k = Math.max(view.k, k || 3.5);
+      view.x = 500 - m.x * S * view.k;
+      view.y = 500 - m.y * S * view.k;
+      apply();
+    }
+    mapEls.apply = apply; mapEls.focus = focus;
+
+    svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      zoomAt(point(e), e.deltaY < 0 ? 1.2 : 1 / 1.2);
+    }, { passive: false });
+
+    var ptrs = {}, moved = 0, last = null, pinch = 0;
+    svg.addEventListener('pointerdown', function (e) {
+      ptrs[e.pointerId] = point(e);
+      moved = 0; last = point(e); pinch = 0;
+      svg.classList.add('drag');
+    });
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    function onMove(e) {
+      if (!document.body.contains(svg)) { cleanup(); return; }
+      if (!ptrs[e.pointerId]) return;
+      var p = point(e);
+      ptrs[e.pointerId] = p;
+      var ids = Object.keys(ptrs);
+      if (ids.length >= 2) {
+        var a = ptrs[ids[0]], b = ptrs[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch) zoomAt({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d / pinch);
+        pinch = d; moved = 99;
+      } else if (last) {
+        view.x += p.x - last.x; view.y += p.y - last.y;
+        moved += Math.abs(p.x - last.x) + Math.abs(p.y - last.y);
+        last = p; apply();
+      }
+    }
+    function onUp(e) {
+      delete ptrs[e.pointerId];
+      pinch = 0; last = null;
+      if (svg) svg.classList.remove('drag');
+    }
+    function cleanup() {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    }
+
+    svg.addEventListener('click', function (e) {
+      if (moved > 6) return;
+      var g = e.target.closest('.mk');
+      if (g) select(g.dataset.id, false);
+    });
+    svg.addEventListener('keydown', function (e) {
+      var g = e.target.closest && e.target.closest('.mk');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id, false); }
+    });
+
+    app.querySelector('.map-ctl').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var f = parseFloat(b.dataset.zoom);
+      if (!f) { view = { k: 1, x: 0, y: 0 }; apply(); } else zoomAt({ x: 500, y: 500 }, f);
+    });
+    app.querySelector('.side').addEventListener('click', function (e) {
+      var k = e.target.closest('[data-kind]');
+      if (k) { state.mapOff[k.dataset.kind] = !state.mapOff[k.dataset.kind]; k.classList.toggle('on'); k.setAttribute('aria-pressed', !state.mapOff[k.dataset.kind]); filter(); return; }
+      var all = e.target.closest('[data-all]');
+      if (all) {
+        var off = all.dataset.all === '0';
+        [].forEach.call(app.querySelectorAll('.legend [data-kind]'), function (b) {
+          state.mapOff[b.dataset.kind] = off; b.classList.toggle('on', !off); b.setAttribute('aria-pressed', !off);
+        });
+        filter(); return;
+      }
+      var li = e.target.closest('li[data-id]');
+      if (li) select(li.dataset.id, true);
+    });
+    document.getElementById('mapq').addEventListener('input', filter);
+
+    function filter() {
+      var q = norm(document.getElementById('mapq').value);
+      var shown = markers.filter(function (m) {
+        return !state.mapOff[m.kind] && (!q || norm(m.name + ' ' + (m.region || '') + ' ' + (m.desc || '')).indexOf(q) >= 0);
+      });
+      var ok = {};
+      shown.forEach(function (m) { ok[m.id] = 1; });
+      mapEls.mks.forEach(function (g) { g.style.display = ok[g.dataset.id] ? '' : 'none'; });
+      document.getElementById('plist').innerHTML = shown.length ? shown.map(function (m) {
+        return '<li data-id="' + m.id + '" class="' + (m.id === state.mapSel ? 'sel' : '') + '"><span class="dot" style="background:' + cat(m.kind)[1] + '"></span><span>' + esc(m.name) +
+          (m.region ? ' <small>' + esc(m.region) + '</small>' : '') + '</span></li>';
+      }).join('') : '<li class="why">Aucun lieu ne correspond.</li>';
+    }
+    function select(id, center) {
+      var m = markers.filter(function (x) { return x.id === id; })[0];
+      var box = document.getElementById('detail');
+      state.mapSel = m ? id : null;
+      mapEls.mks.forEach(function (g) { g.classList.toggle('sel', g.dataset.id === id); });
+      [].forEach.call(document.querySelectorAll('#plist li'), function (li) { li.classList.toggle('sel', li.dataset.id === id); });
+      if (!m) { box.innerHTML = '<p class="why">Cliquez sur un point de la carte ou sur un lieu de la liste pour voir sa fiche.</p>'; return; }
+      var c = cat(m.kind);
+      box.innerHTML = '<div class="meta" style="margin:0 0 6px"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + (m.region ? ' · ' + esc(m.region) : '') + '</div>' +
+        '<h3>' + esc(m.name) + '</h3>' +
+        (m.desc ? '<p>' + esc(m.desc) + '</p>' : '') +
+        (m.tip ? '<p class="why"><b>' + (m.kind === 'egg' ? 'Conditions' : 'Conseil') + ' :</b> ' + esc(m.tip) + '</p>' : '') +
+        (m.reward ? '<p class="why"><b>Récompense :</b> ' + esc(m.reward) + '</p>' : '') +
+        '<div class="meta">' + (m.status ? confBadge(m.status) : '') +
+        (m.conf === 'low' ? '<span class="badge b-low">Position incertaine</span>' : m.conf === 'medium' ? '<span class="badge b-mid">Position approximative</span>' : '') +
+        srcLinks(m.sources) + '</div>';
+      if (center) focus(m);
+    }
+
+    apply(); filter();
+    if (state.mapSel && !state.mapOff[(markers.filter(function (x) { return x.id === state.mapSel; })[0] || {}).kind]) select(state.mapSel, true);
+    else select(null);
+  }
+
+  /* ---------- Easter eggs ---------- */
+  var EGG_CATS = {
+    'reference-gta': 'Références GTA', 'reference-film-tv': 'Films et séries', 'creature-paranormal': 'Créatures et paranormal',
+    'hidden-encounter': 'Rencontres cachées', 'secret-reward': 'Récompenses secrètes', 'unsolved-mystery': 'Mystères non résolus', 'funny-detail': 'Détails amusants'
+  };
+  function renderEggs() {
+    var cats = [];
+    eggs.forEach(function (e) { if (cats.indexOf(e.category) < 0) cats.push(e.category); });
+    app.innerHTML =
+      '<h1>Easter eggs et secrets</h1>' +
+      '<p class="lead">Tout ce que les joueurs ont trouvé jusqu’ici. Les trouvailles confirmées sont séparées des rumeurs : méfiez-vous des vidéos virales non recoupées.</p>' +
+      '<div class="pills" id="eggcats">' + pill('all', 'Tous', eggs.length, state.eggCat) + cats.map(function (c) {
+        return pill(c, EGG_CATS[c] || c, eggs.filter(function (e) { return e.category === c; }).length, state.eggCat);
+      }).join('') + '</div>' +
+      '<div class="toolbar"><div class="pills" id="eggstatus" style="margin:0">' +
+      pill('all', 'Tout statut', null, state.eggStatus) + pill('confirmed', 'Confirmés', null, state.eggStatus) + pill('disputed', 'Discutés', null, state.eggStatus) + pill('rumor', 'Rumeurs', null, state.eggStatus) +
+      '</div><input class="filter-input" id="eggq" type="search" placeholder="Filtrer…" aria-label="Filtrer les easter eggs" value="' + esc(state.eggQ) + '"></div>' +
+      '<div class="grid c2" id="egglist"></div>';
+    function list() {
+      var q = norm(state.eggQ);
+      var l = eggs.filter(function (e) {
+        return (state.eggCat === 'all' || e.category === state.eggCat) && (state.eggStatus === 'all' || e.status === state.eggStatus) &&
+          (!q || norm([e.name, e.region, e.howToFind, e.conditions, e.reward].join(' ')).indexOf(q) >= 0);
+      });
+      document.getElementById('egglist').innerHTML = l.length ? l.map(function (e) {
+        return '<article class="card egg"><h3>' + esc(e.name) + '</h3><div class="meta" style="margin:0">' + confBadge(e.status) +
+          '<span class="badge b-mut">' + esc(EGG_CATS[e.category] || e.category || '') + '</span></div><dl>' +
+          (e.region ? '<dt>Zone</dt><dd>' + esc(e.region) + '</dd>' : '') +
+          (e.howToFind ? '<dt>Où</dt><dd>' + esc(e.howToFind) + '</dd>' : '') +
+          (e.conditions ? '<dt>Conditions</dt><dd>' + esc(e.conditions) + '</dd>' : '') +
+          (e.reward ? '<dt>Récompense</dt><dd>' + esc(e.reward) + '</dd>' : '') + '</dl>' +
+          '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="#/carte/' + e._id + '">Voir sur la carte</a>' : '') + srcLinks(e.sources) + '</div></article>';
+      }).join('') : '<p class="empty">Aucun résultat.</p>';
+    }
+    bindPills('eggcats', function (v) { state.eggCat = v; list(); });
+    bindPills('eggstatus', function (v) { state.eggStatus = v; list(); });
+    document.getElementById('eggq').addEventListener('input', function (e) { state.eggQ = e.target.value; list(); });
+    list();
+  }
+  function pill(v, label, n, cur) {
+    return '<button class="pill' + (v === cur ? ' on' : '') + '" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '">' + esc(label) + (n != null ? '<span class="n">' + n + '</span>' : '') + '</button>';
+  }
+  function bindPills(id, fn) {
+    var box = document.getElementById(id);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.pill'); if (!b) return;
+      [].forEach.call(box.querySelectorAll('.pill'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      fn(b.dataset.v);
+    });
+  }
+
+  /* ---------- Astuces ---------- */
+  var PLAT = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', reddit: 'Reddit', youtube: 'YouTube', press: 'Presse', x: 'X' };
+  function tipCard(t) {
+    var bad = t.confidence === 'debunked';
+    return '<article class="card tip' + (bad ? ' debunked' : '') + '"><h3>' + (bad ? '🚫 ' : '') + esc(t.title || '') + '</h3><p>' + esc(t.text) + '</p>' +
+      (t.why ? '<p class="why">' + esc(t.why) + '</p>' : '') +
+      '<div class="meta">' + confBadge(t.confidence) +
+      String(t.platform || '').split(/[|,\/]/).map(function (p) { p = p.trim().toLowerCase(); return PLAT[p] ? '<span class="badge b-mut">' + PLAT[p] + '</span>' : ''; }).join('') +
+      srcLinks(t.sources) + '</div></article>';
+  }
+  function renderTips(sub) {
+    if (sub && (sub === 'all' || themes.some(function (t) { return t.id === sub; }))) state.tipTheme = sub;
+    var online = tipsData.online;
+    app.innerHTML =
+      '<h1>Astuces et mécaniques cachées</h1>' +
+      '<p class="lead">Classées par thème, avec leur niveau de fiabilité. Le filtre « Intox » regroupe les fausses astuces virales à ne pas croire.</p>' +
+      '<div class="pills" id="tipthemes">' + pill('all', 'Toutes', countTips(), state.tipTheme) + themes.map(function (t) {
+        return pill(t.id, t.title, (t.tips || []).length, state.tipTheme);
+      }).join('') + '</div>' +
+      '<div class="toolbar"><div class="pills" id="tipconf" style="margin:0">' +
+      pill('all', 'Toute fiabilité', null, state.tipConf) + pill('ok', 'Vérifiées', null, state.tipConf) + pill('mid', 'À confirmer', null, state.tipConf) + pill('bad', 'Intox', null, state.tipConf) +
+      '</div><input class="filter-input" id="tipq" type="search" placeholder="Filtrer…" aria-label="Filtrer les astuces" value="' + esc(state.tipQ) + '"></div>' +
+      '<div id="tiplist"></div>' +
+      (cheats.length ? '<h2 class="section-title">Codes de triche</h2><div class="card table-wrap"><table><thead><tr><th>Nom</th><th>Code</th><th>Effet</th><th>Sources</th></tr></thead><tbody>' +
+        cheats.map(function (c) { return '<tr><td>' + esc(c.name) + '</td><td><code>' + esc(c.code) + '</code></td><td>' + esc(c.effect) + '</td><td>' + srcLinks(c.sources) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' : '') +
+      (online && online.status ? '<h2 class="section-title">GTA Online</h2><div class="card"><p>' + esc(online.status) + '</p><div class="meta">' + srcLinks(online.sources) + '</div></div>' : '');
+    function list() {
+      var q = norm(state.tipQ), html = '';
+      themes.forEach(function (th) {
+        if (state.tipTheme !== 'all' && th.id !== state.tipTheme) return;
+        var l = (th.tips || []).filter(function (t) {
+          return (state.tipConf === 'all' || confGroup(t.confidence) === state.tipConf) &&
+            (!q || norm([t.title, t.text, t.why].join(' ')).indexOf(q) >= 0);
+        });
+        if (l.length) html += '<h2 class="section-title">' + esc(th.title) + '</h2><div class="grid c2">' + l.map(tipCard).join('') + '</div>';
+      });
+      document.getElementById('tiplist').innerHTML = html || '<p class="empty">Aucun résultat.</p>';
+    }
+    bindPills('tipthemes', function (v) { state.tipTheme = v; list(); });
+    bindPills('tipconf', function (v) { state.tipConf = v; list(); });
+    document.getElementById('tipq').addEventListener('input', function (e) { state.tipQ = e.target.value; list(); });
+    list();
+  }
+
+  /* ---------- Sources ---------- */
+  function renderSources() {
+    var hosts = {};
+    function add(list) {
+      (list || []).filter(okUrl).forEach(function (u) {
+        var h = host(u); if (!h) return;
+        (hosts[h] = hosts[h] || {})[u] = 1;
+      });
+    }
+    settings.categories.forEach(function (c) { (c.settings || []).forEach(function (s) { add(s.sources); }); });
+    chapters.forEach(function (c) { (c.mustDo || []).concat(c.dontDo || []).forEach(function (m) { add(m.sources); }); });
+    places.forEach(function (p) { add(p.sources); });
+    collectibles.forEach(function (p) { add(p.sources); });
+    eggs.forEach(function (p) { add(p.sources); });
+    themes.forEach(function (t) { (t.tips || []).forEach(function (x) { add(x.sources); }); });
+    cheats.forEach(function (p) { add(p.sources); });
+    if (tipsData.online) add(tipsData.online.sources);
+    var names = Object.keys(hosts).sort();
+    app.innerHTML =
+      '<h1>Sources</h1>' +
+      '<p class="lead">Ce guide reformule et recoupe les informations de ' + names.length + ' sites et comptes. Chaque fiche renvoie vers ses sources ; voici la liste complète.</p>' +
+      '<p class="note">TikTok, Instagram et Facebook ne sont pas consultables librement sans compte : les astuces venant de ces réseaux ont été retrouvées par la recherche web ou par les articles qui les relaient, et sont marquées « viral » tant qu’elles ne sont pas recoupées.</p>' +
+      '<div class="card"><ul class="srclist">' + names.map(function (h) {
+        var urls = Object.keys(hosts[h]);
+        return '<li><b>' + esc(h) + '</b> <small>' + urls.map(function (u, i) {
+          return '<a class="src" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + (i + 1) + '</a>';
+        }).join(' ') + '</small></li>';
+      }).join('') + '</ul></div>';
+  }
+
+  /* ---------- Recherche globale ---------- */
+  var index = [];
+  settings.categories.forEach(function (c) {
+    (c.settings || []).forEach(function (s) {
+      index.push({ t: s.name, s: 'Réglage · ' + c.title + ' · ' + s.recommended, h: '#/reglages/' + c.id, x: norm([s.name, s.path, s.recommended, s.why].join(' ')) });
+    });
+  });
+  chapters.forEach(function (c) {
+    (c.mustDo || []).forEach(function (m) { index.push({ t: m.text, s: 'Chapitre ' + c.number + ' · à faire', h: '#/chapitres/' + c.number, x: norm(m.text + ' ' + m.why) }); });
+    (c.dontDo || []).forEach(function (m) { index.push({ t: m.text, s: 'Chapitre ' + c.number + ' · à éviter', h: '#/chapitres/' + c.number, x: norm(m.text + ' ' + m.why) }); });
+    (c.missions || []).forEach(function (m) { m = typeof m === 'string' ? m : (m.title || m.name || ''); index.push({ t: m, s: 'Mission · chapitre ' + c.number, h: '#/chapitres/' + c.number, x: norm(m) }); });
+  });
+  markers.forEach(function (m) {
+    index.push({ t: m.name, s: cat(m.kind)[0] + (m.region ? ' · ' + m.region : ''), h: '#/carte/' + m.id, x: norm([m.name, m.region, m.desc, m.tip].join(' ')) });
+  });
+  eggs.forEach(function (e) {
+    if (!e._onMap) index.push({ t: e.name, s: 'Easter egg' + (e.region ? ' · ' + e.region : ''), h: '#/secrets', x: norm([e.name, e.region, e.howToFind].join(' ')) });
+  });
+  themes.forEach(function (th) {
+    (th.tips || []).forEach(function (t) { index.push({ t: t.title || t.text, s: 'Astuce · ' + th.title, h: '#/astuces/' + th.id, x: norm([t.title, t.text, t.why].join(' ')) }); });
+  });
+  cheats.forEach(function (c) { index.push({ t: c.name, s: 'Code de triche · ' + c.effect, h: '#/astuces', x: norm(c.name + ' ' + c.effect) }); });
+
+  var qInput = document.getElementById('q'), resBox = document.getElementById('results');
+  qInput.addEventListener('input', function () {
+    var words = norm(qInput.value).split(/\s+/).filter(Boolean);
+    if (!words.length || words.join('').length < 2) { resBox.hidden = true; return; }
+    var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); }).slice(0, 30);
+    resBox.innerHTML = hits.length ? hits.map(function (i) {
+      return '<a href="' + i.h + '">' + esc(i.t.length > 90 ? i.t.slice(0, 90) + '…' : i.t) + '<small>' + esc(i.s) + '</small></a>';
+    }).join('') : '<div class="none">Aucun résultat.</div>';
+    resBox.hidden = false;
+  });
+  qInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { resBox.hidden = true; qInput.blur(); } });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.search') || e.target.closest('.results a')) resBox.hidden = true;
+  });
+
+  /* ---------- Navigation ---------- */
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources };
+  var current = null;
+  function route() {
+    var parts = location.hash.replace(/^#\/?/, '').split('/');
+    var tab = ROUTES[parts[0]] ? parts[0] : 'accueil';
+    var sub = parts[1] ? decodeURIComponent(parts[1]) : null;
+    [].forEach.call(document.querySelectorAll('#tabs a'), function (a) {
+      var on = a.dataset.tab === tab;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    var keepScroll = current === tab && tab !== 'carte';
+    var y = window.scrollY;
+    ROUTES[tab](sub);
+    window.scrollTo(0, keepScroll ? y : 0);
+    current = tab;
+  }
+  app.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) location.hash = go.dataset.go;
+  });
+  app.addEventListener('change', function (e) {
+    var c = e.target.closest('[data-check]');
+    if (!c) return;
+    setCheck(c.dataset.check, c.checked);
+    var y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  });
+  window.addEventListener('hashchange', route);
+  document.getElementById('updated').textContent = 'Dernière mise à jour : ' + (D.updated || '30 novembre 2026') + '.';
+  route();
+})();

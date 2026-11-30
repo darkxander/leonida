@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonida Guide — astuces, réglages, carte et secrets de GTA 6</title>
+  <meta name="description" content="Guide non officiel de GTA 6 : réglages HDR et conduite, à faire et à éviter par chapitre, carte interactive, easter eggs et astuces.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/accueil" aria-label="Accueil">
+      <span class="brand-mark">LG</span>
+      <span class="brand-text">Leonida <em>Guide</em></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#/accueil" data-tab="accueil">Accueil</a>
+      <a href="#/reglages" data-tab="reglages">Réglages</a>
+      <a href="#/chapitres" data-tab="chapitres">Chapitres</a>
+      <a href="#/carte" data-tab="carte">Carte</a>
+      <a href="#/secrets" data-tab="secrets">Easter eggs</a>
+      <a href="#/astuces" data-tab="astuces">Astuces</a>
+      <a href="#/sources" data-tab="sources">Sources</a>
+    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Rechercher partout…" autocomplete="off" aria-label="Rechercher dans tout le guide">
+      <div id="results" class="results" hidden></div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p>Guide de fans non officiel, sans lien avec Rockstar Games ni Take-Two Interactive. Grand Theft Auto est une marque de Take-Two Interactive.
+    Les informations viennent de guides et de publications de joueurs, reformulées et vérifiées autant que possible : le niveau de fiabilité est indiqué sur chaque fiche.</p>
+    <p id="updated"></p>
+  </footer>
+
+  <script src="data/settings.js"></script>
+  <script src="data/chapters.js"></script>
+  <script src="data/map.js"></script>
+  <script src="data/eastereggs.js"></script>
+  <script src="data/tips.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
