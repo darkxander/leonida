@@ -578,7 +578,7 @@
   var XSYM = { a: '#6bd66b', b: '#ff6b6b', x: '#5aa9ff', y: '#ffd166' };
   function keys(str) {
     if (!str) return '<span class="why">—</span>';
-    return String(str).split(/(\s\+\s|\s(?:ou|puis)\s|\s\/\s|,\s)/).map(function (tok, i) {
+    return String(str).split(/(\s\+\s|\s(?:ou|puis)\s|\s\/\s|\s>\s|,\s)/).map(function (tok, i) {
       if (i % 2) return '<span class="ksep">' + esc(tok.trim()) + '</span>';
       var m = tok.match(/^(.*?)(\s*\(.*\))?$/), name = (m[1] || '').trim(), mod = m[2] || '';
       if (!name) return esc(tok);
