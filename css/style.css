@@ -234,3 +234,5 @@ kbd { display: inline-block; padding: 2px 9px; border-radius: 7px; border: 1px s
 .lm:focus-visible circle { fill: var(--yellow); stroke: #111; stroke-width: 3.5; }
 .mk:focus { outline: none; }
 .mk:focus-visible circle { stroke: var(--yellow); stroke-width: 4.5; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

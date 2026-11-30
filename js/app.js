@@ -77,8 +77,8 @@
   function progress(ids) {
     var done = ids.filter(function (i) { return checks[i]; }).length;
     var pct = ids.length ? Math.round(done / ids.length * 100) : 0;
-    return '<div class="progress" title="' + done + ' / ' + ids.length + '"><i style="width:' + pct + '%"></i></div>' +
-      '<small class="why">' + done + ' / ' + ids.length + '</small>';
+    return '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+      '<small class="why">' + done + ' / ' + ids.length + '<span class="sr"> faits</span></small>';
   }
 
   /* ---------- Catégories de la carte ---------- */
@@ -190,7 +190,7 @@
       '<div class="grid c2">' + (c.settings || []).map(function (s, i) {
         var id = ids[i];
         return '<label class="card setting' + (checks[id] ? ' done' : '') + '">' +
-          '<input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="Réglage fait">' +
+          '<input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="Fait : ' + esc(s.name) + '">' +
           '<div><h3>' + esc(s.name) + '</h3>' +
           (s.path ? '<div class="path">' + esc(s.path) + '</div>' : '') +
           '<div><span class="value">' + esc(s.recommended) + '</span>' +
@@ -225,7 +225,7 @@
       '<div class="grid c2" style="margin-top:14px">' +
       '<div class="card do"><h2>✔ À faire absolument</h2><div class="toolbar">' + progress(ids) + '</div><ul class="checklist">' +
       (c.mustDo || []).map(function (m, i) {
-        return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="Fait">' +
+        return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="Fait : ' + esc(m.text) + '">' +
           '<div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
           '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
       }).join('') + '</ul></div>' +
@@ -308,11 +308,11 @@
     var bb = T && T.bbox;
     var tileLayer = T ? '<defs><clipPath id="mapclip"><rect x="' + GXtoSvg(bb.x0) + '" y="' + GYtoSvg(bb.y1) + '" width="' + (GXtoSvg(bb.x1) - GXtoSvg(bb.x0)) + '" height="' + (GYtoSvg(bb.y0) - GYtoSvg(bb.y1)) + '"/></clipPath></defs>' +
       '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g><g id="lms"></g>' : '';
-    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" tabindex="0" role="application" aria-label="Carte de Leonida : flèches pour se déplacer, plus et moins pour zoomer, Tab pour parcourir les points, Entrée pour ouvrir une fiche"><g id="vp">' +
+    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" tabindex="0" role="application" aria-label="Carte de Leonida. Flèches pour se déplacer, plus et moins pour zoomer. Une fois zoomé, Tab parcourt les points visibles et Entrée ouvre leur fiche. La liste des lieux sous les filtres donne accès à tous les points."><g id="vp">' +
       (T ? tileLayer : schematic) +
       markers.map(function (m) {
         var c = cat(m.kind);
-        return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + PX(m.x) + '" data-y="' + PY(m.y) + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
+        return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + PX(m.x) + '" data-y="' + PY(m.y) + '" tabindex="0" role="button" aria-label="' + esc(m.name + ', ' + c[0] + (m.region ? ', ' + m.region : '')) + '">' +
           '<circle r="11" fill="' + c[1] + '"/><text>' + c[2] + '</text><title>' + esc(m.name) + '</title></g>';
       }).join('') +
       (T ? '' : regions.map(function (r) {
@@ -335,7 +335,7 @@
         return '<button class="pill' + (state.mapOff[k] ? '' : ' on') + '" data-kind="' + k + '" aria-pressed="' + !state.mapOff[k] + '"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + '<span class="n">' + n + '</span></button>';
       }).join('') + (LM.length ? '<button class="pill' + (state.mapOff.lm ? '' : ' on') + '" data-kind="lm" aria-pressed="' + !state.mapOff.lm + '"><span class="dot" style="background:#fff;border:2px solid #111"></span>Bâtiments et lieux nommés<span class="n">' + LM.length + '</span></button>' : '') +
       '</div>' + (LM.length ? '<p class="why" id="lmhint" style="margin:8px 0 0;font-size:.82rem"></p>' : '') + '<div class="toolbar"><button class="linkbtn" data-all="1">Tout afficher</button><button class="linkbtn" data-all="0">Tout masquer</button></div></div>' +
-      '<div class="card detail" id="detail"></div>' +
+      '<div class="card detail" id="detail" role="region" aria-live="polite" aria-label="Fiche du lieu sélectionné"></div>' +
       '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="Filtrer les lieux…" aria-label="Filtrer les lieux"><ul class="plist" id="plist"></ul></div>' +
       '</div></div>' +
       (T ? '<p class="why" style="margin-top:10px">Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, ainsi que leurs données de lieux nommés (GTA VI Landmarks Data), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.</p>' : '') +
@@ -403,6 +403,12 @@
       });
       Object.keys(tileGroups).forEach(function (lv) { tileGroups[lv].style.display = (+lv <= z) ? '' : 'none'; });
       drawLandmarks(gx0, gx1, gyBot, gyTop);
+      // seuls les points visibles à l'écran, une fois zoomé, sont atteignables avec Tab (sinon 266 arrêts) ; la liste donne accès à tous
+      mapEls.mks.forEach(function (g) {
+        var x = +g.dataset.x, y = +g.dataset.y;
+        var on = view.k >= 3 && x >= ux0 && x <= ux1 && y >= uy0 && y <= uy1 && g.style.display !== 'none';
+        g.setAttribute('tabindex', on || g === document.activeElement ? '0' : '-1');
+      });
     }
     var lmLayer = document.getElementById('lms'), lmHint = document.getElementById('lmhint');
     function drawLandmarks(gx0, gx1, gy0, gy1) {
@@ -841,6 +847,10 @@
     var keepScroll = current === tab && tab !== 'carte';
     var y = window.scrollY;
     ROUTES[tab](sub);
+    var h1 = app.querySelector('h1');
+    document.title = (tab === 'accueil' || !h1 ? '' : h1.textContent + ' — ') + 'Leonida Guide';
+    // au changement d'onglet, le focus passe au contenu pour que les lecteurs d'écran annoncent la nouvelle page
+    if (current && current !== tab) app.focus({ preventScroll: true });
     window.scrollTo(0, keepScroll ? y : 0);
     current = tab;
   }
@@ -855,6 +865,8 @@
     var y = window.scrollY;
     route();
     window.scrollTo(0, y);
+    var again = app.querySelector('[data-check="' + c.dataset.check + '"]');
+    if (again) again.focus({ preventScroll: true }); // la page est redessinée : on rend le focus à la case
   });
   window.addEventListener('hashchange', route);
   document.getElementById('updated').textContent = 'Dernière mise à jour : ' + (D.updated || '30 novembre 2026') + '.';
