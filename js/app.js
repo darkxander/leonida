@@ -1451,10 +1451,10 @@
     }
     function sendCode() {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg = t('Saisissez une adresse e-mail valide.'); draw(); return; }
-      busy = true; msg = t('Envoi de l’e-mail…'); draw();
+      busy = true; msg = t('Envoi du code…'); draw();
       call('/auth/v1/otp?redirect_to=' + encodeURIComponent(ROOT + (LANG === 'en' ? 'en/' : '')), 'POST', { email: email, create_user: true }).then(function (r) {
         busy = false;
-        if (r.ok) { step = 'code'; msg = tf('Un e-mail de connexion a été envoyé à {m}. Ouvrez-le sur cet appareil et cliquez sur son lien de connexion ; s’il contient un code, saisissez-le ici. Il peut mettre une minute à arriver : pensez aux courriers indésirables.', { m: email }); }
+        if (r.ok) { step = 'code'; msg = tf('Un code de connexion a été envoyé à {m}. Saisissez-le ci-dessus. Il peut mettre une minute à arriver : pensez aux courriers indésirables.', { m: email }); }
         else msg = r.status === 429 ? t('Trop de demandes : réessayez dans quelques minutes.') : t('L’e-mail n’a pas pu être envoyé. Réessayez plus tard.');
         draw();
         if (step === 'code') { var c = document.getElementById('acctcode'); if (c) c.focus(); }
@@ -1498,12 +1498,12 @@
             : '<button type="button" class="btn" data-acct="sync"' + dis + '>' + t('Synchroniser maintenant') + '</button>' +
               '<button type="button" class="btn" data-acct="out"' + dis + '>' + t('Se déconnecter') + '</button>' +
               '<button type="button" class="btn" data-acct="delete"' + dis + '>' + t('Supprimer mon compte') + '</button>') + '</div>'
-        : '<p>' + t('Connectez-vous pour retrouver votre avancement sur tous vos appareils. Pas de mot de passe : vous recevez un e-mail de connexion.') + '</p>' +
+        : '<p>' + t('Connectez-vous pour retrouver votre avancement sur tous vos appareils. Pas de mot de passe : vous recevez un code par e-mail.') + '</p>' +
           '<div class="sitelinks">' + (step === 'code'
-            ? '<label class="chk">' + t('Code (si l’e-mail en contient un)') + ' <input class="filter-input" id="acctcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:9em"' + dis + '></label>' +
+            ? '<label class="chk">' + t('Code reçu par e-mail') + ' <input class="filter-input" id="acctcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:9em"' + dis + '></label>' +
               '<button type="button" class="btn" data-acct="verify"' + dis + '>' + t('Valider') + '</button><button type="button" class="btn" data-acct="cancel"' + dis + '>' + t('Annuler') + '</button>'
             : '<label class="chk">' + t('E-mail') + ' <input class="filter-input" id="acctmail" type="email" autocomplete="email" value="' + esc(email) + '" style="width:16em"' + dis + '></label>' +
-              '<button type="button" class="btn" data-acct="send"' + dis + '>' + t('Recevoir l’e-mail de connexion') + '</button>') + '</div>') +
+              '<button type="button" class="btn" data-acct="send"' + dis + '>' + t('Recevoir un code') + '</button>') + '</div>') +
         '<p class="why" role="status" id="acctmsg">' + esc(msg) + '</p>';
     }
     function act(a) {
