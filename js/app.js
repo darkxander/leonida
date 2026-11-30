@@ -775,7 +775,7 @@
   function vehicleCard(v) {
     return '<article class="card egg"><h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
       (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
-      row('Prix', money(v.price)) + row('Vitesse max', num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row('Places', v.seats) +
+      row('Immatriculation', money(v.price)) + row('Vitesse max', num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row('Places', v.seats) +
       row('Obtention', v.howToGet) + row('Inspiré de', v.inspiration) + row('Tuning', yesNo(v.customizable)) + row('Garage', yesNo(v.storable)) + '</dl>' +
       (v.note ? '<p class="why" style="margin-top:8px">' + esc(v.note) + '</p>' : '') + '<div class="meta">' + srcLinks(v.sources) + '</div></article>';
   }
@@ -812,15 +812,15 @@
       (!isV ? pill('std', 'Armes standard', items.filter(function (x) { return !x.unique; }).length, state.arsCat) + pill('uniq', 'Variantes uniques', items.filter(function (x) { return x.unique; }).length, state.arsCat) : '') +
       cats.map(function (c) { return pill(c, cap(c), items.filter(function (x) { return x[key] === c; }).length, state.arsCat); }).join('') + '</div>' +
       '<div class="toolbar"><input class="filter-input" id="arsq" type="search" placeholder="Filtrer…" aria-label="Filtrer" value="' + esc(state.arsQ) + '">' +
-      '<label class="chk">Trier par <select id="arssort" class="filter-input" style="width:auto"><option value="name">nom</option><option value="price">prix croissant</option><option value="priceD">prix décroissant</option>' +
-      (isV ? '<option value="speed">vitesse max</option>' : '') + '</select></label><small class="why" id="arscount" role="status"></small></div>' +
+      '<label class="chk">Trier par <select id="arssort" class="filter-input" style="width:auto"><option value="name">nom</option><option value="price">' + (isV ? 'coût' : 'prix') + ' croissant</option><option value="priceD">' + (isV ? 'coût' : 'prix') + ' décroissant</option>' +
+      (isV && vehicles.some(function (x) { return num(x.topSpeedKmh); }) ? '<option value="speed">vitesse max</option>' : '') + '</select></label><small class="why" id="arscount" role="status"></small></div>' +
       '<div class="grid c3" id="arslist"></div>' +
       (!isV && gear.length ? '<h2 class="section-title">Équipement</h2><div class="card table-wrap"><table><thead><tr><th>Objet</th><th>Type</th><th>Prix</th><th>Où</th><th>À savoir</th></tr></thead><tbody>' +
         gear.map(function (g) {
           return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + esc(cap(g.type)) + '</td><td>' + esc(money(g.price) || '—') + '</td><td>' + esc(g.where || '—') + '</td><td class="why">' + esc(g.note || '') + '<div class="meta" style="margin-top:4px">' + srcLinks(g.sources) + '</div></td></tr>';
         }).join('') + '</tbody></table></div>' : '');
     var sel = document.getElementById('arssort');
-    if (!isV && state.arsSort === 'speed') state.arsSort = 'name';
+    if (!sel.querySelector('[value="' + state.arsSort + '"]')) state.arsSort = 'name';
     sel.value = state.arsSort;
     function list() {
       var q = norm(state.arsQ);
