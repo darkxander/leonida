@@ -7,7 +7,7 @@
 #   tools/prerender.js     -> écrit dans chaque page le contenu affiché par js/app.js (facultatif : il faut node)
 cd "$(dirname "$0")/.." || exit 1
 # Adresse publique du site, avec le / final : à changer ici si le site passe sur son propre nom de domaine
-SITE_URL="https://darkxander.github.io/GTA6_website/"
+SITE_URL="https://darkxander.github.io/leonida/"
 NAMES="settings chapters map eastereggs tips controls vehicles weapons trophies"
 mkdir -p data/en en
 
