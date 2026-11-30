@@ -41,6 +41,11 @@
       return '<a class="src" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(h) + '</a>';
     }).join(' ');
   }
+  function linkify(s) {
+    return esc(s).replace(/https?:\/\/[^\s;,)]+/g, function (u) {
+      return '<a class="src" href="' + u + '" target="_blank" rel="noopener noreferrer">' + (host(u.replace(/&amp;/g, '&')) || 'source') + '</a>';
+    });
+  }
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   }
@@ -227,9 +232,12 @@
       }).join('') + '</ul></div></div>' +
       ((c.choices || []).length ? '<details><summary>Choix et conséquences (' + c.choices.length + ')</summary><ul class="checklist">' +
         c.choices.map(function (x) { return '<li><div class="txt"><b>' + esc(x.text) + '</b><div class="why">' + esc(x.consequence) + '</div></div></li>'; }).join('') + '</ul></details>' : '') +
-      ((c.missions || []).length ? '<details><summary>Liste des missions (' + c.missions.length + ')</summary><ol class="missions">' +
-        c.missions.map(function (m) { return '<li>' + esc(typeof m === 'string' ? m : (m.title || m.name)) + '</li>'; }).join('') + '</ol></details>' : '') +
-      (notes.length ? '<details><summary>Remarques générales</summary><ul>' + notes.map(function (x) { return '<li class="why">' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '');
+      ((c.missions || []).length ? '<details><summary>Liste des missions principales (' + c.missions.length + ')</summary><ol class="missions">' +
+        c.missions.map(function (m) { return '<li>' + esc(typeof m === 'string' ? m : (m.title || m.name)) + '</li>'; }).join('') + '</ol>' +
+        (c.missionCountNote ? '<p class="why" style="margin-top:12px">' + esc(c.missionCountNote) + '</p>' : '') + '</details>' : '') +
+      ((c.optionalMissions || []).length ? '<details><summary>Missions optionnelles et tâches annexes (' + c.optionalMissions.length + ')</summary><ul class="missions">' +
+        c.optionalMissions.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></details>' : '') +
+      (notes.length ? '<details><summary>Remarques générales (sauvegardes, argent, fins)</summary><ul>' + notes.map(function (x) { return '<li class="why">' + linkify(x) + '</li>'; }).join('') + '</ul></details>' : '');
   }
 
   /* ---------- Carte ---------- */
@@ -243,6 +251,7 @@
 
   function renderMap(sub) {
     if (sub) state.mapSel = sub;
+    if (!geo.land || !geo.land.length) { app.innerHTML = '<h1>Carte interactive</h1><p class="empty">La carte est en préparation : elle arrive avec la prochaine mise à jour.</p>'; return; }
     var kinds = [];
     markers.forEach(function (m) { if (kinds.indexOf(m.kind) < 0) kinds.push(m.kind); });
     var order = Object.keys(CATS).concat(['other']);
