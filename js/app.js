@@ -910,7 +910,10 @@
   qInput.addEventListener('input', function () {
     var words = norm(qInput.value).split(/\s+/).filter(Boolean);
     if (!words.length || words.join('').length < 2) { resBox.hidden = true; return; }
-    var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); }).slice(0, 30);
+    var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); });
+    // les fiches dont le titre contient les mots cherchés passent en premier
+    function rank(i) { var t = norm(i.t); return words.every(function (w) { return t.indexOf(w) >= 0; }) ? (t.indexOf(words[0]) === 0 ? 0 : 1) : 2; }
+    hits = hits.map(function (i, n) { return [rank(i), n, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 30).map(function (r) { return r[2]; });
     resBox.innerHTML = hits.length ? hits.map(function (i) {
       return '<a href="' + i.h + '">' + esc(i.t.length > 90 ? i.t.slice(0, 90) + '…' : i.t) + '<small>' + esc(i.s) + '</small></a>';
     }).join('') : '<div class="none">Aucun résultat.</div>';
