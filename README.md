@@ -96,3 +96,19 @@ Sans lien avec Rockstar Games ni Take-Two Interactive.
 ## Compteur de visites
 
 Le site peut compter ses visites avec [GoatCounter](https://www.goatcounter.com) (sans cookie). Il est désactivé tant que `goatcounter` est vide dans `js/config.js`. Pour l'activer : créer un compte GoatCounter, mettre le nom choisi (la partie avant `.goatcounter.com`) dans `js/config.js`, puis relancer `./tools/build-data.sh` pour que la page de confidentialité mentionne le compteur. Rien n'est compté en local, pour les robots, ni pour les navigateurs qui demandent à ne pas être pistés.
+
+## Comptes et synchronisation de l'avancement
+
+Le site peut proposer une connexion par code reçu par e-mail (sans mot de passe) pour retrouver son avancement sur plusieurs appareils. La fonction est masquée tant que `supabaseUrl` et `supabaseKey` sont vides dans `js/config.js`.
+
+Mise en place (les noms de menus de Supabase peuvent avoir changé) :
+
+1. Créer un compte et un projet sur supabase.com, de préférence dans une région européenne.
+2. Dans l'éditeur SQL du projet, coller le contenu de `tools/supabase.sql` et l'exécuter : il crée la table `progress`, ses règles de sécurité et la fonction de suppression de compte.
+3. Dans Authentication > Emails, modifier les modèles « Magic Link » et « Confirm signup » pour qu'ils affichent le code : `Votre code Leonida Guide : {{ .Token }}`.
+4. Dans Authentication > URL Configuration, mettre l'adresse du site comme « Site URL ».
+5. Brancher un service d'envoi d'e-mails (SMTP) dans Authentication > Emails : l'envoi intégré à Supabase est prévu pour les essais, très limité en nombre et en destinataires.
+6. Dans les réglages du projet, rubrique API, copier l'adresse du projet et la clé **publique** (« anon » ou « publishable ») dans `js/config.js`. Ne jamais y mettre la clé secrète (« service_role » ou « secret »).
+7. Relancer `./tools/build-data.sh` (la page de confidentialité mentionne alors les comptes) et pousser.
+
+Fonctionnement : à la première connexion, l'avancement du navigateur et celui du compte sont réunis. Ensuite, chaque case cochée est envoyée au compte, et à l'ouverture du site l'avancement du compte remplace celui du navigateur, sauf s'il reste des changements locaux non envoyés, auquel cas les deux sont réunis.

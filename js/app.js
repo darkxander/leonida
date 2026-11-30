@@ -107,12 +107,13 @@
   }
 
   /* Cases cochées, mémorisées dans le navigateur */
-  var checks = {}, onChecks = null;
+  var checks = {}, onChecks = null, onProgress = null; // onChecks : redessine le compteur ; onProgress : prévient la synchronisation
   try { checks = JSON.parse(localStorage.getItem('leonida-checks') || '{}'); } catch (e) { checks = {}; }
   function setCheck(id, on) {
     if (on) checks[id] = 1; else delete checks[id];
     try { localStorage.setItem('leonida-checks', JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ }
     if (onChecks) onChecks();
+    if (onProgress) onProgress();
   }
   function progress(ids) {
     var done = ids.filter(function (i) { return checks[i]; }).length;
@@ -975,7 +976,8 @@
       sec('Vos données',
         p(counterOn() ? t('Le site ne demande aucun compte, ne dépose aucun cookie et n’affiche aucune publicité.') : t('Le site ne demande aucun compte, ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.')) +
         (counterOn() ? p(t('Les visites sont comptées avec GoatCounter, un outil libre et sans cookie. Pour chaque page vue, il reçoit la page consultée, son titre et le nom du site d’où vous venez. Il ne stocke rien sur votre appareil, ne conserve pas votre adresse IP et ne vous suit pas d’un site à l’autre. Aucune visite n’est comptée si votre navigateur envoie le signal « Ne pas me pister ».') + ' ' + link('https://www.goatcounter.com/help/privacy', 'goatcounter.com')) : '') +
-        p(t('Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
+        (acctOn() ? p(t('Si vous créez un compte, votre adresse e-mail et la liste de vos cases cochées sont enregistrées chez Supabase, le service qui gère la connexion et la synchronisation. Elles ne servent qu’à vous reconnaître et à retrouver votre avancement, et ne sont transmises à personne d’autre. Vous pouvez supprimer votre compte et ces données à tout moment, en bas de page.') + ' ' + link('https://supabase.com/privacy', 'supabase.com')) : '') +
+        p(t(acctOn() ? 'Sans compte, votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est alors jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.' : 'Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
         p(t('Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, dont l’adresse IP, pour faire fonctionner et sécuriser le service. L’éditeur du site n’y a pas accès.')) +
         p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre. Vous pouvez demander leur suppression à la même adresse, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
       sec('Signaler un problème',
@@ -1141,6 +1143,10 @@
     var c = window.GTA6_CONFIG || {};
     return /^[a-z0-9][a-z0-9-]{0,62}$/.test(c.goatcounter || '');
   }
+  function acctOn() {
+    var c = window.GTA6_CONFIG || {};
+    return /^https:\/\/|^http:\/\/localhost/.test(c.supabaseUrl || '') && String(c.supabaseKey || '').length > 10;
+  }
   function countVisit(tab) {
     if (!counterOn()) return;
     var n = navigator, h = location.hostname;
@@ -1293,6 +1299,7 @@
       pending = null;
       save();
       route();
+      if (onProgress) onProgress();
       draw(replace ? pl(n, 'Avancement remplacé : {n} case cochée.', 'Avancement remplacé : {n} cases cochées.')
         : pl(n - before, 'Import terminé : {n} case ajoutée.', 'Import terminé : {n} cases ajoutées.'));
     }
@@ -1313,10 +1320,200 @@
     draw('');
   })();
 
+  /* ---------- Compte et synchronisation de l'avancement (Supabase) ---------- */
+  // Connexion par code reçu par e-mail, sans mot de passe. Désactivé tant que supabaseUrl et supabaseKey
+  // sont vides dans js/config.js. La base est décrite dans tools/supabase.sql.
+  var SYNC = (function () {
+    var box = document.getElementById('acctbox');
+    var url = String(CFG.supabaseUrl || '').replace(/\/+$/, ''), key = String(CFG.supabaseKey || '');
+    var on = !!box && /^https:\/\/[a-z0-9.-]+$|^http:\/\/localhost(:\d+)?$/i.test(url) && key.length > 10 && typeof fetch === 'function';
+    if (!on) return { on: false };
+    var session = null, step = 'idle', email = '', msg = '', busy = false, timer = null;
+    try { session = JSON.parse(localStorage.getItem('leonida-session') || 'null'); } catch (e) { session = null; }
+    if (session && !(session.access_token && session.refresh_token && session.user)) session = null;
+
+    function store() {
+      try {
+        if (session) localStorage.setItem('leonida-session', JSON.stringify(session)); else localStorage.removeItem('leonida-session');
+      } catch (e) { /* stockage indisponible */ }
+    }
+    function dirty(v) {
+      try {
+        if (v === undefined) return localStorage.getItem('leonida-sync-dirty') === '1';
+        if (v) localStorage.setItem('leonida-sync-dirty', '1'); else localStorage.removeItem('leonida-sync-dirty');
+      } catch (e) { /* stockage indisponible */ }
+      return !!v;
+    }
+    function setSession(d) {
+      session = d && d.access_token ? {
+        access_token: d.access_token, refresh_token: d.refresh_token,
+        expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+        user: { id: (d.user || {}).id, email: (d.user || {}).email }
+      } : null;
+      store();
+    }
+    function call(path, method, body, token) {
+      return fetch(url + path, {
+        method: method || 'GET',
+        headers: { apikey: key, Authorization: 'Bearer ' + (token || key), 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: body === undefined ? undefined : JSON.stringify(body)
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          var d = null;
+          try { d = txt ? JSON.parse(txt) : null; } catch (e) { d = null; }
+          return { ok: r.ok, status: r.status, data: d };
+        });
+      });
+    }
+    // Requête au nom de l'utilisateur : renouvelle d'abord le jeton s'il expire dans la minute
+    function authed(path, method, body) {
+      if (!session) return Promise.reject(new Error('signed-out'));
+      var fresh = session.expires_at * 1000 - Date.now() > 60000 ? Promise.resolve() :
+        call('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: session.refresh_token }).then(function (r) {
+          if (!r.ok) { if (r.status === 400 || r.status === 401 || r.status === 403) { setSession(null); } throw new Error('signed-out'); }
+          setSession(r.data);
+        });
+      return fresh.then(function () { return call(path, method, body, session.access_token); }).then(function (r) {
+        if (r.status === 401) { setSession(null); throw new Error('signed-out'); }
+        return r;
+      });
+    }
+    function ids(list) {
+      var o = {};
+      (Array.isArray(list) ? list : []).forEach(function (id) { if (typeof id === 'string' && /^[a-z0-9-]{2,40}$/.test(id)) o[id] = 1; });
+      return o;
+    }
+    function applyChecks(o) { // remplace l'avancement local par o, puis redessine la page
+      Object.keys(checks).forEach(function (k) { delete checks[k]; });
+      Object.keys(o).forEach(function (k) { checks[k] = 1; });
+      try { localStorage.setItem('leonida-checks', JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ }
+      route();
+      if (onChecks) onChecks();
+    }
+    function push() {
+      return authed('/rest/v1/progress?on_conflict=user_id', 'POST', { user_id: session.user.id, checks: Object.keys(checks), updated_at: new Date().toISOString() }).then(function (r) {
+        if (!r.ok) throw new Error('push');
+        dirty(false);
+      });
+    }
+    // union = vrai : on réunit l'avancement local et celui du compte (première connexion, ou changements locaux non envoyés)
+    function sync(union) {
+      if (!session || busy) return Promise.resolve();
+      busy = true;
+      return authed('/rest/v1/progress?select=checks,updated_at', 'GET').then(function (r) {
+        if (!r.ok) throw new Error('pull');
+        var row = (r.data || [])[0];
+        if (!row) return push();
+        var remote = ids(row.checks);
+        if (union || dirty()) {
+          Object.keys(checks).forEach(function (k) { remote[k] = 1; });
+          applyChecks(remote);
+          return push();
+        }
+        applyChecks(remote);
+      }).then(function () {
+        busy = false;
+        msg = tf('Avancement synchronisé à {h}.', { h: new Date().toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+        draw();
+      }).catch(function (e) {
+        busy = false;
+        msg = e && e.message === 'signed-out' ? t('Votre session a expiré : reconnectez-vous pour synchroniser.') : t('Synchronisation impossible pour l’instant. Votre avancement reste enregistré dans ce navigateur.');
+        draw();
+      });
+    }
+    function sendCode() {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg = t('Saisissez une adresse e-mail valide.'); draw(); return; }
+      busy = true; msg = t('Envoi du code…'); draw();
+      call('/auth/v1/otp', 'POST', { email: email, create_user: true }).then(function (r) {
+        busy = false;
+        if (r.ok) { step = 'code'; msg = tf('Un code a été envoyé à {m}. Il peut mettre une minute à arriver ; pensez aux courriers indésirables.', { m: email }); }
+        else msg = r.status === 429 ? t('Trop de demandes : réessayez dans quelques minutes.') : t('Le code n’a pas pu être envoyé. Réessayez plus tard.');
+        draw();
+        if (step === 'code') { var c = document.getElementById('acctcode'); if (c) c.focus(); }
+      }).catch(function () { busy = false; msg = t('Le code n’a pas pu être envoyé. Réessayez plus tard.'); draw(); });
+    }
+    function verify(code) {
+      if (!/^\d{6,10}$/.test(code)) { msg = t('Le code est une suite de chiffres, sans espace.'); draw(); return; }
+      busy = true; msg = t('Vérification…'); draw();
+      call('/auth/v1/verify', 'POST', { type: 'email', email: email, token: code }).then(function (r) {
+        busy = false;
+        if (!r.ok || !r.data || !r.data.access_token) { msg = t('Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.'); draw(); return; }
+        setSession(r.data);
+        step = 'idle'; msg = '';
+        draw();
+        return sync(true);
+      }).catch(function () { busy = false; msg = t('Vérification impossible pour l’instant. Réessayez.'); draw(); });
+    }
+    function signOut() {
+      var tk = session && session.access_token;
+      setSession(null); step = 'idle'; msg = t('Vous êtes déconnecté. Votre avancement reste enregistré dans ce navigateur.'); draw();
+      if (tk) call('/auth/v1/logout', 'POST', undefined, tk).catch(function () { /* la session locale est déjà fermée */ });
+    }
+    function deleteAccount() {
+      busy = true; msg = t('Suppression…'); draw();
+      authed('/rest/v1/rpc/delete_my_account', 'POST', {}).then(function (r) {
+        busy = false;
+        if (!r.ok) throw new Error('delete');
+        setSession(null); step = 'idle';
+        msg = t('Votre compte et l’avancement enregistré en ligne ont été supprimés. Celui de ce navigateur est conservé.');
+        draw();
+      }).catch(function () { busy = false; step = 'idle'; msg = t('La suppression a échoué. Réessayez, ou écrivez à l’adresse de contact.'); draw(); });
+    }
+    function draw() {
+      var dis = busy ? ' disabled' : '';
+      box.hidden = false;
+      box.innerHTML = '<h3>' + t('Mon compte') + '</h3>' + (session
+        ? '<p>' + tf('Connecté avec {m}. Votre avancement est enregistré en ligne et suit votre compte sur tous vos appareils.', { m: '<b>' + esc(session.user.email || '') + '</b>' }) + '</p>' +
+          '<div class="sitelinks">' + (step === 'delete'
+            ? '<span>' + t('Supprimer définitivement le compte et l’avancement enregistré en ligne ?') + '</span>' +
+              '<button type="button" class="btn" data-acct="delete-yes"' + dis + '>' + t('Oui, supprimer') + '</button><button type="button" class="btn" data-acct="cancel"' + dis + '>' + t('Annuler') + '</button>'
+            : '<button type="button" class="btn" data-acct="sync"' + dis + '>' + t('Synchroniser maintenant') + '</button>' +
+              '<button type="button" class="btn" data-acct="out"' + dis + '>' + t('Se déconnecter') + '</button>' +
+              '<button type="button" class="btn" data-acct="delete"' + dis + '>' + t('Supprimer mon compte') + '</button>') + '</div>'
+        : '<p>' + t('Connectez-vous pour retrouver votre avancement sur tous vos appareils. Pas de mot de passe : vous recevez un code par e-mail.') + '</p>' +
+          '<div class="sitelinks">' + (step === 'code'
+            ? '<label class="chk">' + t('Code reçu') + ' <input class="filter-input" id="acctcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:9em"' + dis + '></label>' +
+              '<button type="button" class="btn" data-acct="verify"' + dis + '>' + t('Valider') + '</button><button type="button" class="btn" data-acct="cancel"' + dis + '>' + t('Annuler') + '</button>'
+            : '<label class="chk">' + t('E-mail') + ' <input class="filter-input" id="acctmail" type="email" autocomplete="email" value="' + esc(email) + '" style="width:16em"' + dis + '></label>' +
+              '<button type="button" class="btn" data-acct="send"' + dis + '>' + t('Recevoir un code') + '</button>') + '</div>') +
+        '<p class="why" role="status" id="acctmsg">' + esc(msg) + '</p>';
+    }
+    function act(a) {
+      if (busy) return;
+      var m = document.getElementById('acctmail'), c = document.getElementById('acctcode');
+      if (a === 'send') { email = (m ? m.value : email).trim().toLowerCase(); sendCode(); }
+      else if (a === 'verify') verify(c ? c.value.replace(/\s+/g, '') : '');
+      else if (a === 'cancel') { step = 'idle'; msg = ''; draw(); }
+      else if (a === 'out') signOut();
+      else if (a === 'sync') sync(false);
+      else if (a === 'delete') { step = 'delete'; msg = ''; draw(); }
+      else if (a === 'delete-yes') deleteAccount();
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-acct]');
+      if (b) act(b.dataset.acct);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'acctmail') { e.preventDefault(); act('send'); }
+      else if (e.target.id === 'acctcode') { e.preventDefault(); act('verify'); }
+    });
+    // Chaque case cochée ou import : envoi au compte, regroupé pour ne pas multiplier les requêtes
+    onProgress = function () {
+      if (!session) return;
+      dirty(true);
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (session && !busy) push().then(function () { msg = t('Avancement enregistré en ligne.'); draw(); }).catch(function () { /* nouvel essai au prochain changement ou chargement */ }); }, 1500);
+    };
+    draw();
+    return { on: true, start: function () { if (session) sync(false); } };
+  })();
+
   document.getElementById('sitelinks').innerHTML =
     '<a class="btn" href="' + href('mentions') + '">' + t('Mentions légales et confidentialité') + '</a>' +
     (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
       '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +
     (okUrl(CFG.donateUrl) ? '<a class="btn btn-give" href="' + esc(CFG.donateUrl) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');
   route();
+  if (SYNC.on) SYNC.start();
 })();

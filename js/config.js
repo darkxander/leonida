@@ -7,6 +7,11 @@ window.GTA6_CONFIG = {
   // Compteur de visites GoatCounter (sans cookie) : le nom choisi à l'inscription, par exemple 'leonida'
   // pour https://leonida.goatcounter.com. Vide = aucun comptage, aucune requête envoyée.
   goatcounter: '',
+  // Comptes et synchronisation de l'avancement (Supabase) : adresse du projet (https://xxxx.supabase.co)
+  // et clé publique (« anon » ou « publishable » : elle est faite pour être visible, la sécurité vient
+  // des règles de la base, voir tools/supabase.sql). Vides = pas de connexion sur le site.
+  supabaseUrl: '',
+  supabaseKey: '',
   // Adresse e-mail des retours, visible publiquement sur le site. Vide = bouton masqué.
   feedbackEmail: 'guideleonida@gmail.com'
 };
