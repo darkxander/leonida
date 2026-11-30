@@ -260,6 +260,9 @@
   var tileSets = {};
   if (T) Object.keys(T.levels).forEach(function (z) { tileSets[z] = {}; T.levels[z].forEach(function (k) { tileSets[z][k] = 1; }); });
   var MAXK = T ? 45 : 14;
+  // Lieux et bâtiments nommés (données ouvertes gtadb.org) : [nom, zone, x, y, type, lieu réel, incertain, accessible]
+  var LM = T ? ((D.landmarks || {}).items || []) : [], LMT = (D.landmarks || {}).types || [];
+  function lmGrid(l) { return { x: (l[2] - GX0) / (GX1 - GX0) * 100, y: (GY0 - l[3]) / (GY0 - GY1) * 100 }; }
   var PALETTE = ['#ff4fa3', '#2fe0c8', '#ffd166', '#5aa9ff', '#c084fc', '#fb923c', '#4ade80', '#f87171', '#93c5fd', '#f0abfc'];
   var view = { k: 1, x: 0, y: 0 };
   var mapEls = null;
@@ -304,7 +307,7 @@
       }).join('');
     var bb = T && T.bbox;
     var tileLayer = T ? '<defs><clipPath id="mapclip"><rect x="' + GXtoSvg(bb.x0) + '" y="' + GYtoSvg(bb.y1) + '" width="' + (GXtoSvg(bb.x1) - GXtoSvg(bb.x0)) + '" height="' + (GYtoSvg(bb.y0) - GYtoSvg(bb.y1)) + '"/></clipPath></defs>' +
-      '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g>' : '';
+      '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g><g id="lms"></g>' : '';
     var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" role="application" aria-label="Carte de Leonida"><g id="vp">' +
       (T ? tileLayer : schematic) +
       markers.map(function (m) {
@@ -330,11 +333,12 @@
       kinds.map(function (k) {
         var c = cat(k), n = markers.filter(function (m) { return m.kind === k; }).length;
         return '<button class="pill' + (state.mapOff[k] ? '' : ' on') + '" data-kind="' + k + '" aria-pressed="' + !state.mapOff[k] + '"><span class="dot" style="background:' + c[1] + '"></span>' + c[0] + '<span class="n">' + n + '</span></button>';
-      }).join('') + '</div><div class="toolbar"><button class="linkbtn" data-all="1">Tout afficher</button><button class="linkbtn" data-all="0">Tout masquer</button></div></div>' +
+      }).join('') + (LM.length ? '<button class="pill' + (state.mapOff.lm ? '' : ' on') + '" data-kind="lm" aria-pressed="' + !state.mapOff.lm + '"><span class="dot" style="background:#fff;border:2px solid #111"></span>Bâtiments et lieux nommés<span class="n">' + LM.length + '</span></button>' : '') +
+      '</div>' + (LM.length ? '<p class="why" id="lmhint" style="margin:8px 0 0;font-size:.82rem"></p>' : '') + '<div class="toolbar"><button class="linkbtn" data-all="1">Tout afficher</button><button class="linkbtn" data-all="0">Tout masquer</button></div></div>' +
       '<div class="card detail" id="detail"></div>' +
       '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="Filtrer les lieux…" aria-label="Filtrer les lieux"><ul class="plist" id="plist"></ul></div>' +
       '</div></div>' +
-      (T ? '<p class="why" style="margin-top:10px">Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.</p>' : '') +
+      (T ? '<p class="why" style="margin-top:10px">Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, ainsi que leurs données de lieux nommés (GTA VI Landmarks Data), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.</p>' : '') +
       (collectibles.length ? '<h2 class="section-title">Collectibles</h2><div class="card table-wrap"><table><thead><tr><th>Type</th><th>Nombre</th><th>Récompense</th><th>Sources</th></tr></thead><tbody>' +
         collectibles.map(function (c) {
           return '<tr><td>' + esc(c.type) + '</td><td>' + esc(c.count || '?') + '</td><td>' + esc(c.reward || '—') + '</td><td>' + srcLinks(c.sources) + '</td></tr>';
@@ -398,6 +402,40 @@
         }
       });
       Object.keys(tileGroups).forEach(function (lv) { tileGroups[lv].style.display = (+lv <= z) ? '' : 'none'; });
+      drawLandmarks(gx0, gx1, gyBot, gyTop);
+    }
+    var lmLayer = document.getElementById('lms'), lmHint = document.getElementById('lmhint');
+    function drawLandmarks(gx0, gx1, gy0, gy1) {
+      if (!lmLayer || !LM.length) return;
+      var vis = [];
+      if (!state.mapOff.lm) {
+        for (var i = 0; i < LM.length && vis.length <= 260; i++) {
+          var l = LM[i];
+          if (l[2] >= gx0 && l[2] <= gx1 && l[3] >= gy0 && l[3] <= gy1) vis.push(i);
+        }
+      }
+      var show = vis.length && vis.length <= 260;
+      if (lmHint) lmHint.textContent = state.mapOff.lm ? '' : show ? vis.length + ' lieux nommés affichés dans cette zone.' : 'Zoomez pour afficher les bâtiments et lieux nommés.';
+      if (!show) { lmLayer.innerHTML = ''; return; }
+      var inv = 1 / view.k, names = vis.length <= 90;
+      lmLayer.innerHTML = vis.map(function (i) {
+        var l = LM[i];
+        return '<g class="lm' + (state.lmSel === i ? ' sel' : '') + (l[6] ? ' low' : '') + '" data-i="' + i + '" transform="translate(' + GXtoSvg(l[2]).toFixed(2) + ' ' + GYtoSvg(l[3]).toFixed(2) + ') scale(' + inv + ')">' +
+          '<circle r="5.5"/>' + (names || state.lmSel === i ? '<text x="9" y="4">' + esc(l[0]) + '</text>' : '') + '<title>' + esc(l[0]) + '</title></g>';
+      }).join('');
+    }
+    function selectLm(i, center) {
+      var l = LM[i];
+      select(null);
+      if (!l) return;
+      state.lmSel = i; state.mapSel = 'l' + i;
+      document.getElementById('detail').innerHTML = '<div class="meta" style="margin:0 0 6px"><span class="dot" style="background:#fff"></span>Lieu nommé' + (l[1] ? ' · ' + esc(l[1]) : '') + '</div>' +
+        '<h3>' + esc(l[0]) + '</h3>' +
+        (l[4] ? '<p>' + esc(LMT[l[4] - 1]) + (l[7] ? ' · on peut y entrer' : '') + '</p>' : (l[7] ? '<p>On peut y entrer.</p>' : '')) +
+        (l[5] ? '<p class="why"><b>Inspiré de :</b> ' + esc(l[5]) + ' (lieu réel)</p>' : '') +
+        '<div class="meta">' + (l[6] ? '<span class="badge b-low">Non confirmé</span>' : '') +
+        '<a class="src" href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org (CC BY 4.0)</a></div>';
+      if (center) focus(lmGrid(l), 24); else apply();
     }
     function point(e) {
       var p = svg.createSVGPoint();
@@ -464,7 +502,9 @@
     svg.addEventListener('click', function (e) {
       if (moved > 6) return;
       var g = e.target.closest('.mk');
-      if (g) select(g.dataset.id, false);
+      if (g) { select(g.dataset.id, false); return; }
+      var lm = e.target.closest('.lm');
+      if (lm) selectLm(+lm.dataset.i, false);
     });
     svg.addEventListener('keydown', function (e) {
       var g = e.target.closest && e.target.closest('.mk');
@@ -487,6 +527,8 @@
         });
         filter(); return;
       }
+      var lli = e.target.closest('li[data-lm]');
+      if (lli) { selectLm(+lli.dataset.lm, true); return; }
       var li = e.target.closest('li[data-id]');
       if (li) select(li.dataset.id, true);
     });
@@ -503,9 +545,21 @@
       document.getElementById('plist').innerHTML = shown.length ? shown.map(function (m) {
         return '<li data-id="' + m.id + '" class="' + (m.id === state.mapSel ? 'sel' : '') + '"><span class="dot" style="background:' + cat(m.kind)[1] + '"></span><span>' + esc(m.name) +
           (m.region ? ' <small>' + esc(m.region) + '</small>' : '') + '</span></li>';
-      }).join('') : '<li class="why">Aucun lieu ne correspond.</li>';
+      }).join('') : '';
+      var lmHits = [];
+      if (q.length >= 2 && !state.mapOff.lm) {
+        for (var i = 0; i < LM.length && lmHits.length < 40; i++) if (norm(LM[i][0] + ' ' + LM[i][1]).indexOf(q) >= 0) lmHits.push(i);
+      }
+      var pl = document.getElementById('plist');
+      pl.innerHTML += lmHits.map(function (i) {
+        return '<li data-lm="' + i + '"><span class="dot" style="background:#fff"></span><span>' + esc(LM[i][0]) + (LM[i][1] ? ' <small>' + esc(LM[i][1]) + '</small>' : '') + '</span></li>';
+      }).join('');
+      if (!pl.innerHTML) pl.innerHTML = '<li class="why">Aucun lieu ne correspond.</li>';
+      else if (LM.length && q.length < 2) pl.innerHTML += '<li class="why">Tapez un nom pour chercher aussi parmi les ' + LM.length + ' bâtiments et lieux nommés.</li>';
+      if (T) apply();
     }
     function select(id, center) {
+      state.lmSel = null;
       var m = markers.filter(function (x) { return x.id === id; })[0];
       var box = document.getElementById('detail');
       state.mapSel = m ? id : null;
@@ -525,7 +579,8 @@
     }
 
     apply(); filter();
-    if (state.mapSel && !state.mapOff[(markers.filter(function (x) { return x.id === state.mapSel; })[0] || {}).kind]) select(state.mapSel, true);
+    if (/^l\d+$/.test(state.mapSel || '') && LM[+state.mapSel.slice(1)]) selectLm(+state.mapSel.slice(1), true);
+    else if (state.mapSel && !state.mapOff[(markers.filter(function (x) { return x.id === state.mapSel; })[0] || {}).kind]) select(state.mapSel, true);
     else select(null);
   }
 
@@ -704,7 +759,7 @@
       '<h1>Sources</h1>' +
       '<p class="lead">Ce guide reformule et recoupe les informations de ' + names.length + ' sites et comptes. Chaque fiche renvoie vers ses sources ; voici la liste complète.</p>' +
       '<p class="note">TikTok, Instagram et Facebook ne sont pas consultables librement sans compte : les astuces venant de ces réseaux ont été retrouvées par la recherche web ou par les articles qui les relaient, et sont marquées « viral » tant qu’elles ne sont pas recoupées.</p>' +
-      (T ? '<p class="note">Fond de la carte interactive : « GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">map.gtadb.org</a> », atlas dessiné par la communauté et ses contributeurs, recadré pour ce guide. Licence : <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>' : '') +
+      (T ? '<p class="note">Fond de la carte interactive : « GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">map.gtadb.org</a> », atlas dessiné par la communauté et ses contributeurs, recadré pour ce guide. Bâtiments et lieux nommés : « GTA VI Landmarks Data (CC BY 4.0) — map.gtadb.org », filtrés et traduits. Licence : <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>' : '') +
       '<div class="card"><ul class="srclist">' + names.map(function (h) {
         var urls = Object.keys(hosts[h]);
         return '<li><b>' + esc(h) + '</b> <small>' + urls.map(function (u, i) {
@@ -737,6 +792,7 @@
   ctlGroups.forEach(function (g) {
     (g.controls || []).forEach(function (c) { index.push({ t: c.action, s: 'Manette · ' + g.title + ' · ' + (c.ps5 || '') + ' / ' + (c.xbox || ''), h: '#/manette/' + g.id, x: norm([c.action, c.note].join(' ')) }); });
   });
+  LM.forEach(function (l, i) { index.push({ t: l[0], s: 'Lieu nommé sur la carte' + (l[1] ? ' · ' + l[1] : ''), h: '#/carte/l' + i, x: norm(l[0] + ' ' + l[1] + ' ' + l[5]) }); });
   cheats.forEach(function (c) { index.push({ t: c.name, s: 'Code de triche · ' + c.effect, h: '#/astuces', x: norm(c.name + ' ' + c.effect) }); });
 
   var qInput = document.getElementById('q'), resBox = document.getElementById('results');

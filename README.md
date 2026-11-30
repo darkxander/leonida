@@ -14,6 +14,6 @@ Les données sont dans `data/src/*.json`. Après toute modification (données, `
 
 ## Crédits
 
-Fond de la carte interactive (`tiles/`) : « GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org », atlas communautaire de gtadb.org et de ses contributeurs, recadré à la zone de la carte. Licence : https://creativecommons.org/licenses/by/4.0/
+Fond de la carte interactive (`tiles/`) : « GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org », atlas communautaire de gtadb.org et de ses contributeurs, recadré à la zone de la carte. Bâtiments et lieux nommés (`data/landmarks.js`) : « GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org », filtrés aux lieux portant un nom. Licence : https://creativecommons.org/licenses/by/4.0/
 
 Sans lien avec Rockstar Games ni Take-Two Interactive.
