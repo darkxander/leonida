@@ -2,7 +2,9 @@
 # Construit les deux sites : français (racine) et anglais (en/).
 #   data/src/NOM.json      -> data/NOM.js      (français)
 #   data/src/en/NOM.json   -> data/en/NOM.js   (anglais ; à défaut de traduction, le fichier français est repris)
-#   index.html             -> en/index.html    (page anglaise générée : ne pas la modifier à la main)
+#   index.html             -> une page par onglet et par langue : reglages/index.html, en/index.html, en/settings/index.html…
+#                             (pages générées par tools/seo.py d'après tools/pages.json : ne pas les modifier à la main)
+#   tools/prerender.js     -> écrit dans chaque page le contenu affiché par js/app.js (facultatif : il faut node)
 cd "$(dirname "$0")/.." || exit 1
 # Adresse publique du site, avec le / final : à changer ici si le site passe sur son propre nom de domaine
 SITE_URL="https://darkxander.github.io/GTA6_website/"
@@ -34,39 +36,15 @@ printf 'window.GTA6_BUILD = { date: "%s", stamp: "%s" };\n' "$(date +%Y-%m-%d)" 
 V=$(date +%Y%m%d%H%M%S)
 sed -i.bak -E "s/\\?v=[0-9]+\"/?v=$V\"/g" index.html && rm -f index.html.bak
 
-# Page anglaise : copie de index.html (donc avec le même numéro de version) dont on change
-# la langue, le titre, la description, les chemins (préfixe ../) et les fichiers de données (data/en/)
-NAMES="$NAMES" python3 - <<'PY' || { echo "en/index.html : échec"; exit 1; }
-import os, re, sys
+# Pages et référencement : une page par onglet et par langue à partir de index.html (titre, description, chemins,
+# balises de partage, adresses canoniques), puis sitemap.xml, robots.txt et 404.html
+python3 tools/seo.py "$SITE_URL" || { echo "pages et référencement : échec"; exit 1; }
 
-TITLE = 'Leonida Guide — GTA 6 tips, settings, map and secrets'
-DESCRIPTION = 'Unofficial GTA 6 guide: HDR and driving settings, what to do and what to avoid in each chapter, interactive map, Easter eggs and tips.'
-names = os.environ['NAMES'].split()
-
-html = open('index.html', encoding='utf-8').read()
-
-def sub(pattern, repl, count=1):
-    """Remplace et vérifie que le motif a bien été trouvé le nombre de fois attendu (sinon index.html a changé)."""
-    global html
-    html, n = re.subn(pattern, repl, html)
-    if n != count:
-        sys.exit('en/index.html : motif trouvé %d fois au lieu de %d : %s' % (n, count, pattern))
-
-sub(r'<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Page générée par tools/build-data.sh à partir de index.html : ne pas la modifier à la main. -->\n')
-sub(r'<html lang="fr">', '<html lang="en">')
-sub(r'<title>.*?</title>', lambda m: '<title>' + TITLE + '</title>')
-sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + DESCRIPTION + m.group(2))
-sub(r"window\.GTA6_LANG = 'fr'; window\.GTA6_BASE = '';", "window.GTA6_LANG = 'en'; window.GTA6_BASE = '../';")
-# données traduites, puis tous les autres fichiers du site un dossier plus haut
-sub(r'src="data/(%s)\.js' % '|'.join(names), r'src="data/en/\1.js', len(names))
-html, n = re.subn(r'\b(href|src)="(css|js|data)/', r'\1="../\2/', html)
-# dictionnaire de l'interface, chargé avant app.js sur la page anglaise seulement
-sub(r'( *)<script src="\.\./js/app\.js(\?v=\d+)?"></script>', lambda m: '%s<script src="../js/i18n.js%s"></script>\n%s' % (m.group(1), m.group(2) or '', m.group(0)))
-
-if re.search(r'\b(?:href|src)="(?!\.\./|\./|https?:|#)', html):
-    sys.exit('en/index.html : il reste un chemin relatif non converti')
-open('en/index.html', 'w', encoding='utf-8').write(html)
-PY
-# Référencement : balises de partage et adresses canoniques des deux pages, sitemap.xml, robots.txt, 404.html
-python3 tools/seo.py "$SITE_URL" || { echo "référencement : échec"; exit 1; }
+# Pré-rendu : le contenu de chaque page est écrit dans son HTML, pour les moteurs de recherche.
+# Sans node, ou si le pré-rendu échoue, les pages restent valables : leur contenu est alors affiché par JavaScript seulement.
+if command -v node >/dev/null 2>&1; then
+  node tools/prerender.js || echo "ATTENTION : le pré-rendu a échoué (voir le message ci-dessus). Les pages sont construites SANS contenu pré-rendu : le site fonctionne, mais les moteurs de recherche ne liront pas son texte."
+else
+  echo "ATTENTION : node est introuvable. Les pages sont construites SANS contenu pré-rendu : le site fonctionne, mais les moteurs de recherche ne liront pas son texte. Installer Node.js puis relancer ce script."
+fi
 echo "ok"

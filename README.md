@@ -2,27 +2,82 @@
 
 Guide de fans non officiel pour GTA 6 : réglages (HDR, conduite, visée…), à faire et à éviter par chapitre, carte interactive schématique, easter eggs et astuces.
 
-Site statique, sans dépendance : ouvrir `index.html` (français) ou `en/index.html` (anglais), ou publier avec GitHub Pages.
+Site statique, sans dépendance, publié avec GitHub Pages. Chaque onglet a sa propre page et sa propre adresse (voir « Pages et adresses »).
+
+## Voir le site sur son ordinateur
+
+Le site ne s'ouvre plus en double-cliquant sur `index.html` : les onglets sont des pages dans des dossiers (`/reglages/`, `/en/settings/`…), il faut donc un petit serveur local, lancé à la racine du projet :
+
+```sh
+python3 -m http.server 8765
+```
+
+puis ouvrir http://localhost:8765/ (français) ou http://localhost:8765/en/ (anglais). Dans Claude Code, `.claude/launch.json` contient déjà cette commande (configuration « site »).
 
 ## Mettre à jour le contenu
 
-Les données sont dans `data/src/*.json`. Après toute modification (données, `js/` ou `css/`), lancer ce script : il régénère les données et change le numéro de version des fichiers pour que les navigateurs ne gardent pas l'ancienne version en cache.
+Les données sont dans `data/src/*.json`. Après toute modification (données, `js/`, `css/`, `index.html` ou `tools/pages.json`), lancer ce script : il régénère les données et toutes les pages, et change le numéro de version des fichiers pour que les navigateurs ne gardent pas l'ancienne version en cache.
 
 ```sh
 ./tools/build-data.sh
 ```
 
+Tous les fichiers générés sont à publier avec le reste (GitHub Pages sert le dépôt tel quel).
+
+## Pages et adresses
+
+| Onglet | Français | Anglais |
+| --- | --- | --- |
+| Accueil | `/` | `/en/` |
+| Réglages | `/reglages/` | `/en/settings/` |
+| Manette | `/manette/` | `/en/controller/` |
+| Chapitres | `/chapitres/` | `/en/chapters/` |
+| Véhicules et armes | `/arsenal/` | `/en/garage/` |
+| Trophées | `/trophees/` | `/en/trophies/` |
+| Carte | `/carte/` | `/en/map/` |
+| Easter eggs | `/secrets/` | `/en/secrets/` |
+| Astuces | `/astuces/` | `/en/tips/` |
+| Sources | `/sources/` | `/en/sources/` |
+| Mentions légales | `/mentions/` | `/en/legal/` |
+
+- **Sous-pages** : elles sont dans la partie de l'adresse après `#`, sans barre oblique : `/reglages/#conduite`, `/chapitres/#3`, `/carte/#p0`, `/arsenal/#armes`, `/en/garage/#weapons`.
+- **Anciennes adresses** : les liens de la forme `/#/reglages/conduite` ou `/en/#/garage/weapons` continuent de fonctionner, ils sont remplacés par la nouvelle adresse à l'ouverture. Les noms français et anglais sont acceptés sur les deux sites.
+- **Changement d'onglet** : une fois une page ouverte, passer d'un onglet à l'autre ne recharge pas la page (`js/app.js` change l'adresse et redessine le contenu). Le passage FR | EN, lui, charge la page de l'autre langue.
+
+### Comment les pages sont générées
+
+`index.html` est le seul fichier modifié à la main : c'est le modèle de toutes les pages, et aussi la page d'accueil française. `./tools/build-data.sh` en tire les 21 autres pages (`reglages/index.html`, `en/index.html`, `en/settings/index.html`…), qui portent la mention « page générée » : ne pas les modifier à la main. La construction se fait en deux temps.
+
+1. `tools/seo.py` écrit chaque page d'après `tools/pages.json` : langue, chemins des fichiers selon la profondeur du dossier, données de `data/en/` pour l'anglais, titre et description propres à l'onglet, adresse canonique, liens entre la page française et la page anglaise, balises de partage. Il écrit aussi `sitemap.xml` (les 22 adresses), `robots.txt` et `404.html`.
+2. `tools/prerender.js` exécute `js/app.js` avec Node, hors navigateur, et écrit dans chaque page le contenu de son onglet (dans `<main>`, le menu et le choix de langue), pour que les moteurs de recherche lisent du vrai texte. Pour les réglages, les chapitres et les véhicules et armes, toutes les sous-pages sont écrites à la suite ; pour la carte, seulement le texte. Au chargement, `js/app.js` remplace ce contenu par la page interactive. Dans `index.html`, le contenu de `<main>`, du menu et du choix de langue est donc lui aussi réécrit à chaque construction.
+
+**Sans Node** (ou si le pré-rendu échoue), la construction va quand même au bout et affiche un avertissement : les pages sont valables mais vides tant que JavaScript n'a pas démarré, donc moins bien lues par les moteurs de recherche. Installer Node.js et relancer le script.
+
+Pour vérifier les pages et les adresses sans navigateur (les 22 pages, les liens, les anciennes adresses, le choix de langue) :
+
+```sh
+node tools/check-pages.js
+```
+
+### Ajouter un onglet
+
+1. `js/app.js` : écrire la fonction `renderMonOnglet`, l'ajouter à `ROUTES` (nom français de l'onglet), à `SLUG_EN` (nom anglais de son adresse), à `TABS` pour qu'il apparaisse dans le menu, et à la page d'accueil (`renderHome`) si besoin. Pour la recherche globale, ajouter ses fiches à `index`.
+2. `js/i18n.js` : traduire les nouveaux textes de l'interface.
+3. `tools/pages.json` : ajouter une entrée avec le même nom d'onglet, les deux noms de dossier (les mêmes que dans `ROUTES` et `SLUG_EN`), le titre et la description dans les deux langues.
+4. Lancer `./tools/build-data.sh` : les dossiers `mon-onglet/` et `en/my-tab/` sont créés, et le pré-rendu signale une erreur si `tools/pages.json` et `js/app.js` ne nomment pas la page de la même façon. Puis `node tools/check-pages.js`.
+
+Pour supprimer ou renommer un onglet, supprimer aussi à la main son ancien dossier : le script ne supprime rien.
+
 ## Deux langues : français et anglais
 
-Le site français est à la racine (`index.html`), le site anglais dans `en/` (`en/index.html`). Le bouton « FR | EN » de l'en-tête passe de l'un à l'autre en gardant la page ouverte, et les cases cochées sont communes aux deux langues.
+Le site français est à la racine, le site anglais dans `en/`. Le bouton « FR | EN » de l'en-tête passe de l'un à l'autre en gardant l'onglet et la sous-page ouverts, et les cases cochées sont communes aux deux langues.
 
 - **Données en français** : `data/src/*.json` (la référence), converties en `data/*.js`.
 - **Données en anglais** : `data/src/en/*.json`, converties en `data/en/*.js`. Un fichier absent est remplacé par sa version française, et le script le signale. Dans ces fichiers, le champ `_k` garde le nom français d'origine : il sert d'identifiant commun pour les cases cochées, ne pas le modifier.
 - **Textes de l'interface** (menus, titres, boutons, messages) : écrits en français dans `js/app.js` à travers la fonction `t('…')`, et traduits dans `js/i18n.js`, un dictionnaire « texte français → texte anglais ». Un texte absent du dictionnaire s'affiche en français sur le site anglais.
-- **Page anglaise** : `en/index.html` est générée à partir de `index.html` (langue, titre, description, chemins en `../`, données de `data/en/`). Ne pas la modifier à la main : changer `index.html`, ou le titre et la description en anglais dans `tools/build-data.sh`.
-- **Adresses** : `#/reglages`, `#/arsenal/armes`… en français, `#/settings`, `#/garage/weapons`… en anglais. Les deux jeux d'adresses fonctionnent sur les deux sites.
+- **Pages anglaises** : générées à partir de `index.html`, comme les pages françaises (voir « Comment les pages sont générées »). Les titres et descriptions des deux langues sont dans `tools/pages.json`.
 
-`./tools/build-data.sh` reconstruit les deux sites d'un coup : données françaises et anglaises, `en/index.html` et numéro de version des fichiers.
+`./tools/build-data.sh` reconstruit les deux sites d'un coup : données françaises et anglaises, toutes les pages et numéro de version des fichiers.
 
 ## Crédits
 
@@ -33,6 +88,7 @@ Sans lien avec Rockstar Games ni Take-Two Interactive.
 ## Référencement et mentions légales
 
 - L'adresse publique du site est définie une seule fois, dans `tools/build-data.sh` (`SITE_URL`). À changer si le site passe sur son propre nom de domaine.
-- `tools/seo.py`, appelé par le script de construction, écrit les balises de partage et les adresses canoniques des deux pages, ainsi que `sitemap.xml`, `robots.txt` et `404.html`.
+- Le titre et la description de chaque page (ceux que montrent les moteurs de recherche) sont dans `tools/pages.json`, en français et en anglais. Le titre de l'onglet du navigateur est le même.
+- `tools/seo.py`, appelé par le script de construction, écrit pour chaque page les balises de partage, l'adresse canonique et les liens vers la page équivalente dans l'autre langue, ainsi que `sitemap.xml`, `robots.txt` et `404.html` (page « introuvable », avec un lien vers chaque accueil).
 - L'image de partage `og.png` se régénère avec `rsvg-convert -w 1200 -h 630 tools/og.svg -o og.png`.
 - Le texte des mentions légales est dans `js/app.js` (fonction `renderLegal`) et sa traduction dans `js/i18n.js`.

@@ -1,0 +1,148 @@
+{
+  "_aide": "Une entrée par onglet du site. tab : nom de l'onglet dans js/app.js (ROUTES). slug : nom du dossier de la page (vide pour l'accueil), identique aux noms d'adresse de js/app.js (SLUG_EN). title et description : balises <title> et meta description de la page, propres à chaque onglet. Après modification, lancer ./tools/build-data.sh.",
+  "pages": [
+    {
+      "tab": "accueil",
+      "fr": {
+        "slug": "",
+        "title": "Leonida Guide — astuces, réglages, carte et secrets de GTA 6",
+        "description": "Guide non officiel de GTA 6 : réglages HDR et conduite, à faire et à éviter par chapitre, trophées, carte interactive, easter eggs et astuces."
+      },
+      "en": {
+        "slug": "",
+        "title": "Leonida Guide — GTA 6 tips, settings, map and secrets",
+        "description": "Unofficial GTA 6 guide: HDR and driving settings, what to do and what to avoid in each chapter, trophies, interactive map, Easter eggs, and tips."
+      }
+    },
+    {
+      "tab": "reglages",
+      "fr": {
+        "slug": "reglages",
+        "title": "Meilleurs réglages GTA 6 : HDR, conduite, visée, caméra — Leonida Guide",
+        "description": "Les meilleurs réglages de GTA 6 sur PS5 et Xbox : HDR et téléviseur, modes graphiques, conduite, visée, caméra et audio, avec la valeur conseillée et pourquoi."
+      },
+      "en": {
+        "slug": "settings",
+        "title": "Best GTA 6 Settings: HDR, Driving, Aiming, Camera — Leonida Guide",
+        "description": "The best GTA 6 settings for PS5 and Xbox: HDR and TV setup, graphics modes, driving, aiming, camera, and audio, with the recommended value and why it matters."
+      }
+    },
+    {
+      "tab": "manette",
+      "fr": {
+        "slug": "manette",
+        "title": "Commandes GTA 6 : touches PS5 et Xbox, raccourcis cachés — Leonida Guide",
+        "description": "Toutes les commandes de GTA 6 à la manette PS5 et Xbox : à pied, en voiture, en bateau, en avion, au téléphone, et les raccourcis peu connus."
+      },
+      "en": {
+        "slug": "controller",
+        "title": "GTA 6 Controls: PS5 and Xbox Buttons and Hidden Shortcuts — Leonida Guide",
+        "description": "Every GTA 6 control on a PS5 or Xbox controller: on foot, driving, boats, aircraft, and the phone, plus the lesser-known shortcuts."
+      }
+    },
+    {
+      "tab": "chapitres",
+      "fr": {
+        "slug": "chapitres",
+        "title": "GTA 6 chapitre par chapitre : à faire, à éviter, manquables — Leonida Guide",
+        "description": "Pour chaque chapitre de GTA 6 : ce qu’il faut faire avant de le terminer, ce qu’on peut manquer pour de bon, les erreurs à éviter et le point de non-retour."
+      },
+      "en": {
+        "slug": "chapters",
+        "title": "GTA 6 Missables by Chapter: What to Do and What to Avoid — Leonida Guide",
+        "description": "For every GTA 6 chapter: what to do before you finish it, what you can miss for good, mistakes to avoid, and the point of no return. No story spoilers."
+      }
+    },
+    {
+      "tab": "arsenal",
+      "fr": {
+        "slug": "arsenal",
+        "title": "Véhicules et armes de GTA 6 : liste, prix, où les trouver — Leonida Guide",
+        "description": "Tous les véhicules et toutes les armes de GTA 6 : coût, comment les obtenir, où les acheter ou les trouver gratuitement, et lesquels valent le détour."
+      },
+      "en": {
+        "slug": "garage",
+        "title": "GTA 6 Vehicles and Weapons: Full List, Prices, Locations — Leonida Guide",
+        "description": "Every GTA 6 vehicle and weapon: cost, how to get it, where to buy it or pick it up for free, and which ones are actually worth it."
+      }
+    },
+    {
+      "tab": "trophees",
+      "fr": {
+        "slug": "trophees",
+        "title": "Trophées GTA 6 : liste complète, manquables, platine — Leonida Guide",
+        "description": "La liste complète des trophées et succès de GTA 6 : trophées manquables et cachés, un conseil pour chacun et la feuille de route du platine."
+      },
+      "en": {
+        "slug": "trophies",
+        "title": "GTA 6 Trophy List: Missable Trophies and Platinum Roadmap — Leonida Guide",
+        "description": "The full GTA 6 trophy and achievement list, missable and hidden trophies, a tip for each one, and a platinum roadmap. Check off the ones you’ve earned."
+      }
+    },
+    {
+      "tab": "carte",
+      "fr": {
+        "slug": "carte",
+        "title": "Carte interactive GTA 6 : lieux et collectibles de Leonida — Leonida Guide",
+        "description": "Carte interactive de Leonida dans GTA 6 : planques, armureries, garages, activités, véhicules rares, collectibles et easter eggs, avec filtres et recherche."
+      },
+      "en": {
+        "slug": "map",
+        "title": "GTA 6 Interactive Map: Leonida Locations and Collectibles — Leonida Guide",
+        "description": "Interactive map of Leonida in GTA 6: safehouses, gun stores, garages, activities, rare vehicles, collectibles, and Easter eggs, with filters and search."
+      }
+    },
+    {
+      "tab": "secrets",
+      "fr": {
+        "slug": "secrets",
+        "title": "Easter eggs et secrets de GTA 6 : la liste complète — Leonida Guide",
+        "description": "Tous les easter eggs et secrets de GTA 6 : références aux anciens GTA, films et séries, créatures, rencontres cachées et mystères non résolus, en séparant le confirmé des rumeurs."
+      },
+      "en": {
+        "slug": "secrets",
+        "title": "GTA 6 Easter Eggs and Secrets: The Full List — Leonida Guide",
+        "description": "Every GTA 6 Easter egg and secret: nods to earlier GTA games, movie and TV references, creatures, hidden encounters, and unsolved mysteries, with rumors flagged."
+      }
+    },
+    {
+      "tab": "astuces",
+      "fr": {
+        "slug": "astuces",
+        "title": "Astuces et codes de triche GTA 6 : argent, police, combat — Leonida Guide",
+        "description": "Astuces et codes de triche de GTA 6 : gagner de l’argent, semer la police, combat, véhicules, bugs connus… avec la fiabilité de chaque astuce et les intox à ignorer."
+      },
+      "en": {
+        "slug": "tips",
+        "title": "GTA 6 Cheat Codes and Tips: Money, Cops, Combat — Leonida Guide",
+        "description": "GTA 6 cheat codes and tips: making money, losing the cops, combat, vehicles, phone apps, known bugs, and more, each with a reliability rating, plus the myths to ignore."
+      }
+    },
+    {
+      "tab": "sources",
+      "fr": {
+        "slug": "sources",
+        "title": "Sources du guide GTA 6 — Leonida Guide",
+        "description": "Tous les sites, guides et publications utilisés pour rédiger Leonida Guide, le guide de fans non officiel de GTA 6, et les crédits de la carte interactive."
+      },
+      "en": {
+        "slug": "sources",
+        "title": "Sources for This GTA 6 Guide — Leonida Guide",
+        "description": "Every site, guide, and post used to write Leonida Guide, the unofficial GTA 6 fan guide, plus credits for the interactive map."
+      }
+    },
+    {
+      "tab": "mentions",
+      "fr": {
+        "slug": "mentions",
+        "title": "Mentions légales et confidentialité — Leonida Guide",
+        "description": "Éditeur, hébergeur, propriété intellectuelle et données personnelles : les mentions légales de Leonida Guide, guide de fans non officiel de GTA 6."
+      },
+      "en": {
+        "slug": "legal",
+        "title": "Legal Notice and Privacy — Leonida Guide",
+        "description": "Publisher, hosting, intellectual property, and personal data: the legal notice for Leonida Guide, an unofficial GTA 6 fan guide with no cookies and no analytics."
+      }
+    }
+  ]
+}

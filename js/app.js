@@ -23,9 +23,15 @@
   var app = document.getElementById('app');
 
   /* ---------- Langue ---------- */
-  // La page choisit la langue : index.html (français, à la racine) ou en/index.html (anglais, avec GTA6_BASE = '../')
+  // Chaque page annonce sa langue, son onglet et le chemin qui remonte à la racine du site :
+  // reglages/index.html donne GTA6_LANG = 'fr', GTA6_PAGE = 'reglages', GTA6_BASE = '../'
   var LANG = window.GTA6_LANG === 'en' ? 'en' : 'fr';
   var BASE = window.GTA6_BASE || '';
+  // Racine du site en adresse absolue, calculée une fois au chargement. Tous les liens internes et les tuiles de la carte
+  // partent d'elle : après un changement d'onglet sans rechargement, un chemin relatif ne pointerait plus au bon endroit.
+  var ROOT = (function () {
+    try { return new URL(BASE || './', location.href).href.split(/[?#]/)[0]; } catch (e) { return BASE; }
+  })();
   var EN = (window.GTA6_I18N || {}).en || {};
   // Les textes de l'interface sont écrits en français ici ; js/i18n.js en donne la traduction, indexée par le texte français
   function t(s) { return LANG === 'en' && EN[s] !== undefined ? EN[s] : s; }
@@ -37,7 +43,8 @@
   function pct(n) { return LANG === 'en' ? n + '%' : String(n).replace('.', ',') + ' %'; }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
-  /* Adresses : le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux */
+  /* Adresses : une page par onglet (/reglages/, /en/settings/…), la sous-page dans le hash (/reglages/#conduite, /en/garage/#weapons).
+     Le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux. */
   var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', sources: 'sources', mentions: 'legal' };
   var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' }; // sous-pages de « arsenal »
   var SLUG_FR = {}, SUB_FR = {};
@@ -46,9 +53,9 @@
   function linkFor(lang, tab, sub) {
     var en = lang === 'en', none = sub == null || sub === '';
     if (!none && en && tab === 'arsenal' && has(SUB_EN, sub)) sub = SUB_EN[sub];
-    return '#/' + (en && has(SLUG_EN, tab) ? SLUG_EN[tab] : tab) + (none ? '' : '/' + sub);
+    return ROOT + (en ? 'en/' : '') + (tab === 'accueil' ? '' : (en && has(SLUG_EN, tab) ? SLUG_EN[tab] : tab) + '/') + (none ? '' : '#' + sub);
   }
-  // Lien interne dans la langue de la page : href('arsenal', 'armes') donne #/arsenal/armes ou #/garage/weapons
+  // Lien interne dans la langue de la page : href('arsenal', 'armes') donne …/arsenal/#armes ou …/en/garage/#weapons
   function href(tab, sub) { return linkFor(LANG, tab, sub); }
 
   /* ---------- Outils ---------- */
@@ -435,7 +442,7 @@
           im.setAttribute('x', sx); im.setAttribute('y', sy);
           im.setAttribute('width', sw * 1.004); im.setAttribute('height', sw * 1.004);
           im.setAttribute('preserveAspectRatio', 'none');
-          im.setAttribute('href', BASE + 'tiles/' + lv + '/' + key + '.jpg');
+          im.setAttribute('href', ROOT + 'tiles/' + lv + '/' + key + '.jpg');
           tileGroups[lv].appendChild(im);
         }
       });
@@ -1063,7 +1070,7 @@
   var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['sources', 'Sources']];
   var current = null;
 
-  /* Textes fixes de la page (en-tête, pied de page) : écrits ici pour que en/index.html n'ait rien à traduire */
+  /* Textes fixes de la page (en-tête, pied de page) : écrits ici pour que les pages anglaises n'aient rien à traduire */
   var tabsBox = document.getElementById('tabs'), langBox = document.getElementById('lang'), brand = document.getElementById('brand');
   tabsBox.setAttribute('aria-label', t('Sections'));
   tabsBox.innerHTML = TABS.map(function (x) { return '<a href="' + href(x[0]) + '" data-tab="' + x[0] + '">' + t(x[1]) + '</a>'; }).join('');
@@ -1077,7 +1084,7 @@
     t('Les informations viennent de guides et de publications de joueurs, reformulées et vérifiées autant que possible : le niveau de fiabilité est indiqué sur chaque fiche.');
 
   /* Choix de la langue : même page et même sous-page dans l'autre langue */
-  var LANGS = [['fr', 'FR', 'Français', 'index.html'], ['en', 'EN', 'English', 'en/index.html']];
+  var LANGS = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']];
   if (langBox) langBox.setAttribute('aria-label', t('Langue'));
   function renderLang(tab, sub) {
     if (!langBox) return;
@@ -1085,20 +1092,53 @@
     langBox.innerHTML = LANGS.map(function (l, i) {
       var cur = l[0] === LANG, name = l[2] + ' (' + l[1] + ')';
       return (i ? '<span aria-hidden="true">|</span>' : '') +
-        '<a href="' + (cur ? '' : BASE + l[3]) + linkFor(l[0], tab, s) + '" lang="' + l[0] + '" hreflang="' + l[0] + '" aria-label="' + name + '" title="' + name + '"' + (cur ? ' aria-current="true"' : '') + '>' + l[1] + '</a>';
+        '<a href="' + linkFor(l[0], tab, s) + '" lang="' + l[0] + '" hreflang="' + l[0] + '" aria-label="' + name + '" title="' + name + '"' + (cur ? ' aria-current="true"' : '') + '>' + l[1] + '</a>';
     }).join('');
   }
 
-  // L'adresse peut utiliser les noms français ou anglais, quelle que soit la langue de la page (liens partagés)
-  function parseHash() {
-    var parts = location.hash.replace(/^#\/?/, '').split('/');
-    var tab = has(ROUTES, parts[0]) ? parts[0] : has(SLUG_FR, parts[0]) ? SLUG_FR[parts[0]] : 'accueil';
-    var sub = parts[1] ? decodeURIComponent(parts[1]) : null;
-    if (sub && tab === 'arsenal' && has(SUB_FR, sub)) sub = SUB_FR[sub];
-    return { tab: tab, sub: sub };
+  // Onglet désigné par un nom d'adresse, français ou anglais quelle que soit la langue de la page (liens partagés)
+  function tabOf(slug) { return has(ROUTES, slug) ? slug : has(SLUG_FR, slug) ? SLUG_FR[slug] : null; }
+  function decode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+  // Page du site désignée par une adresse : { lang, tab }, ou null si l'adresse ne mène pas à un onglet du guide
+  function pageOf(u) {
+    var p = (u.href || '').split(/[?#]/)[0];
+    if (!ROOT || p.indexOf(ROOT) !== 0) return null;
+    var segs = p.slice(ROOT.length).split('/').filter(function (x) { return x && x !== 'index.html'; });
+    var lang = 'fr';
+    if (segs[0] === 'en') { lang = 'en'; segs.shift(); }
+    if (segs.length > 1) return null;
+    var tab = segs.length ? tabOf(decode(segs[0])) : 'accueil';
+    return tab ? { lang: lang, tab: tab } : null;
   }
+  var PAGE = has(ROUTES, window.GTA6_PAGE) ? window.GTA6_PAGE : null;
+  var TITLES = window.GTA6_TITLES || {}; // titres des pages, écrits dans chaque page par tools/seo.py
+  var started = false;
+  /* Lit l'adresse : l'onglet vient de la page chargée (GTA6_PAGE) puis, après un changement d'onglet sans rechargement,
+     du chemin ; la sous-page vient du hash. Les anciennes adresses (#/reglages/conduite, #/garage/weapons) sont reconnues
+     sur toutes les pages : old vaut alors true et route() réécrit l'adresse. */
+  function parseLoc() {
+    var h = location.hash || '', tab, sub, old = h.charAt(1) === '/';
+    if (old) {
+      var parts = h.slice(2).split('/');
+      tab = tabOf(decode(parts[0])) || 'accueil';
+      sub = parts[1] ? decode(parts[1]) : null;
+    } else {
+      var p = pageOf(location);
+      tab = (!started && PAGE) || (p && p.tab) || PAGE || 'accueil';
+      sub = h.length > 1 ? decode(h.slice(1)) : null;
+    }
+    if (sub && tab === 'arsenal' && has(SUB_FR, sub)) sub = SUB_FR[sub];
+    return { tab: tab, sub: sub, old: old };
+  }
+  var shown = null; // adresse affichée, pour ne pas redessiner deux fois quand popstate et hashchange arrivent ensemble
   function route() {
-    var r = parseHash(), tab = r.tab, sub = r.sub;
+    var r = parseLoc(), tab = r.tab, sub = r.sub;
+    if (r.old) { // ancienne adresse : on la remplace par la nouvelle, sans recharger si le navigateur le permet
+      var to = linkFor(LANG, tab, sub == null ? null : encodeURIComponent(sub));
+      try { history.replaceState(null, '', to); } catch (e) { location.replace(to); return; }
+    }
+    started = true;
+    shown = location.href;
     [].forEach.call(document.querySelectorAll('#tabs a'), function (a) {
       var on = a.dataset.tab === tab;
       a.classList.toggle('on', on);
@@ -1109,15 +1149,40 @@
     var y = window.scrollY;
     ROUTES[tab](sub);
     var h1 = app.querySelector('h1');
-    document.title = (tab === 'accueil' || !h1 ? '' : h1.textContent + ' — ') + 'Leonida Guide';
+    // même titre que celui de la page statique de l'onglet ; à défaut, le titre affiché
+    document.title = has(TITLES, tab) ? TITLES[tab] : (tab === 'accueil' || !h1 ? '' : h1.textContent + ' — ') + 'Leonida Guide';
     // au changement d'onglet, le focus passe au contenu pour que les lecteurs d'écran annoncent la nouvelle page
     if (current && current !== tab) app.focus({ preventScroll: true });
     window.scrollTo(0, keepScroll ? y : 0);
     current = tab;
   }
+  // Change d'adresse sans recharger la page, puis affiche ; si le navigateur refuse, on charge la page demandée
+  function go(url) {
+    var to;
+    try { to = new URL(url, location.href).href; } catch (e) { return; }
+    if (to !== location.href) {
+      try { history.pushState(null, '', to); } catch (e) { location.href = to; return; }
+    }
+    route();
+  }
+  function onNav() { if (location.href !== shown) route(); }
   app.addEventListener('click', function (e) {
-    var go = e.target.closest('[data-go]');
-    if (go) location.hash = go.dataset.go;
+    var b = e.target.closest('[data-go]');
+    if (b) go(b.dataset.go);
+  });
+  /* Liens internes (menu, cartes de l'accueil, résultats de recherche, « Voir sur la carte », pied de page) : pas de rechargement.
+     Le navigateur garde la main pour un clic modifié (nouvel onglet, téléchargement…), un lien externe, un mailto,
+     et pour le passage à l'autre langue, qui est une autre page avec d'autres données. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.getAttribute('target') || '_self') !== '_self' || a.hasAttribute('download')) return;
+    var u, p;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    p = pageOf(u);
+    if (!p || p.lang !== LANG) return;
+    e.preventDefault();
+    go(u.href);
   });
   app.addEventListener('change', function (e) {
     var c = e.target.closest('[data-check]');
@@ -1129,7 +1194,8 @@
     var again = app.querySelector('[data-check="' + c.dataset.check + '"]');
     if (again) again.focus({ preventScroll: true }); // la page est redessinée : on rend le focus à la case
   });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', onNav);
+  window.addEventListener('hashchange', onNav);
   var CFG = window.GTA6_CONFIG || {}, BUILD = window.GTA6_BUILD || {};
   function buildDate() {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(BUILD.date || '');
