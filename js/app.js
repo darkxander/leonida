@@ -249,6 +249,17 @@
   var RATIO = (geo.gridReference || {}).aspectRatioWidthOverHeight || 0.674;
   function PX(x) { return 500 + (x - 50) * 10 * RATIO; }
   function PY(y) { return y * 10; }
+  // Fond de carte : tuiles de l'atlas communautaire (coordonnées du jeu, en mètres)
+  var T = D.tiles || null;
+  var GR = geo.gridReference || {};
+  var GX0 = num(GR.gameX_at_x0) ? GR.gameX_at_x0 : -9000, GX1 = num(GR.gameX_at_x100) ? GR.gameX_at_x100 : 3200;
+  var GY0 = num(GR.gameY_at_y0) ? GR.gameY_at_y0 : 9500, GY1 = num(GR.gameY_at_y100) ? GR.gameY_at_y100 : -8600;
+  function GXtoSvg(gx) { return PX((gx - GX0) / (GX1 - GX0) * 100); }
+  function GYtoSvg(gy) { return PY((GY0 - gy) / (GY0 - GY1) * 100); }
+  var MPU = (GX1 - GX0) / (PX(100) - PX(0)); // mètres par unité SVG
+  var tileSets = {};
+  if (T) Object.keys(T.levels).forEach(function (z) { tileSets[z] = {}; T.levels[z].forEach(function (k) { tileSets[z][k] = 1; }); });
+  var MAXK = T ? 45 : 14;
   var PALETTE = ['#ff4fa3', '#2fe0c8', '#ffd166', '#5aa9ff', '#c084fc', '#fb923c', '#4ade80', '#f87171', '#93c5fd', '#f0abfc'];
   var view = { k: 1, x: 0, y: 0 };
   var mapEls = null;
@@ -269,7 +280,7 @@
     lands = lands.concat(geo.islands || []);
     var islets = (geo.regions || []).filter(function (r) { return num(r.x) && num(r.y) && r.type !== 'water' && r.type !== 'region'; }).concat(markers);
     var regions = (geo.regions || []).filter(function (r) { return num(r.x) && num(r.y); });
-    var svg = '<svg id="map" viewBox="0 0 1000 1000" role="application" aria-label="Carte schématique de Leonida"><g id="vp">' +
+    var schematic =
       islets.map(function (m) { return '<circle class="islet" cx="' + PX(m.x).toFixed(1) + '" cy="' + PY(m.y).toFixed(1) + '" r="9"/>'; }).join('') +
       lands.filter(validPoly).map(function (l) { return '<polygon class="land" points="' + pts(l) + '"/>'; }).join('') +
       islets.map(function (m) { return '<circle class="islet in" cx="' + PX(m.x).toFixed(1) + '" cy="' + PY(m.y).toFixed(1) + '" r="7.5"/>'; }).join('') +
@@ -290,25 +301,31 @@
       (geo.roads || []).map(function (r) {
         if (!Array.isArray(r.points) || r.points.length < 2) return '';
         return '<polyline class="road" points="' + pts(r.points) + '"><title>' + esc(r.name) + '</title></polyline>';
-      }).join('') +
+      }).join('');
+    var bb = T && T.bbox;
+    var tileLayer = T ? '<defs><clipPath id="mapclip"><rect x="' + GXtoSvg(bb.x0) + '" y="' + GYtoSvg(bb.y1) + '" width="' + (GXtoSvg(bb.x1) - GXtoSvg(bb.x0)) + '" height="' + (GYtoSvg(bb.y0) - GYtoSvg(bb.y1)) + '"/></clipPath></defs>' +
+      '<g id="tiles" clip-path="url(#mapclip)">' + [0, 1, 2, 3, 4, 5].map(function (z) { return '<g data-z="' + z + '"></g>'; }).join('') + '</g>' : '';
+    var svg = '<svg id="map" class="' + (T ? 'atlas' : '') + '" viewBox="0 0 1000 1000" role="application" aria-label="Carte de Leonida"><g id="vp">' +
+      (T ? tileLayer : schematic) +
       markers.map(function (m) {
         var c = cat(m.kind);
         return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + PX(m.x) + '" data-y="' + PY(m.y) + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
           '<circle r="11" fill="' + c[1] + '"/><text>' + c[2] + '</text><title>' + esc(m.name) + '</title></g>';
       }).join('') +
-      regions.map(function (r) {
+      (T ? '' : regions.map(function (r) {
         var small = r.type === 'district' || r.type === 'landmark' || (r.type === 'city' && !validPoly(r.polygon)) || (r.type === 'water' && /lake|swamp|sound|bay$/i.test(r.name));
         return '<g class="lb" data-x="' + PX(r.x) + '" data-y="' + PY(r.y) + '" data-small="' + (small ? 1 : 0) + '">' +
           '<text class="rlabel' + (small ? ' small' : '') + (r.type === 'water' ? ' water' : '') + '">' + esc(r.name) + '</text></g>';
-      }).join('') +
+      }).join('')) +
       '</g></svg>';
 
     app.innerHTML =
       '<h1>Carte interactive</h1>' +
-      '<p class="lead">Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine). Molette ou pincement pour zoomer, glisser pour se déplacer.</p>' +
+      '<p class="lead">' + (T ? 'Atlas communautaire de Leonida, avec les rues et les bâtiments : zoomez jusqu’au niveau de la rue. Les points du guide sont placés par-dessus (contour en pointillé = position incertaine).' :
+        'Carte schématique dessinée pour ce guide : les positions sont approximatives (contour en pointillé = position incertaine).') + ' Molette ou pincement pour zoomer, glisser pour se déplacer.</p>' +
       '<div class="map-wrap"><div class="map-box">' + svg +
       '<div class="map-ctl"><button data-zoom="1.5" aria-label="Zoomer">+</button><button data-zoom="0.667" aria-label="Dézoomer">−</button><button data-zoom="0" aria-label="Vue d’ensemble">⌂</button></div>' +
-      '<div class="map-hint">N ↑ · positions approximatives</div></div>' +
+      '<div class="map-hint">' + (T ? 'Fond : atlas communautaire, gtadb.org (CC BY 4.0)' : 'N ↑ · positions approximatives') + '</div></div>' +
       '<div class="side"><div class="card"><h3>Filtres</h3><div class="legend">' +
       kinds.map(function (k) {
         var c = cat(k), n = markers.filter(function (m) { return m.kind === k; }).length;
@@ -317,6 +334,7 @@
       '<div class="card detail" id="detail"></div>' +
       '<div class="card"><input class="filter-input" id="mapq" type="search" placeholder="Filtrer les lieux…" aria-label="Filtrer les lieux"><ul class="plist" id="plist"></ul></div>' +
       '</div></div>' +
+      (T ? '<p class="why" style="margin-top:10px">Fond de carte : <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Map Tiles — map.gtadb.org</a> et ses contributeurs, licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Atlas dessiné par la communauté, recadré pour ce guide : certains noms entre parenthèses sont ceux des lieux réels dont le jeu s’inspire.</p>' : '') +
       (collectibles.length ? '<h2 class="section-title">Collectibles</h2><div class="card table-wrap"><table><thead><tr><th>Type</th><th>Nombre</th><th>Récompense</th><th>Sources</th></tr></thead><tbody>' +
         collectibles.map(function (c) {
           return '<tr><td>' + esc(c.type) + '</td><td>' + esc(c.count || '?') + '</td><td>' + esc(c.reward || '—') + '</td><td>' + srcLinks(c.sources) + '</td></tr>';
@@ -337,7 +355,7 @@
 
     function apply() {
       vp.setAttribute('transform', 'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
-      var inv = Math.min(1, 0.38 + 0.2 * view.k) / view.k, linv = 1 / Math.pow(view.k, 0.75);
+      var inv = Math.min(1.25, 0.38 + 0.2 * view.k) / view.k, linv = 1 / Math.pow(view.k, 0.75);
       mapEls.mks.forEach(function (g) {
         g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + inv + ')');
       });
@@ -345,6 +363,41 @@
         g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + linv + ')');
         g.style.display = (g.dataset.small === '1' && view.k < 2) ? 'none' : '';
       });
+      if (T && !tilePending) { tilePending = true; requestAnimationFrame(updateTiles); }
+    }
+    var tilePending = false, tileGroups = {}, tileDone = {};
+    [].forEach.call(svg.querySelectorAll('#tiles g'), function (g) { tileGroups[g.dataset.z] = g; });
+    function updateTiles() {
+      tilePending = false;
+      if (!document.body.contains(svg)) return;
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      var a = point({ clientX: r.left, clientY: r.top }), b = point({ clientX: r.right, clientY: r.bottom });
+      var pxPerUnit = r.width / (b.x - a.x);
+      var ppm = pxPerUnit * view.k / MPU;
+      var z = Math.max(0, Math.min(5, Math.ceil(Math.log(ppm) / Math.LN2 - 0.3) + 5));
+      // zone visible, en mètres du jeu
+      var ux0 = (a.x - view.x) / view.k, ux1 = (b.x - view.x) / view.k, uy0 = (a.y - view.y) / view.k, uy1 = (b.y - view.y) / view.k;
+      var gx0 = GX0 + (ux0 - PX(0)) * MPU, gx1 = GX0 + (ux1 - PX(0)) * MPU;
+      var gyTop = GY0 - (uy0 - PY(0)) * MPU, gyBot = GY0 - (uy1 - PY(0)) * MPU;
+      [0, z].forEach(function (lv) {
+        var W = 32768 / Math.pow(2, lv + 2), n = Math.pow(2, lv + 2), set = tileSets[lv] || {};
+        var xa = Math.max(0, Math.floor((gx0 + 16384) / W)), xb = Math.min(n - 1, Math.floor((gx1 + 16384) / W));
+        var ya = Math.max(0, Math.floor((16384 - gyTop) / W)), yb = Math.min(n - 1, Math.floor((16384 - gyBot) / W));
+        for (var y = ya; y <= yb; y++) for (var x = xa; x <= xb; x++) {
+          var key = y + '_' + x, id = lv + '/' + key;
+          if (!set[key] || tileDone[id]) continue;
+          tileDone[id] = 1;
+          var im = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+          var sx = GXtoSvg(-16384 + x * W), sy = GYtoSvg(16384 - y * W), sw = W / MPU;
+          im.setAttribute('x', sx); im.setAttribute('y', sy);
+          im.setAttribute('width', sw * 1.004); im.setAttribute('height', sw * 1.004);
+          im.setAttribute('preserveAspectRatio', 'none');
+          im.setAttribute('href', 'tiles/' + lv + '/' + key + '.jpg');
+          tileGroups[lv].appendChild(im);
+        }
+      });
+      Object.keys(tileGroups).forEach(function (lv) { tileGroups[lv].style.display = (+lv <= z) ? '' : 'none'; });
     }
     function point(e) {
       var p = svg.createSVGPoint();
@@ -352,14 +405,14 @@
       return p.matrixTransform(svg.getScreenCTM().inverse());
     }
     function zoomAt(p, f) {
-      var k2 = Math.max(0.8, Math.min(14, view.k * f));
+      var k2 = Math.max(0.8, Math.min(MAXK, view.k * f));
       view.x = p.x - (p.x - view.x) * (k2 / view.k);
       view.y = p.y - (p.y - view.y) * (k2 / view.k);
       view.k = k2;
       apply();
     }
     function focus(m, k) {
-      view.k = Math.max(view.k, k || 3.5);
+      view.k = Math.max(view.k, k || (T ? 12 : 3.5));
       view.x = 500 - PX(m.x) * view.k;
       view.y = 500 - PY(m.y) * view.k;
       apply();
@@ -651,6 +704,7 @@
       '<h1>Sources</h1>' +
       '<p class="lead">Ce guide reformule et recoupe les informations de ' + names.length + ' sites et comptes. Chaque fiche renvoie vers ses sources ; voici la liste complète.</p>' +
       '<p class="note">TikTok, Instagram et Facebook ne sont pas consultables librement sans compte : les astuces venant de ces réseaux ont été retrouvées par la recherche web ou par les articles qui les relaient, et sont marquées « viral » tant qu’elles ne sont pas recoupées.</p>' +
+      (T ? '<p class="note">Fond de la carte interactive : « GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">map.gtadb.org</a> », atlas dessiné par la communauté et ses contributeurs, recadré pour ce guide. Licence : <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>' : '') +
       '<div class="card"><ul class="srclist">' + names.map(function (h) {
         var urls = Object.keys(hosts[h]);
         return '<li><b>' + esc(h) + '</b> <small>' + urls.map(function (u, i) {

@@ -12,4 +12,8 @@ Les données sont dans `data/src/*.json`. Après modification :
 ./tools/build-data.sh
 ```
 
+## Crédits
+
+Fond de la carte interactive (`tiles/`) : « GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org », atlas communautaire de gtadb.org et de ses contributeurs, recadré à la zone de la carte. Licence : https://creativecommons.org/licenses/by/4.0/
+
 Sans lien avec Rockstar Games ni Take-Two Interactive.

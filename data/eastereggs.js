@@ -9,8 +9,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune condition d'heure ou de chapitre connue. La plateforme du sommet sert aussi de point de BASE jump.",
    "reward": "Courte cinématique secrète (aucun objet) ; accès à un BASE jump avec checkpoints.",
    "status": "confirmed",
-   "x": 52.8,
-   "y": 64.7,
+   "x": 52.81,
+   "y": 65.29,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -27,8 +27,8 @@ window.GTA6.eastereggs = {
    "conditions": "À partir du chapitre 2, de nuit (le plus fiable après 2 h du matin), seul. Si la voiture n'apparaît pas, réessayer une autre nuit.",
    "reward": "Trophée Bronze caché « The Truth Is Out There » ; ouvre la suite « sauvetage de l'alien ».",
    "status": "confirmed",
-   "x": 31.0,
-   "y": 33.1,
+   "x": 31.17,
+   "y": 33.27,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -44,8 +44,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avoir terminé l'événement OVNI. Code du digicode variable selon les joueurs (2314, 2341 ou 2134 rapportés).",
    "reward": "Hausse permanente de la santé, de l'endurance et du Focus (rapportée par les joueurs).",
    "status": "confirmed",
-   "x": 51.0,
-   "y": 76.0,
+   "x": 51.01,
+   "y": 76.7,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -61,8 +61,8 @@ window.GTA6.eastereggs = {
    "conditions": "Après 2 h du matin : les lumières de la ville s'éteignent et un OVNI survole Ambrosia.",
    "reward": "Aucune (un guide isolé évoque un trophée : non confirmé).",
    "status": "confirmed",
-   "x": 51.4,
-   "y": 30.7,
+   "x": 51.46,
+   "y": 30.84,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -77,8 +77,8 @@ window.GTA6.eastereggs = {
    "conditions": "De nuit, selon des témoignages de joueurs.",
    "reward": "Livrée « Psychedelia » (non vérifiée).",
    "status": "rumor",
-   "x": 36.5,
-   "y": 19.4,
+   "x": 36.58,
+   "y": 19.42,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -92,8 +92,8 @@ window.GTA6.eastereggs = {
    "conditions": "Tracts disponibles dès le chapitre 1 ; pistage uniquement de nuit avec le mode Focus. Des apparitions aléatoires à l'est de Cottonmouth Lake et au sud de Pelican Valley restent de simples témoignages.",
    "reward": "Aucune récompense matérielle (cinématique, reportage Weazel News).",
    "status": "confirmed",
-   "x": 43.5,
-   "y": 71.6,
+   "x": 43.57,
+   "y": 72.26,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -109,8 +109,8 @@ window.GTA6.eastereggs = {
    "conditions": "Dès le chapitre 1.",
    "reward": "Débloque la quête du Skunk Ape.",
    "status": "confirmed",
-   "x": 52.5,
-   "y": 73.2,
+   "x": 52.47,
+   "y": 73.85,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -125,8 +125,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune heure imposée. Le démon ne meurt que par le feu (cocktails Molotov ou jerrican).",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 19.7,
-   "y": 50.2,
+   "x": 19.89,
+   "y": 50.6,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -141,8 +141,8 @@ window.GTA6.eastereggs = {
    "conditions": "Entre minuit et 4 h du matin.",
    "reward": "Fusil à pompe Hellspawn Comshot 12, tatouage et santé maximale permanente.",
    "status": "confirmed",
-   "x": 20.7,
-   "y": 30.5,
+   "x": 20.91,
+   "y": 30.63,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -157,8 +157,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune ; la ville se couvre de brouillard pendant la séquence.",
    "reward": "Argent liquide et montre Crowex ; le brouillard se dissipe.",
    "status": "confirmed",
-   "x": 69.0,
-   "y": 45.3,
+   "x": 68.94,
+   "y": 45.63,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -174,8 +174,8 @@ window.GTA6.eastereggs = {
    "conditions": "Entre 22 h et 4 h.",
    "reward": "Cursed Knife (couteau unique) et apparition du vaisseau fantôme.",
    "status": "confirmed",
-   "x": 79.4,
-   "y": 17.7,
+   "x": 79.19,
+   "y": 17.63,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -191,7 +191,7 @@ window.GTA6.eastereggs = {
    "reward": "Aucune (le véhicule reste « hanté »).",
    "status": "confirmed",
    "x": 50.9,
-   "y": 11.5,
+   "y": 11.39,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -206,8 +206,8 @@ window.GTA6.eastereggs = {
    "conditions": "Plutôt tard dans la nuit selon thegta6map.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 88.7,
-   "y": 47.7,
+   "x": 88.44,
+   "y": 48.06,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -223,8 +223,8 @@ window.GTA6.eastereggs = {
    "conditions": "De jour pour suivre le chat ; scan avec l'appli WAiNK.",
    "reward": "Tatouage « Zombie Deer » pour Jason et curiosité WAiNK « Pet Cemetery ».",
    "status": "confirmed",
-   "x": 29.9,
-   "y": 15.6,
+   "x": 30.04,
+   "y": 15.51,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -240,8 +240,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avec Jason, après le prologue.",
    "reward": "Endurance maximale permanente et tatouage.",
    "status": "confirmed",
-   "x": 63.1,
-   "y": 13.7,
+   "x": 63.07,
+   "y": 13.61,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -256,8 +256,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune. Le crabe n'apparaît qu'une fois. Référence au mème « Giant Enemy Crab » de 2006.",
    "reward": "PM unique Crabshack VF5, sac d'environ 10 000 $ et jet-ski.",
    "status": "confirmed",
-   "x": 43.5,
-   "y": 72.2,
+   "x": 43.57,
+   "y": 72.9,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -274,8 +274,8 @@ window.GTA6.eastereggs = {
    "conditions": "Bateau et bouteilles de plongée nécessaires.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 80.0,
-   "y": 61.6,
+   "x": 79.87,
+   "y": 62.12,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -291,8 +291,8 @@ window.GTA6.eastereggs = {
    "conditions": "Équipement de plongée. Signalé par un seul site.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 20.7,
-   "y": 60.0,
+   "x": 20.91,
+   "y": 60.53,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -307,8 +307,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune. Seuls les poings en viennent à bout.",
    "reward": "Environ 2 000 $ selon gtascoop (la fiche carte du même site indique aucune récompense).",
    "status": "disputed",
-   "x": 51.9,
-   "y": 84.8,
+   "x": 51.91,
+   "y": 85.58,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -323,8 +323,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avec Lucia, entre 3 h 30 et 4 h 30 (témoignages).",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 62.2,
-   "y": 34.4,
+   "x": 62.17,
+   "y": 34.54,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -339,8 +339,8 @@ window.GTA6.eastereggs = {
    "conditions": "Inconnues.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 45.1,
-   "y": 77.3,
+   "x": 45.15,
+   "y": 78.07,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -354,8 +354,8 @@ window.GTA6.eastereggs = {
    "conditions": "Radio active vers 22 h. Mystère non résolu.",
    "reward": "Aucune connue.",
    "status": "rumor",
-   "x": 45.3,
-   "y": 11.4,
+   "x": 45.37,
+   "y": 11.29,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -370,8 +370,8 @@ window.GTA6.eastereggs = {
    "conditions": "Seul, sans véhicule à proximité. Ne se produit qu'une fois ; l'île n'a pas d'emplacement fixe sur la carte.",
    "reward": "Portefeuille d'environ 1 200 $ (1 218 $) et lunettes de soleil ; jouer avec le chien recharge le Focus.",
    "status": "confirmed",
-   "x": 51.0,
-   "y": 80.9,
+   "x": 51.01,
+   "y": 81.67,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -388,8 +388,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 1 (la maison devient inaccessible ensuite).",
    "reward": "Aucune.",
    "status": "disputed",
-   "x": 55.0,
-   "y": 82.0,
+   "x": 54.96,
+   "y": 82.83,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -407,7 +407,7 @@ window.GTA6.eastereggs = {
    "reward": "Notes à lire ; météorite revendable (rumeur).",
    "status": "confirmed",
    "x": 62.4,
-   "y": 35.8,
+   "y": 36.01,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -424,8 +424,8 @@ window.GTA6.eastereggs = {
    "conditions": "Portail ouvert de 19 h à 6 h. Découvert le 23 novembre 2026.",
    "reward": "Chemise et moto de Tommy Vercetti.",
    "status": "confirmed",
-   "x": 61.3,
-   "y": 71.0,
+   "x": 61.27,
+   "y": 71.63,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -441,8 +441,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Trophée Bronze caché.",
    "status": "confirmed",
-   "x": 90.1,
-   "y": 48.6,
+   "x": 89.91,
+   "y": 48.91,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -458,8 +458,8 @@ window.GTA6.eastereggs = {
    "conditions": "Nécessite le Key Cloner obtenu dans la mission « Clonin' Keys, Makin' GS » (chapitre 3).",
    "reward": "Trophée Bronze caché et la voiture.",
    "status": "confirmed",
-   "x": 59.6,
-   "y": 62.3,
+   "x": 59.58,
+   "y": 62.86,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -474,8 +474,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "disputed",
-   "x": 81.4,
-   "y": 48.4,
+   "x": 81.22,
+   "y": 48.8,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -491,8 +491,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune ; la police arrive vite.",
    "reward": "PM unique Little Friend W-10, argent et drogue.",
    "status": "confirmed",
-   "x": 88.7,
-   "y": 48.0,
+   "x": 88.44,
+   "y": 48.38,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -507,8 +507,8 @@ window.GTA6.eastereggs = {
    "conditions": "Progression de l'histoire (chapitre 5).",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 68.2,
-   "y": 49.2,
+   "x": 68.15,
+   "y": 49.54,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -524,7 +524,7 @@ window.GTA6.eastereggs = {
    "reward": "Aucune.",
    "status": "confirmed",
    "x": 54.5,
-   "y": 82.1,
+   "y": 82.93,
    "posConfidence": "high",
    "sources": [
     "https://www.redbull.com/us-en/gta-6-easter-eggs",
@@ -540,8 +540,8 @@ window.GTA6.eastereggs = {
    "conditions": "Visible dès le chapitre 1 et en jeu libre.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 51.7,
-   "y": 84.9,
+   "x": 51.69,
+   "y": 85.68,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -556,8 +556,8 @@ window.GTA6.eastereggs = {
    "conditions": "Accessible dès le chapitre 1, en bateau.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 41.9,
-   "y": 82.0,
+   "x": 41.99,
+   "y": 82.83,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -572,8 +572,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 1. Simple dialogue, pas une nouvelle énigme.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 52.6,
-   "y": 83.4,
+   "x": 52.59,
+   "y": 84.2,
    "posConfidence": "low",
    "sources": [
     "https://www.redbull.com/us-en/gta-6-easter-eggs",
@@ -605,8 +605,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune (trois mélodies).",
    "status": "confirmed",
-   "x": 79.2,
-   "y": 46.4,
+   "x": 79.08,
+   "y": 46.69,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -621,8 +621,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 30.0,
-   "y": 33.0,
+   "x": 30.15,
+   "y": 33.16,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -638,7 +638,7 @@ window.GTA6.eastereggs = {
    "reward": "Aucune.",
    "status": "confirmed",
    "x": 54.5,
-   "y": 82.4,
+   "y": 83.15,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -655,7 +655,7 @@ window.GTA6.eastereggs = {
    "reward": "Aucune.",
    "status": "confirmed",
    "x": 54.5,
-   "y": 82.0,
+   "y": 82.83,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -670,8 +670,8 @@ window.GTA6.eastereggs = {
    "conditions": "Achat avec Lucia au chapitre 2, environ 35 $ (5 $ selon Red Bull). Le vide-grenier pourrait être dynamique.",
    "reward": "Chapeau Genuine Cowboy Hat dans la garde-robe.",
    "status": "confirmed",
-   "x": 20.7,
-   "y": 31.9,
+   "x": 20.91,
+   "y": 32.0,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -688,8 +688,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Entrée au carnet des animaux.",
    "status": "confirmed",
-   "x": 74.7,
-   "y": 29.9,
+   "x": 74.57,
+   "y": 29.99,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -704,8 +704,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune. L'affiche « Rad Dads Redemption Tour » devant le Three Sheets à Key Lento reste une rumeur.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 65.3,
-   "y": 16.5,
+   "x": 65.21,
+   "y": 16.46,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -721,8 +721,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 53.5,
-   "y": 83.1,
+   "x": 53.49,
+   "y": 83.89,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -737,7 +737,7 @@ window.GTA6.eastereggs = {
    "reward": "Fusil de précision Island Poacher FF-50 et argent.",
    "status": "confirmed",
    "x": 53.6,
-   "y": 5.0,
+   "y": 4.84,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -752,8 +752,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avec Jason, selon un seul guide.",
    "reward": "Environ 1 400 $ et une montre Crowex (non vérifié).",
    "status": "rumor",
-   "x": 62.6,
-   "y": 54.8,
+   "x": 62.51,
+   "y": 55.25,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -768,8 +768,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune. Signalé par un wiki de fans uniquement.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 40.8,
-   "y": 26.2,
+   "x": 40.86,
+   "y": 26.29,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -784,8 +784,8 @@ window.GTA6.eastereggs = {
    "conditions": "Mission obligatoire du chapitre 3. Rockstar n'a ni confirmé ni démenti.",
    "reward": "Aucune.",
    "status": "disputed",
-   "x": 68.2,
-   "y": 45.5,
+   "x": 68.15,
+   "y": 45.84,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -817,8 +817,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 55.2,
-   "y": 67.4,
+   "x": 55.18,
+   "y": 68.03,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -832,8 +832,8 @@ window.GTA6.eastereggs = {
    "conditions": "Accessible dès qu'on peut rouler jusqu'à Vice City, avant même que l'histoire y mène.",
    "reward": "Bateau Lure Predator L35P volable.",
    "status": "confirmed",
-   "x": 86.0,
-   "y": 38.6,
+   "x": 85.85,
+   "y": 38.87,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -850,8 +850,8 @@ window.GTA6.eastereggs = {
    "conditions": "Enregistrement au Pay 'n' Spray : 6 750 $.",
    "reward": "La voiture.",
    "status": "confirmed",
-   "x": 78.6,
-   "y": 45.0,
+   "x": 78.41,
+   "y": 45.31,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -868,8 +868,8 @@ window.GTA6.eastereggs = {
    "conditions": "Repeindre et enregistrer chez Moses (chapitre 2) ou dans un Pay 'n' Spray.",
    "reward": "La voiture.",
    "status": "confirmed",
-   "x": 29.9,
-   "y": 15.2,
+   "x": 30.04,
+   "y": 15.09,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -884,8 +884,8 @@ window.GTA6.eastereggs = {
    "conditions": "Enregistrement chez Moses.",
    "reward": "La voiture.",
    "status": "confirmed",
-   "x": 16.0,
-   "y": 50.5,
+   "x": 16.28,
+   "y": 50.91,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -900,8 +900,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Livrée « Spooked Out » chez Vice Vinyl.",
    "status": "confirmed",
-   "x": 17.5,
-   "y": 50.3,
+   "x": 17.75,
+   "y": 50.7,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -916,8 +916,8 @@ window.GTA6.eastereggs = {
    "conditions": "Enregistrer le véhicule pour le garder.",
    "reward": "La voiture.",
    "status": "confirmed",
-   "x": 67.1,
-   "y": 24.7,
+   "x": 67.02,
+   "y": 24.71,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -931,8 +931,8 @@ window.GTA6.eastereggs = {
    "conditions": "Enregistrer le véhicule pour le garder.",
    "reward": "La voiture.",
    "status": "confirmed",
-   "x": 65.5,
-   "y": 16.7,
+   "x": 65.44,
+   "y": 16.68,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -947,8 +947,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Casquette J pour Jason et casquette verte L pour Lucia.",
    "status": "confirmed",
-   "x": 40.2,
-   "y": 11.9,
+   "x": 40.3,
+   "y": 11.82,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -964,8 +964,8 @@ window.GTA6.eastereggs = {
    "conditions": "Tortues visibles de nuit ; le scan WAiNK « Intriguing Substance » est rapporté mais non vérifié.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 62.6,
-   "y": 15.3,
+   "x": 62.51,
+   "y": 15.2,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -981,8 +981,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 71.3,
-   "y": 42.6,
+   "x": 71.19,
+   "y": 42.88,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -997,8 +997,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune ; les habitants peuvent s'énerver de jour. « W. Blanco's Cuban Foods » et le répondeur de Donnie restent des rumeurs.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 51.4,
-   "y": 30.7,
+   "x": 51.46,
+   "y": 30.84,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1013,8 +1013,8 @@ window.GTA6.eastereggs = {
    "conditions": "De nuit, avec Jason uniquement.",
    "reward": "Carte « America's Next Top Hooker ».",
    "status": "confirmed",
-   "x": 71.6,
-   "y": 42.4,
+   "x": 71.53,
+   "y": 42.67,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1029,8 +1029,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitres 2 à 3. Choix final : aider la police ou l'épargner.",
    "reward": "5 000 $ si l'on aide la police ; fraise de Kyle donnant un bonus permanent.",
    "status": "confirmed",
-   "x": 29.1,
-   "y": 33.1,
+   "x": 29.25,
+   "y": 33.27,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1047,7 +1047,7 @@ window.GTA6.eastereggs = {
    "reward": "Aucune.",
    "status": "confirmed",
    "x": 51.8,
-   "y": 70.0,
+   "y": 70.68,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1062,8 +1062,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Objet de collection.",
    "status": "confirmed",
-   "x": 53.5,
-   "y": 83.7,
+   "x": 53.49,
+   "y": 84.52,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1079,7 +1079,7 @@ window.GTA6.eastereggs = {
    "reward": "Trophée « Stick Fiddler » et fin secrète du mini-jeu.",
    "status": "confirmed",
    "x": 54.5,
-   "y": 82.0,
+   "y": 82.83,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1095,8 +1095,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 21.4,
-   "y": 30.9,
+   "x": 21.58,
+   "y": 31.05,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1111,8 +1111,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 58.7,
-   "y": 67.0,
+   "x": 58.68,
+   "y": 67.61,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1126,8 +1126,8 @@ window.GTA6.eastereggs = {
    "conditions": "Progression des missions de Kenton.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 54.0,
-   "y": 83.6,
+   "x": 54.05,
+   "y": 84.41,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1141,8 +1141,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune ; le code du coffre pourrait varier.",
    "reward": "Fusil Cold War 556, pistolet et véhicule blindé.",
    "status": "confirmed",
-   "x": 75.6,
-   "y": 23.3,
+   "x": 75.47,
+   "y": 23.33,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1158,8 +1158,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avoir suivi la piste du bunker présidentiel.",
    "reward": "Arme Brainwasher 1922 et bonus permanent de Focus.",
    "status": "confirmed",
-   "x": 26.2,
-   "y": 60.1,
+   "x": 26.43,
+   "y": 60.64,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1174,8 +1174,8 @@ window.GTA6.eastereggs = {
    "conditions": "Dès le chapitre 1.",
    "reward": "Endurance maximale permanente.",
    "status": "confirmed",
-   "x": 63.6,
-   "y": 76.6,
+   "x": 63.52,
+   "y": 77.33,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1190,8 +1190,8 @@ window.GTA6.eastereggs = {
    "conditions": "Enregistrement : 70 000 $.",
    "reward": "Hypercar Truffade Thrax sans traceur.",
    "status": "confirmed",
-   "x": 80.9,
-   "y": 49.3,
+   "x": 80.77,
+   "y": 49.65,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1206,8 +1206,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Deux stations cachées, comptées dans les Unique Playlists.",
    "status": "confirmed",
-   "x": 68.5,
-   "y": 48.8,
+   "x": 68.37,
+   "y": 49.12,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1223,8 +1223,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Grotti Cheetah '95 personnalisée (à enregistrer).",
    "status": "confirmed",
-   "x": 62.2,
-   "y": 55.5,
+   "x": 62.17,
+   "y": 55.99,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1239,8 +1239,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 2 minimum.",
    "reward": "Environ 67 200 $ et le couteau Tallaloko Knife.",
    "status": "confirmed",
-   "x": 57.8,
-   "y": 13.4,
+   "x": 57.77,
+   "y": 13.29,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1255,8 +1255,8 @@ window.GTA6.eastereggs = {
    "conditions": "Deux nuits de sommeil entre les visites.",
    "reward": "Canis Crawler blanc gratuit ; enregistrement audio sur des lignes sur écoute.",
    "status": "confirmed",
-   "x": 36.3,
-   "y": 11.1,
+   "x": 36.47,
+   "y": 10.97,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1271,8 +1271,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Pick-up Declasse Applesauce Bobcat.",
    "status": "confirmed",
-   "x": 26.5,
-   "y": 23.4,
+   "x": 26.66,
+   "y": 23.44,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1286,8 +1286,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 3.",
    "reward": "Pfister Growler rose gratuite.",
    "status": "confirmed",
-   "x": 66.5,
-   "y": 43.8,
+   "x": 66.46,
+   "y": 44.05,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1301,8 +1301,8 @@ window.GTA6.eastereggs = {
    "conditions": "Après la mission « Building a Life » selon les guides.",
    "reward": "Arme Conspiracist Type 9 et lance-roquettes H-AT gratuit.",
    "status": "confirmed",
-   "x": 54.2,
-   "y": 48.0,
+   "x": 54.17,
+   "y": 48.38,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1317,7 +1317,7 @@ window.GTA6.eastereggs = {
    "reward": "Benefactor Dubsta.",
    "status": "confirmed",
    "x": 58.0,
-   "y": 26.0,
+   "y": 26.08,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1332,8 +1332,8 @@ window.GTA6.eastereggs = {
    "conditions": "Dès le chapitre 1.",
    "reward": "Environ 14 000 à 20 000 $ au total, armes.",
    "status": "confirmed",
-   "x": 58.7,
-   "y": 67.6,
+   "x": 58.68,
+   "y": 68.25,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1348,8 +1348,8 @@ window.GTA6.eastereggs = {
    "conditions": "Arme manquable.",
    "reward": "Fusil unique CPD Moreland 850.",
    "status": "confirmed",
-   "x": 17.5,
-   "y": 50.3,
+   "x": 17.75,
+   "y": 50.7,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1364,8 +1364,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 2 minimum ; aucun marqueur sur la carte.",
    "reward": "Lunettes uniques.",
    "status": "confirmed",
-   "x": 30.0,
-   "y": 33.0,
+   "x": 30.15,
+   "y": 33.16,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1395,8 +1395,8 @@ window.GTA6.eastereggs = {
    "conditions": "Retour vers le milieu du chapitre 3.",
    "reward": "5 000 $ et photos de Jason et Lucia.",
    "status": "confirmed",
-   "x": 54.2,
-   "y": 82.2,
+   "x": 54.17,
+   "y": 83.04,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1410,8 +1410,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 1.",
    "reward": "Environ 1 300 $ dans la grille, plus coffre et caisse.",
    "status": "confirmed",
-   "x": 53.4,
-   "y": 84.4,
+   "x": 53.38,
+   "y": 85.26,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1426,8 +1426,8 @@ window.GTA6.eastereggs = {
    "conditions": "Avec Lucia.",
    "reward": "Low Point Nipper .38 gratuit.",
    "status": "confirmed",
-   "x": 64.4,
-   "y": 51.4,
+   "x": 64.31,
+   "y": 51.76,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1442,8 +1442,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Pistolets uniques Martha's 1922 et Lyle's H&L .38.",
    "status": "confirmed",
-   "x": 44.5,
-   "y": 7.8,
+   "x": 44.58,
+   "y": 7.59,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1457,8 +1457,8 @@ window.GTA6.eastereggs = {
    "conditions": "Équipement de plongée.",
    "reward": "Météorite, argent, Ancient Bracelet et indices sur ordinateur.",
    "status": "confirmed",
-   "x": 82.4,
-   "y": 17.9,
+   "x": 82.24,
+   "y": 17.84,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1472,8 +1472,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Masque de luchador et objets de stats.",
    "status": "confirmed",
-   "x": 51.7,
-   "y": 69.8,
+   "x": 51.69,
+   "y": 70.46,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1487,8 +1487,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Bonus temporaire de stats.",
    "status": "confirmed",
-   "x": 17.4,
-   "y": 51.4,
+   "x": 17.64,
+   "y": 51.76,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1503,8 +1503,8 @@ window.GTA6.eastereggs = {
    "conditions": "Jason accompagné de Lucia.",
    "reward": "Aucune (scène).",
    "status": "confirmed",
-   "x": 50.8,
-   "y": 30.3,
+   "x": 50.78,
+   "y": 30.41,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1533,8 +1533,8 @@ window.GTA6.eastereggs = {
    "conditions": "De nuit, apparition aléatoire.",
    "reward": "PM Fury DW-9 ou 12 500 à 15 000 $.",
    "status": "confirmed",
-   "x": 69.0,
-   "y": 45.3,
+   "x": 68.94,
+   "y": 45.63,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1550,8 +1550,8 @@ window.GTA6.eastereggs = {
    "conditions": "Après le chapitre 1.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 53.7,
-   "y": 83.9,
+   "x": 53.72,
+   "y": 84.73,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1565,8 +1565,8 @@ window.GTA6.eastereggs = {
    "conditions": "La foudre embraserait le globe lors d'un orage nocturne (non vérifié). Bips et vibrations inexpliqués.",
    "reward": "Indice pour le code 7304.",
    "status": "disputed",
-   "x": 25.3,
-   "y": 21.8,
+   "x": 25.53,
+   "y": 21.85,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1581,8 +1581,8 @@ window.GTA6.eastereggs = {
    "conditions": "Inconnues.",
    "reward": "Aucune connue.",
    "status": "disputed",
-   "x": 45.5,
-   "y": 17.5,
+   "x": 45.6,
+   "y": 17.42,
    "posConfidence": "medium",
    "sources": [
     "https://www.redbull.com/us-en/gta-6-easter-eggs",
@@ -1597,8 +1597,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune. L'usage final des fragments reste inconnu ; la récompense « triche » citée par thegta6map est sans source.",
    "reward": "Fragments revendables.",
    "status": "confirmed",
-   "x": 47.7,
-   "y": 17.7,
+   "x": 47.74,
+   "y": 17.63,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1613,8 +1613,8 @@ window.GTA6.eastereggs = {
    "conditions": "La théorie de clones de Jason et Lucia n'a rien d'officiel.",
    "reward": "Aucune trouvée.",
    "status": "disputed",
-   "x": 77.3,
-   "y": 9.0,
+   "x": 77.17,
+   "y": 8.86,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1629,8 +1629,8 @@ window.GTA6.eastereggs = {
    "conditions": "Ne pas sauter dans le puits. Les « ananas » évoqués sont une rumeur.",
    "reward": "Aucune trouvée.",
    "status": "confirmed",
-   "x": 38.5,
-   "y": 11.7,
+   "x": 38.61,
+   "y": 11.6,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1645,8 +1645,8 @@ window.GTA6.eastereggs = {
    "conditions": "Bateau.",
    "reward": "Deux fragments de météorite.",
    "status": "confirmed",
-   "x": 20.0,
-   "y": 65.9,
+   "x": 20.23,
+   "y": 66.45,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1661,8 +1661,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Météorite sous la jetée nord.",
    "status": "confirmed",
-   "x": 8.0,
-   "y": 54.7,
+   "x": 8.28,
+   "y": 55.14,
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1677,8 +1677,8 @@ window.GTA6.eastereggs = {
    "conditions": "Chapitre 1. La mission « Mandy's Dark Secrets » est une rumeur.",
    "reward": "Aucune.",
    "status": "disputed",
-   "x": 54.0,
-   "y": 83.1,
+   "x": 54.05,
+   "y": 83.89,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1692,8 +1692,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "confirmed",
-   "x": 55.2,
-   "y": 67.4,
+   "x": 55.18,
+   "y": 68.03,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
@@ -1707,8 +1707,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Sculpture WAiNK.",
    "status": "confirmed",
-   "x": 50.6,
-   "y": 85.7,
+   "x": 50.67,
+   "y": 86.53,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
@@ -1738,8 +1738,8 @@ window.GTA6.eastereggs = {
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "rumor",
-   "x": 45.5,
-   "y": 17.9,
+   "x": 45.6,
+   "y": 17.84,
    "posConfidence": "low",
    "sources": [
     "https://thegta6map.com/articles/gta-6-easter-eggs-secrets"
@@ -1753,8 +1753,8 @@ window.GTA6.eastereggs = {
    "conditions": "Inconnues.",
    "reward": "Inconnue.",
    "status": "rumor",
-   "x": 17.2,
-   "y": 39.8,
+   "x": 17.41,
+   "y": 40.03,
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
