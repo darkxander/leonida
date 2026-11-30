@@ -166,7 +166,7 @@ summary { cursor: pointer; font-weight: 700; }
 .river { fill: none; stroke: #3b82c4; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .region { fill-opacity: .32; stroke-opacity: .7; stroke-width: 1.2; stroke-dasharray: 5 4; }
 .road { fill: none; stroke: #f0e2b6; stroke-opacity: .55; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.rlabel { fill: #fff; font-weight: 800; font-size: 15px; text-anchor: middle; paint-order: stroke; stroke: rgba(8, 20, 30, .85); stroke-width: 4px; pointer-events: none; letter-spacing: .04em; text-transform: uppercase; }
+.rlabel { fill: #fff; font-weight: 800; font-size: 16px; text-anchor: middle; paint-order: stroke; stroke: rgba(8, 20, 30, .92); stroke-width: 5px; pointer-events: none; letter-spacing: .04em; text-transform: uppercase; }
 .rlabel.small { font-size: 10.5px; font-weight: 700; fill: #d8e9f5; text-transform: none; letter-spacing: 0; }
 .rlabel.water { fill: #8fc4f0; font-style: italic; font-weight: 600; stroke: none; }
 .mk { cursor: pointer; }

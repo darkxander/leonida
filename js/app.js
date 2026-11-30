@@ -291,15 +291,15 @@
         if (!Array.isArray(r.points) || r.points.length < 2) return '';
         return '<polyline class="road" points="' + pts(r.points) + '"><title>' + esc(r.name) + '</title></polyline>';
       }).join('') +
-      regions.map(function (r) {
-        var small = r.type === 'district' || r.type === 'landmark' || (r.type === 'city' && !validPoly(r.polygon)) || (r.type === 'water' && /lake|swamp|sound|bay$/i.test(r.name));
-        return '<g class="lb" data-x="' + PX(r.x) + '" data-y="' + PY(r.y) + '" data-small="' + (small ? 1 : 0) + '">' +
-          '<text class="rlabel' + (small ? ' small' : '') + (r.type === 'water' ? ' water' : '') + '">' + esc(r.name) + '</text></g>';
-      }).join('') +
       markers.map(function (m) {
         var c = cat(m.kind);
         return '<g class="mk' + (m.conf === 'low' ? ' low' : '') + '" data-id="' + m.id + '" data-kind="' + m.kind + '" data-x="' + PX(m.x) + '" data-y="' + PY(m.y) + '" tabindex="0" role="button" aria-label="' + esc(m.name) + '">' +
           '<circle r="11" fill="' + c[1] + '"/><text>' + c[2] + '</text><title>' + esc(m.name) + '</title></g>';
+      }).join('') +
+      regions.map(function (r) {
+        var small = r.type === 'district' || r.type === 'landmark' || (r.type === 'city' && !validPoly(r.polygon)) || (r.type === 'water' && /lake|swamp|sound|bay$/i.test(r.name));
+        return '<g class="lb" data-x="' + PX(r.x) + '" data-y="' + PY(r.y) + '" data-small="' + (small ? 1 : 0) + '">' +
+          '<text class="rlabel' + (small ? ' small' : '') + (r.type === 'water' ? ' water' : '') + '">' + esc(r.name) + '</text></g>';
       }).join('') +
       '</g></svg>';
 
@@ -337,7 +337,7 @@
 
     function apply() {
       vp.setAttribute('transform', 'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
-      var inv = Math.min(1, 0.5 + 0.17 * view.k) / view.k, linv = 1 / Math.pow(view.k, 0.75);
+      var inv = Math.min(1, 0.38 + 0.2 * view.k) / view.k, linv = 1 / Math.pow(view.k, 0.75);
       mapEls.mks.forEach(function (g) {
         g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + inv + ')');
       });
