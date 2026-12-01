@@ -1280,7 +1280,9 @@
   }
   function buildDate() {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(BUILD.date || '');
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return LANG === 'fr' ? d.replace(/^1 /, '1er ') : d; // « 1er décembre », pas « 1 décembre »
   }
   document.getElementById('updated').textContent = t('Version') + ' ' + (CFG.version || '1.0.0') + (buildDate() ? ' · ' + tf('mise à jour du {d}', { d: buildDate() }) : '') + (BUILD.stamp ? ' (build ' + BUILD.stamp + ')' : '') + '.';
   /* ---------- Export et import de l'avancement ---------- */
