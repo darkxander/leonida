@@ -367,3 +367,7 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
 .art .b { fill: #e6ecf5; }
 .art .l1 { fill: #ff6b6b; } .art .l2 { fill: #5aa9ff; }
 @media (max-width: 700px) { .art { margin: -13px -14px 10px; height: 78px; } }
+.art.photo { position: relative; height: auto; aspect-ratio: 16 / 9; background: #15122b; }
+.art.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art.photo .cr { position: absolute; right: 6px; bottom: 5px; font-size: .68rem; color: #fff; background: rgba(13, 11, 26, .7); padding: 1px 6px; border-radius: 6px; text-decoration: none; }
+.art.photo .cr:hover { text-decoration: underline; }

@@ -831,8 +831,8 @@
       return '<div class="card"><h3>' + esc(f.title) + '</h3><p class="why">' + esc(f.text) + '</p><div class="meta">' + srcLinks(f.sources) + '</div></div>';
     }).join('') + '</div></details>' : '';
   }
-  // silhouette dessinée selon le type (js/art.js), jamais une image du jeu
-  function art(kind, x) { return window.GTA6_ART ? window.GTA6_ART[kind](x) : ''; }
+  // capture officielle de Rockstar pour quelques « ★ À retenir », sinon silhouette dessinée selon le type (js/art.js)
+  function art(kind, x) { return window.GTA6_ART ? window.GTA6_ART[kind](x, ROOT, LANG) : ''; }
   function vehicleCard(v) {
     return '<article class="card egg">' + art('vehicle', v) + '<h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
       (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
@@ -983,7 +983,7 @@
       sec('Hébergeur',
         p(t('Le site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.') + ' ' + link('https://github.com', 'github.com'))) +
       sec('Propriété intellectuelle',
-        p(t('Grand Theft Auto, GTA, Rockstar Games et les noms, lieux et personnages du jeu sont des marques et des œuvres de Take-Two Interactive Software et de Rockstar Games. Ce site est un guide de fans non officiel : il n’est ni affilié à ces sociétés, ni approuvé par elles, et n’utilise aucune image tirée du jeu.')) +
+        p(t('Grand Theft Auto, GTA, Rockstar Games et les noms, lieux et personnages du jeu sont des marques et des œuvres de Take-Two Interactive Software et de Rockstar Games. Ce site est un guide de fans non officiel : il n’est ni affilié à ces sociétés, ni approuvé par elles. Les rares images du jeu affichées (quelques véhicules et armes) sont des captures officielles que Rockstar Games publie sur sa page Médias pour être partagées ; elles restent sa propriété. Les autres illustrations sont des silhouettes dessinées pour ce site.')) +
         p(t('Les textes du guide sont rédigés pour ce site à partir des sources citées sur chaque fiche et dans l’onglet Sources.') + ' <a href="' + href('sources') + '">' + t('Sources') + '</a>') +
         p(t('Le fond de la carte et les lieux nommés viennent du projet communautaire gtadb.org, sous licence Creative Commons Attribution 4.0.') + ' ' + link('https://map.gtadb.org', 'map.gtadb.org') + ' · ' + link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'))) +
       sec('Exactitude des informations',

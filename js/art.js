@@ -74,13 +74,34 @@
   function svg(kind, set) {
     return '<div class="art" style="--tint:' + TINT[kind] + '" aria-hidden="true"><svg viewBox="0 0 120 48" focusable="false">' + set[kind] + '</svg></div>';
   }
+  // Captures officielles de Rockstar Games (page Médias de GTA VI, « Download and share »), réduites à 800 px.
+  // Seulement pour des fiches « ★ À retenir » dont le modèle est clairement identifiable sur l'image.
+  var MEDIA = 'https://www.rockstargames.com/VI/media';
+  var PHOTO = {
+    "Cheetah '95": ['cheetah', 'Grotti Cheetah \'95 blanche à bandes rouges devant les Pegassi Residences', "White Grotti Cheetah '95 with red stripes outside the Pegassi Residences"],
+    'Squalo': ['squalo', 'Le bateau Squalo de nuit à Vice City', 'The Squalo speedboat at night in Vice City'],
+    "Dominator Buggy '67": ['buggy', "Dominator Buggy '67 dans la boue", "Dominator Buggy '67 in the mud"],
+    "Stanier '55": ['stanier', "Stanier '55 jaune et blanche, de nuit", "Yellow and white Stanier '55 at night"],
+    "Ganado '70 (Jason)": ['ganado', "Ganado '70 avec le kit Retro Build de l'Édition Ultime", "Ganado '70 with the Ultimate Edition Retro Build kit"],
+    'Girardi ES9': ['pistolets', "Girardi ES9 et Klose K17 en variantes décorées de l'Édition Ultime", 'Girardi ES9 and Klose K17 in Ultimate Edition decorated variants'],
+    'Klose K17': ['pistolets', "Girardi ES9 et Klose K17 en variantes décorées de l'Édition Ultime", 'Girardi ES9 and Klose K17 in Ultimate Edition decorated variants']
+  };
+  function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function photo(x, root, lang) {
+    var ph = x && x.highlight && PHOTO.hasOwnProperty(x.name) ? PHOTO[x.name] : null;
+    if (!ph) return '';
+    return '<div class="art photo"><img src="' + attr((root || '') + 'img/arsenal/' + ph[0] + '.jpg') + '" alt="' + attr(lang === 'en' ? ph[2] : ph[1]) +
+      '" width="800" height="450" loading="lazy" decoding="async"><a class="cr" href="' + MEDIA + '" target="_blank" rel="noopener">© Rockstar Games</a></div>';
+  }
   window.GTA6_ART = {
-    vehicle: function (v) {
+    vehicle: function (v, root, lang) {
+      var ph = photo(v, root, lang); if (ph) return ph;
       var c = String(v['class'] || '').toLowerCase(), kind = VCLASS[c] || 'sedan';
       if (kind === 'van' || kind === 'police' || kind === 'offroad') kind = pick(VNAME, (v.name || '') + ' ' + (v.inspiration || ''), kind);
       return svg(kind, V);
     },
-    weapon: function (w) {
+    weapon: function (w, root, lang) {
+      var ph = photo(w, root, lang); if (ph) return ph;
       var c = String(w.category || '').toLowerCase(), kind = WCAT[c] || 'pistol';
       if (kind === 'melee' || kind === 'grenade' || kind === 'heavy') kind = pick(WNAME, (w.name || '') + ' ' + (w.inspiration || ''), kind);
       return svg(kind, W);
