@@ -61,7 +61,7 @@
     [/caddy|golf/i, 'caddy'], [/taxi/i, 'sedan'], [/camping|camper|journey/i, 'camper'], [/ambulance/i, 'ambulance'], [/autocar|dashound|\bbus\b|coach/i, 'bus'],
     [/mule|phantom|boxville|pompiers|fire truck|pumper|camion|truck|stockade|\briot\b|fourgon blind|armored van/i, 'truck']];
   var WNAME = [[/knife|couteau|machete|machette|switchblade/i, 'knife'], [/\bbat\b|batte|golf club|club de golf|cue|queue|baton|matraque/i, 'bat'],
-    [/grenade|molotov|bomb/i, 'grenade'], [/launcher|lance-|boomer|glr|h-at|rpg/i, 'heavy']];
+    [/grenade|molotov|bomb/i, 'grenade'], [/lmg|m350|mitrailleuse|machine gun/i, 'rifle'], [/launcher|lance-|boomer|glr|h-at|rpg/i, 'heavy']];
   // teinte par famille
   var TINT = { sedan: '#5aa9ff', compact: '#5aa9ff', classic: '#ffd166', sports: '#ff4fa3', supercar: '#ff4fa3', muscle: '#ff9a4d',
     suv: '#2fe0c8', pickup: '#2fe0c8', offroad: '#2fe0c8', van: '#a9a2cf', truck: '#a9a2cf', bus: '#a9a2cf', camper: '#a9a2cf', caddy: '#a9a2cf', tractor: '#ffd166',
