@@ -17,7 +17,7 @@
   --grad: linear-gradient(100deg, var(--pink), var(--orange));
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -264,3 +264,77 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
 .legal h2 { font-size: 1.15rem; }
 .legal p { color: var(--muted); max-width: 80ch; }
 .legal p:last-child { margin-bottom: 0; }
+
+/* ---------- Téléphone ---------- */
+.qbtn { display: none; }
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  main { padding: 18px 12px 48px; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
+  .lead { font-size: 1rem; }
+
+  /* En-tête compact : logo, loupe et langue sur une ligne, onglets défilants dessous */
+  .top { gap: 6px 8px; padding: 8px 12px 6px; }
+  .brand { order: 1; font-size: 1.05rem; }
+  .brand-mark { width: 32px; height: 32px; font-size: .85rem; }
+  .qbtn { order: 2; display: grid; place-items: center; margin-left: auto; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); cursor: pointer; font-size: 1rem; }
+  .qbtn[aria-expanded=true] { border-color: var(--teal); }
+  .lang { order: 3; }
+  .tabs { order: 4; flex: 0 0 100%; margin: 0 -12px; padding: 0 12px 2px; gap: 2px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  .tabs a { padding: 7px 12px; font-size: .9rem; }
+  .tabs::after { content: ''; flex: 0 0 26px; }
+  .search { order: 5; display: none; flex: 0 0 100%; width: 100%; padding-bottom: 4px; }
+  .top.searching .search { display: block; }
+  .results { left: 0; right: 0; width: auto; max-height: 60vh; }
+
+  /* Rangées de filtres : une seule ligne qui défile, au lieu de s'empiler */
+  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px -12px 14px; padding: 0 12px 2px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+  .pills::-webkit-scrollbar { display: none; }
+  .pills::after { content: ''; flex: 0 0 26px; }
+  .pill { flex: none; padding: 8px 14px; }
+  .toolbar .pills { margin: 0 -12px; flex: 0 0 calc(100% + 24px); }
+  .legend { flex-wrap: wrap; }
+  .toolbar { gap: 8px; }
+  .toolbar .filter-input { max-width: none; flex: 1 1 100%; }
+
+  /* Chiffres de l'accueil : trois par ligne */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 22px; }
+  .stat { min-width: 0; padding: 9px 10px; }
+  .stat b { font-size: 1.25rem; }
+  .stat span { font-size: .74rem; }
+  .hero { padding: 14px 0 8px; }
+
+  /* Cartes et listes */
+  .card { padding: 13px 14px; }
+  .grid { gap: 10px; }
+  .grid.c2, .grid.c3 { grid-template-columns: 1fr; }
+  input[type=checkbox] { width: 24px; height: 24px; }
+  .chapter-head .num { font-size: 2.3rem; }
+  .missions { columns: 1; }
+  .egg dl { grid-template-columns: 1fr; gap: 0; }
+  .egg dt { margin-top: 6px; font-size: .8rem; }
+
+  /* Tableaux : chaque ligne devient un bloc, sans défilement horizontal */
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: auto; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .table-wrap tr:last-child { border-bottom: 0; }
+  .table-wrap td { border: 0; padding: 2px 0; min-width: 0; }
+  .ctl td:first-child { min-width: 0; }
+  .keys { min-width: 0; }
+
+  /* Carte */
+  .map-box { height: 58vh; min-height: 340px; }
+  .map-ctl button { width: 44px; height: 44px; }
+  .plist li { padding: 10px; }
+
+  /* Pied de page */
+  .foot { padding: 18px 12px; }
+  .progressbox .sitelinks { flex-direction: column; align-items: stretch; }
+  .progressbox .btn, .sitelinks .btn { text-align: center; }
+  .progressbox .filter-input { width: 100% !important; }
+  .progressbox .chk { flex-direction: column; align-items: stretch; gap: 4px; }
+}

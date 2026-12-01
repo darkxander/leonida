@@ -81,7 +81,7 @@ window.GTA6.trophies = {
  "xbox": {
   "count": 55,
   "gamerscore": 1000,
-  "note": "55 achievements for 1,000 G: 54 regular achievements totaling 1,000 G, plus \"Vice Got a Price!\" at 0 G, the platinum equivalent. GTABase writes \"54 achievements + 1 platinum\" and refers to a \"Mythic\" achievement at 0 G; Gaming Bible instead applies the term \"Mythic\" to \"A Long Road\" (100 G). The TrueAchievements page could not be viewed directly (access denied): values cross-checked against GTASide, AllGTAWorld, MeowDB and Leonida Verse.",
+  "note": "\"Vice Got a Price!\" is worth 0 G there: it is the platinum equivalent.",
   "sources": [
    "https://gtaside.com/games/gta6/trophies/",
    "https://allgtaworld.com/guides/gta-6-xbox-achievements",

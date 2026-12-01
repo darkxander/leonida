@@ -74,7 +74,7 @@ window.GTA6.trophies = {
  "xbox": {
   "count": 55,
   "gamerscore": 1000,
-  "note": "55 succès pour 1 000 G : 54 succès classiques totalisant 1 000 G, plus « Vice Got a Price! » à 0 G, équivalent du platine. GTABase écrit « 54 succès + 1 platine » et parle d'un succès « Mythic » à 0 G ; Gaming Bible attribue au contraire le terme « Mythic » à « A Long Road » (100 G). La page TrueAchievements n'a pas pu être consultée directement (accès refusé) : valeurs recoupées sur GTASide, AllGTAWorld, MeowDB et Leonida Verse.",
+  "note": "« Vice Got a Price! » y vaut 0 G : c'est l'équivalent du platine.",
   "sources": [
    "https://gtaside.com/games/gta6/trophies/",
    "https://allgtaworld.com/guides/gta-6-xbox-achievements",

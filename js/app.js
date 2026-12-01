@@ -906,7 +906,7 @@
     app.innerHTML =
       '<h1>' + t('Trophées') + '</h1>' +
       '<p class="lead">' + esc(troData.intro || t('La liste des trophées, comment les obtenir et lesquels peuvent être manqués. Cochez ceux que vous avez déjà.')) + '</p>' +
-      '<p class="note">' + t('L’avancement est enregistré dans ce navigateur uniquement. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.') +
+      '<p class="note">' + t(acctOn() ? 'L’avancement est enregistré dans ce navigateur, et sur votre compte si vous êtes connecté. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.' : 'L’avancement est enregistré dans ce navigateur uniquement. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.') +
       (xb.count ? ' ' + tf('Sur Xbox : {n} succès', { n: esc(xb.count) }) + (xb.gamerscore ? ' ' + tf('pour {g} G', { g: esc(xb.gamerscore) }) : '') + '.' + (xb.note ? ' ' + esc(xb.note) : '') : '') + '</p>' +
       factsBlock(troData.roadmap, 'Feuille de route du platine') +
       '<div class="toolbar">' + progress(ids) + '</div>' +
@@ -976,10 +976,12 @@
       sec('Vos données',
         p(counterOn() ? t('Le site ne demande aucun compte, ne dépose aucun cookie et n’affiche aucune publicité.') : t('Le site ne demande aucun compte, ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.')) +
         (counterOn() ? p(t('Les visites sont comptées avec GoatCounter, un outil libre et sans cookie. Pour chaque page vue, il reçoit la page consultée, son titre et le nom du site d’où vous venez. Il ne stocke rien sur votre appareil, ne conserve pas votre adresse IP et ne vous suit pas d’un site à l’autre. Aucune visite n’est comptée si votre navigateur envoie le signal « Ne pas me pister ».') + ' ' + link('https://www.goatcounter.com/help/privacy', 'goatcounter.com')) : '') +
-        (acctOn() ? p(t('Si vous créez un compte, votre adresse e-mail et la liste de vos cases cochées sont enregistrées chez Supabase, le service qui gère la connexion et la synchronisation. Elles ne servent qu’à vous reconnaître et à retrouver votre avancement, et ne sont transmises à personne d’autre. Vous pouvez supprimer votre compte et ces données à tout moment, en bas de page.') + ' ' + link('https://supabase.com/privacy', 'supabase.com')) : '') +
+        (acctOn() ? p(t('Si vous créez un compte, votre adresse e-mail et la liste de vos cases cochées sont enregistrées chez Supabase, le service qui gère la connexion et la synchronisation, sur des serveurs situés en Europe. Le code de connexion vous est envoyé par e-mail via Gmail (Google). Ces données ne servent qu’à vous reconnaître et à retrouver votre avancement ; elles ne sont ni vendues ni utilisées pour vous écrire à d’autres fins. Elles sont conservées tant que votre compte existe : le bouton « Supprimer mon compte », en bas de page, les efface immédiatement. Une fois connecté, votre session est mémorisée dans votre navigateur, sans cookie.') + ' ' + link('https://supabase.com/privacy', 'supabase.com')) : '') +
         p(t(acctOn() ? 'Sans compte, votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est alors jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.' : 'Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
         p(t('Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, dont l’adresse IP, pour faire fonctionner et sécuriser le service. L’éditeur du site n’y a pas accès.')) +
-        p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre. Vous pouvez demander leur suppression à la même adresse, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
+        (okUrl(CFG.donateUrl) ? p(t('Les dons sont facultatifs, sans contrepartie, et servent à couvrir les frais du site. Ils passent par Ko-fi : le site ne reçoit et ne conserve aucune donnée de paiement.')) : '') +
+        p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre.')) +
+        p(t('Vous pouvez demander à tout moment l’accès à vos données, leur correction ou leur suppression en écrivant à l’adresse de contact, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
       sec('Signaler un problème',
         p(t('Une erreur, un contenu qui vous appartient ou qui ne devrait pas figurer ici ? Écrivez à cette adresse, la correction ou le retrait sera fait rapidement :') + ' ' + mailLink)) +
       '</div>' +
@@ -1167,6 +1169,24 @@
     } catch (e) { /* le comptage ne doit jamais gêner la page */ }
   }
 
+  // Fait défiler une rangée horizontale (onglets, filtres) pour montrer l'élément actif
+  function centerIn(box, el) {
+    try {
+      if (box && el && box.scrollWidth > box.clientWidth) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    } catch (e) { /* sans mise en page (pré-rendu), rien à faire */ }
+  }
+  // Sur téléphone, le champ de recherche est replié derrière un bouton loupe
+  var qBtn = document.getElementById('qbtn'), topBar = document.querySelector('.top');
+  if (qBtn && topBar) {
+    qBtn.setAttribute('aria-label', t('Rechercher dans tout le guide'));
+    qBtn.addEventListener('click', function () {
+      var open = !topBar.classList.contains('searching');
+      topBar.classList.toggle('searching', open);
+      qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) qInput.focus(); else { qInput.value = ''; resBox.hidden = true; }
+    });
+  }
+
   function route() {
     var r = parseLoc(), tab = r.tab, sub = r.sub;
     if (r.old) { // ancienne adresse : on la remplace par la nouvelle, sans recharger si le navigateur le permet
@@ -1178,12 +1198,15 @@
     [].forEach.call(document.querySelectorAll('#tabs a'), function (a) {
       var on = a.dataset.tab === tab;
       a.classList.toggle('on', on);
+      if (on) centerIn(tabsBox, a);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     renderLang(tab, sub);
     var keepScroll = current === tab && tab !== 'carte';
     var y = window.scrollY;
     ROUTES[tab](sub);
+    // sur téléphone, les rangées de filtres défilent à l'horizontale : on amène le filtre actif à l'écran
+    [].forEach.call(app.querySelectorAll('.pills'), function (box) { centerIn(box, box.querySelector('.pill.on')); });
     var h1 = app.querySelector('h1');
     // même titre que celui de la page statique de l'onglet ; à défaut, le titre affiché
     document.title = has(TITLES, tab) ? TITLES[tab] : (tab === 'accueil' || !h1 ? '' : h1.textContent + ' — ') + 'Leonida Guide';
