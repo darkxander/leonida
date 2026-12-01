@@ -345,3 +345,11 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
   .progressbox .filter-input { width: 100% !important; }
   .progressbox .chk { flex-direction: column; align-items: stretch; gap: 4px; }
 }
+
+/* Bandeau de sauvegarde sur les pages à cocher */
+.savebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 4px; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid rgba(255, 209, 102, .45); background: rgba(255, 209, 102, .08); color: var(--text); font-size: .93rem; }
+.savebar > span:nth-child(2) { flex: 1 1 260px; }
+.savebar .btn { padding: 7px 14px; font-size: .88rem; }
+.savebar.ok { border-color: rgba(74, 222, 128, .45); background: rgba(74, 222, 128, .08); }
+.savebar.ok > span:first-child { color: var(--green); font-weight: 800; }

@@ -218,6 +218,19 @@
   /* ---------- Réglages ---------- */
   // _k : nom français d'origine dans les données anglaises, pour que la case cochée soit la même dans les deux langues
   function settingId(c, s) { return 's-' + hash(c.id + '|' + (s._k || s.name) + '|' + (s.platform || '')); }
+  // Bandeau des pages à cases à cocher : dit où l'avancement est enregistré et invite à se connecter
+  function saveBanner() {
+    var sync = typeof SYNC === 'object' && SYNC ? SYNC : null;
+    if (sync && sync.on && sync.signedIn && sync.signedIn()) {
+      return '<div class="savebar ok" role="note"><span aria-hidden="true">✓</span><span>' + t('Votre progression est enregistrée sur votre compte et vous suit sur tous vos appareils.') + '</span></div>';
+    }
+    return '<div class="savebar" role="note"><span aria-hidden="true">💾</span><span>' +
+      (sync && sync.on
+        ? t('Sans compte, votre progression est enregistrée uniquement dans ce navigateur : elle sera perdue si vous changez d’appareil ou effacez les données du navigateur.')
+        : t('Votre progression est enregistrée uniquement dans ce navigateur : exportez-la en bas de page pour ne pas la perdre.')) +
+      '</span>' + (sync && sync.on ? '<button type="button" class="btn" data-goacct>' + t('Se connecter pour la sauvegarder') + '</button>' : '') + '</div>';
+  }
+
   function renderSettings(sub) {
     var cats = settings.categories;
     if (sub && cats.some(function (c) { return c.id === sub; })) state.settingsCat = sub;
@@ -226,7 +239,7 @@
     var ids = (c.settings || []).map(function (s) { return settingId(c, s); });
     app.innerHTML =
       '<h1>' + t('Réglages à changer') + '</h1>' +
-      '<p class="lead">' + t('Les valeurs sont des points de départ : pour le HDR en particulier, ajustez avec les mires du jeu sur votre propre écran. Cochez ce que vous avez déjà réglé.') + '</p>' +
+      '<p class="lead">' + t('Les valeurs sont des points de départ : pour le HDR en particulier, ajustez avec les mires du jeu sur votre propre écran. Cochez ce que vous avez déjà réglé.') + '</p>' + saveBanner() +
       '<div class="pills" role="tablist">' + cats.map(function (x) {
         return '<button class="pill' + (x === c ? ' on' : '') + '" role="tab" aria-selected="' + (x === c) + '" data-go="' + href('reglages', esc(x.id)) + '">' +
           esc(x.title) + '<span class="n">' + (x.settings || []).length + '</span></button>';
@@ -258,7 +271,7 @@
     var notes = (chaptersData.general || {}).notes || [];
     app.innerHTML =
       '<h1>' + t('Chapitre par chapitre') + '</h1>' +
-      '<p class="lead">' + t('Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.') + '</p>' +
+      '<p class="lead">' + t('Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.') + '</p>' + saveBanner() +
       '<div class="pills" role="tablist">' + chapters.map(function (x, i) {
         return '<button class="pill' + (i === state.chapter ? ' on' : '') + '" role="tab" aria-selected="' + (i === state.chapter) + '" data-go="' + href('chapitres', x.number) + '">' + tf('Chapitre {n}', { n: x.number }) + '</button>';
       }).join('') + '</div>' +
@@ -905,7 +918,7 @@
     var grades = ['platine', 'or', 'argent', 'bronze'].filter(function (g) { return trophies.some(function (x) { return gradeOf(x) === g; }); });
     app.innerHTML =
       '<h1>' + t('Trophées') + '</h1>' +
-      '<p class="lead">' + esc(troData.intro || t('La liste des trophées, comment les obtenir et lesquels peuvent être manqués. Cochez ceux que vous avez déjà.')) + '</p>' +
+      '<p class="lead">' + esc(troData.intro || t('La liste des trophées, comment les obtenir et lesquels peuvent être manqués. Cochez ceux que vous avez déjà.')) + '</p>' + saveBanner() +
       '<p class="note">' + t(acctOn() ? 'L’avancement est enregistré dans ce navigateur, et sur votre compte si vous êtes connecté. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.' : 'L’avancement est enregistré dans ce navigateur uniquement. Les conditions des trophées d’histoire sont décrites sans dévoiler l’intrigue.') +
       (xb.count ? ' ' + tf('Sur Xbox : {n} succès', { n: esc(xb.count) }) + (xb.gamerscore ? ' ' + tf('pour {g} G', { g: esc(xb.gamerscore) }) : '') + '.' + (xb.note ? ' ' + esc(xb.note) : '') : '') + '</p>' +
       factsBlock(troData.roadmap, 'Feuille de route du platine') +
@@ -1476,6 +1489,7 @@
         busy = false;
         msg = e && e.message === 'signed-out' ? t('Votre session a expiré : reconnectez-vous pour synchroniser.') : t('Synchronisation impossible pour l’instant. Votre avancement reste enregistré dans ce navigateur.');
         draw();
+        if (e && e.message === 'signed-out') route(); // le bandeau des pages à cocher repasse en « non connecté »
       });
     }
     function sendCode() {
@@ -1504,6 +1518,7 @@
     function signOut() {
       var tk = session && session.access_token;
       setSession(null); step = 'idle'; msg = t('Vous êtes déconnecté. Votre avancement reste enregistré dans ce navigateur.'); draw();
+      route(); // le bandeau des pages à cocher repasse en « non connecté »
       if (tk) call('/auth/v1/logout', 'POST', undefined, tk).catch(function () { /* la session locale est déjà fermée */ });
     }
     function deleteAccount() {
@@ -1514,6 +1529,7 @@
         setSession(null); step = 'idle';
         msg = t('Votre compte et l’avancement enregistré en ligne ont été supprimés. Celui de ce navigateur est conservé.');
         draw();
+        route();
       }).catch(function () { busy = false; step = 'idle'; msg = t('La suppression a échoué. Réessayez, ou écrivez à l’adresse de contact.'); draw(); });
     }
     function draw() {
@@ -1563,7 +1579,7 @@
       timer = setTimeout(function () { if (session && !busy) push().then(function () { msg = t('Avancement enregistré en ligne.'); draw(); }).catch(function () { /* nouvel essai au prochain changement ou chargement */ }); }, 1500);
     };
     draw();
-    return { on: true, start: function () { if (link) useLink(); else if (session) sync(false); } };
+    return { on: true, start: function () { if (link) useLink(); else if (session) sync(false); }, signedIn: function () { return !!session; } };
   })();
 
   document.getElementById('sitelinks').innerHTML =
@@ -1571,6 +1587,17 @@
     (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
       '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +
     (donate() ? '<a class="btn btn-give" href="' + esc(donate().url) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');
+  // Bouton du bandeau : amène à l'encadré « Mon compte » et place le curseur dans le champ e-mail
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-goacct]');
+    if (!b) return;
+    var box = document.getElementById('acctbox');
+    if (!box) return;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var f = document.getElementById('acctmail') || document.getElementById('acctcode');
+    if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
+  });
+
   route();
   if (SYNC.on) SYNC.start();
 })();
