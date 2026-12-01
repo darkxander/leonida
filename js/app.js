@@ -979,7 +979,7 @@
         (acctOn() ? p(t('Si vous créez un compte, votre adresse e-mail et la liste de vos cases cochées sont enregistrées chez Supabase, le service qui gère la connexion et la synchronisation, sur des serveurs situés en Europe. Le code de connexion vous est envoyé par e-mail via Gmail (Google). Ces données ne servent qu’à vous reconnaître et à retrouver votre avancement ; elles ne sont ni vendues ni utilisées pour vous écrire à d’autres fins. Elles sont conservées tant que votre compte existe : le bouton « Supprimer mon compte », en bas de page, les efface immédiatement. Une fois connecté, votre session est mémorisée dans votre navigateur, sans cookie.') + ' ' + link('https://supabase.com/privacy', 'supabase.com')) : '') +
         p(t(acctOn() ? 'Sans compte, votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est alors jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.' : 'Votre avancement (cases cochées, manette choisie) est enregistré uniquement dans votre navigateur. Il n’est jamais envoyé à un serveur ; vous pouvez l’exporter en bas de page, ou l’effacer en supprimant les données du site dans votre navigateur.')) +
         p(t('Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion, dont l’adresse IP, pour faire fonctionner et sécuriser le service. L’éditeur du site n’y a pas accès.')) +
-        (okUrl(CFG.donateUrl) ? p(t('Les dons sont facultatifs, sans contrepartie, et servent à couvrir les frais du site. Ils passent par Ko-fi : le site ne reçoit et ne conserve aucune donnée de paiement.')) : '') +
+        (donate() ? p(tf('Les dons sont facultatifs, sans contrepartie, et servent à couvrir les frais du site. Ils passent par {p} : le site ne reçoit et ne conserve aucune donnée de paiement.', { p: esc(donate().name) })) : '') +
         p(t('Si vous écrivez à l’adresse de contact, votre adresse e-mail et votre message ne servent qu’à vous répondre.')) +
         p(t('Vous pouvez demander à tout moment l’accès à vos données, leur correction ou leur suppression en écrivant à l’adresse de contact, et saisir la CNIL si vous estimez que vos droits ne sont pas respectés.'))) +
       sec('Signaler un problème',
@@ -1257,6 +1257,12 @@
   window.addEventListener('popstate', onNav);
   window.addEventListener('hashchange', onNav);
   var CFG = window.GTA6_CONFIG || {}, BUILD = window.GTA6_BUILD || {};
+  // Page de dons de la langue affichée (config.donate.fr / .en) ; à défaut l'ancien réglage donateUrl
+  function donate() {
+    var c = window.GTA6_CONFIG || {}, d = c.donate && c.donate[LANG];
+    if (d && okUrl(d.url)) return { url: d.url, name: d.name || '' };
+    return okUrl(c.donateUrl) ? { url: c.donateUrl, name: 'Ko-fi' } : null;
+  }
   function buildDate() {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(BUILD.date || '');
     return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -1564,7 +1570,7 @@
     '<a class="btn" href="' + href('mentions') + '">' + t('Mentions légales et confidentialité') + '</a>' +
     (/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(CFG.feedbackEmail || '') ? '<a class="btn" href="mailto:' + esc(CFG.feedbackEmail) + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('retour ou nouvelle info')) + '">' + t('💬 Signaler une erreur ou proposer une info') + '</a>' +
       '<span class="why">' + esc(CFG.feedbackEmail) + '</span>' : '') +
-    (okUrl(CFG.donateUrl) ? '<a class="btn btn-give" href="' + esc(CFG.donateUrl) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');
+    (donate() ? '<a class="btn btn-give" href="' + esc(donate().url) + '" target="_blank" rel="noopener noreferrer">' + t('☕ Soutenir le site') + '</a>' : '');
   route();
   if (SYNC.on) SYNC.start();
 })();
