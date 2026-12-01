@@ -103,7 +103,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px clamp(12px, 3vw, 32px) 6
 .badge {
   display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700;
   border: 1px solid currentColor; white-space: nowrap; vertical-align: middle;
+  max-width: 100%; box-sizing: border-box;
 }
+/* les longues étiquettes (« ★ Meilleure arme gratuite… ») passent à la ligne au lieu de déborder de la carte */
+.badge.b-ok { white-space: normal; border-radius: 12px; line-height: 1.35; }
 .b-ok { color: var(--green); } .b-mid { color: var(--yellow); } .b-low { color: var(--orange); }
 .b-bad { color: var(--red); } .b-info { color: var(--blue); } .b-mut { color: var(--muted); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }

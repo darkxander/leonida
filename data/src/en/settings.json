@@ -87,7 +87,7 @@
      "path": "Xbox: Settings > General > TV & display options > Video modes",
      "recommended": "Unverified: stick with HDR10 by default, compare if your TV supports it",
      "default": null,
-     "why": "Sources contradict each other: PowerUpGaming and zero1 say to turn it on or test it, while another guide claims (wrongly for the console in general) that the Xbox has no Dolby Vision output. No reliable measurements for GTA 6; turn it off if you capture or stream.",
+     "why": "The Xbox can convert any HDR game to Dolby Vision (a console setting), but nothing shows that Rockstar built it into the game, and no reliable measurement compares it with HDR10. Turn it off if you capture or stream.",
      "platform": "Xbox",
      "confidence": "low",
      "sources": [
@@ -232,7 +232,7 @@
      "path": "Pause > Settings > Display > HDR Calibration",
      "recommended": "With the lights off, start at 0 and raise it until the checkerboard is just barely visible (often ~20 on OLED)",
      "default": "50",
-     "why": "HDTVTest method. The slider only really does anything below 50; 50 suits a bright room or an LCD. Note: the prologue scene reportedly has a different black level from the rest of the game (forum comment, unverified).",
+     "why": "HDTVTest method. The slider only really does anything below 50; 50 suits a bright room or an LCD. Do the final adjustment on a dark in-game scene.",
      "platform": "all",
      "confidence": "medium",
      "sources": [
@@ -884,7 +884,7 @@
      "path": "Pause > Settings > Controller > Aim & Look Sensitivity",
      "recommended": "Look 6-7, Aim 4-7; raise acceleration rather than sensitivity if the camera is slow to get moving",
      "default": "7",
-     "why": "Disagreement: Dexerto lowers it (6 / 4), Insider Gaming and gtasix.fr raise it, and a viral post on X sets it to 14, claiming that 14 is the same as turning acceleration off (unverified).",
+     "why": "Disagreement: Dexerto lowers it (6 / 4), Insider Gaming and gtasix.fr raise it. A viral post on X claims that 14 turns acceleration off: that's wrong, 14 is the maximum value (0 to 14 scale).",
      "platform": "all",
      "confidence": "low",
      "sources": [
@@ -1548,7 +1548,7 @@
   {
    "id": "accessibilite",
    "title": "Accessibility and Gameplay Options",
-   "intro": "There is no Accessibility tab: the options are in the Accessibility group of the Gameplay tab and scattered across UI, Display, Camera, and Audio. No source consulted describes an adjustable autosave option: unverified.",
+   "intro": "There is no Accessibility tab: the options are in the Accessibility group of the Gameplay tab and scattered across UI, Display, Camera, and Audio. No option controls autosave: it happens on its own, in a single slot that gets overwritten, mostly at the end of missions.",
    "settings": [
     {
      "name": "Tap Assist",

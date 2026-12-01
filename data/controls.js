@@ -378,11 +378,13 @@ window.GTA6.controls = {
      "action": "Tenir la main de son partenaire",
      "ps5": "R2 (maintenir)",
      "xbox": "RT (maintenir)",
-     "note": "En extérieur à côté du partenaire. La source parle de « gâchette droite » sans nommer le bouton : non vérifié.",
+     "note": "À pied, à côté du partenaire, quand l'invite apparaît ; maintenir en marchant (environ 15 s pour faire progresser la relation). Se cogner à un obstacle lâche la main.",
      "hidden": true,
-     "confidence": "low",
+     "confidence": "high",
      "sources": [
-      "https://www.gta6.fr/guide/commandes-ps5.html"
+      "https://www.gta6.fr/guide/commandes-ps5.html",
+      "https://www.vice.com/en/article/how-to-get-hot-together-in-gta-6/",
+      "https://allthings.how/gta-6-how-to-hold-hands-as-jason-and-lucia/"
      ]
     }
    ]
@@ -2076,12 +2078,13 @@ window.GTA6.controls = {
      "action": "Changer le port de la casquette / retirer chapeau et lunettes",
      "ps5": "L1 (maintenir) + R1",
      "xbox": "LB (maintenir) + RB",
-     "note": "Onglet Objets, option de style ; changer d'accessoires aiderait à ne pas être reconnu par la police (non vérifié).",
+     "note": "Onglet Objets, option de style. Changer de casquette ou de lunettes efface l'indice de signalement physique, mais pas celui de la tenue : pour lui, il faut changer de vêtements.",
      "hidden": true,
-     "confidence": "low",
+     "confidence": "medium",
      "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
-      "https://beebom.com/gta-6-secret-controls/"
+      "https://beebom.com/gta-6-secret-controls/",
+      "https://gtaculture.com/guides/gta-6-wanted-system"
      ]
     }
    ]

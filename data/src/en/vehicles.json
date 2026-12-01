@@ -159,7 +159,7 @@
    "customizable": true,
    "storable": true,
    "highlight": "Fastest base model",
-   "note": "Best speed rating among base models (WAiNK 8.7/10, acceleration 8.6). Most expensive registration in the game ($100,000). No reliably measured km/h speed; one tracker mentions about 199 km/h once upgraded (unverified).",
+   "note": "Best speed rating among base models (WAiNK 8.7/10, acceleration 8.6). Most expensive registration in the game ($100,000). No reliably measured km/h speed; the \"199 km/h\" going around is the GTA Online figure, not GTA 6.",
    "confidence": "medium",
    "sources": [
     "https://gta6.evergamer.com/vehicles",
@@ -3324,7 +3324,7 @@
    "customizable": true,
    "storable": true,
    "highlight": null,
-   "note": "Speed 6.7, acceleration 7.7. The 290 to 310 km/h cited by some sites are unverified. Smokescreen Carbon RS variant (7.0).",
+   "note": "Speed 6.7, acceleration 7.7. No in-game measured speed: the 290 to 310 km/h cited by some sites are the real Ducati's. Smokescreen Carbon RS variant (7.0).",
    "confidence": "medium",
    "sources": [
     "https://www.gtabase.com/articles/gta-6/gta-6-fastest-motorcycles-ranked-list-by-top-speed",
@@ -3703,7 +3703,7 @@
    "customizable": false,
    "storable": false,
    "highlight": "Fastest boat (disputed)",
-   "note": "The fastest according to GameSpot's tests; about 120 km/h according to an unverified estimate.",
+   "note": "The fastest according to GameSpot's tests (other rankings name the Blade 500); no reliable km/h speed.",
    "confidence": "medium",
    "sources": [
     "https://www.gamespot.com/articles/fastest-land-air-and-sea-vehicles-in-gta-6-and-how-to-get-them/",
@@ -3933,7 +3933,7 @@
    "customizable": false,
    "storable": false,
    "highlight": "Best jet ski",
-   "note": "Fastest small watercraft (about 110 km/h according to an unverified estimate).",
+   "note": "Fastest jet ski according to several guides; the \"about 110 km/h\" quoted seems to come from GTA Online (unverified).",
    "confidence": "medium",
    "sources": [
     "https://gameta.gg/gta6/guides/fastest-planes-and-boats/",

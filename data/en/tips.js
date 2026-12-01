@@ -536,10 +536,10 @@ window.GTA6.tips = {
     },
     {
      "title": "Police car trunks",
-     "text": "The trunks of patrol vehicles, for example at the Hamlet impound lot, reportedly contain an assault rifle, pump shotgun, pistol and body armor. One of the videos behind the tip is flagged as misleading and the contents vary.",
-     "why": "A renewable source of free armor, but opening the impound lot sets off an alarm.",
+     "text": "Patrol car trunks often hold an assault rifle (Duke 556), a pump shotgun, ammo and sometimes body armor. Contents vary from car to car and forcing the trunk sets off the alarm. The Hamlet impound lot is often mentioned, with no guarantee.",
+     "why": "A renewable source of free weapons and armor, as long as you can handle the alarm.",
      "platform": "youtube",
-     "confidence": "viral-unverified",
+     "confidence": "verified",
      "sources": [
       "https://thegta6map.com/articles/gta-6-hidden-weapons-locations",
       "https://gameriv.com/gta-6-how-to-get-free-weapons-and-body-armor-early-in-the-game-at-hamlet-police-impound/"
@@ -736,10 +736,10 @@ window.GTA6.tips = {
     },
     {
      "title": "The free cars seen on TikTok",
-     "text": "Several heavily saved videos claim free cars: a lookalike of the green Eclipse from Fast and Furious in a Vespucci Island garage, a hot rod in a keypad-locked garage at the Red Apple orchard (code in a magazine in the barn's attic), a nitro-equipped car near Jason's house. Details change from one creator to another.",
-     "why": "Interesting leads but not corroborated by the press: verify in-game before relying on them.",
+     "text": "Several free cars seen on TikTok are real: the green Fast and Furious-style Penumbra FF in a villa garage on Vespucci Island, a nitro Turbo Ruiner near Jason's house (Key Lento), and an old Bobcat pickup in the Red Apple orchard garage (code 360782, in a magazine in the barn's attic). No hot rod, despite what some videos say.",
+     "why": "Three free cars confirmed by several guides.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "verified",
      "sources": [
       "https://tikfuel.com/gta-6-tiktok/",
       "https://www.tiktok.com/@looky_x/video/7710624156039073057"
@@ -926,10 +926,10 @@ window.GTA6.tips = {
     },
     {
      "title": "\"Lucia leaves you if you ignore her calls\"",
-     "text": "The hook of a TikTok video with 1.5 million views. What's established: ignoring messages lowers the relationship. Sources differ on an actual breakup; the most cautious reading is that the romance can die out while the duo carries on for the story.",
-     "why": "A claim exaggerated in its viral form; present it with nuance.",
+     "text": "The hook of a TikTok video with 1.5 million views. In reality, ignoring calls and messages drops the relationship to \"Running on Empty\", the lowest of four levels, but the couple doesn't split and stays partners. You lose the affectionate gestures and access to the best ending; the relationship can recover.",
+     "why": "A false viral claim: no breakup, but a neglected relationship costs you the best ending.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "debunked",
      "sources": [
       "https://tikfuel.com/gta-6-tiktok/",
       "https://scrollgta6.com/blog/gta-6-jason-vs-lucia/"
@@ -1139,7 +1139,7 @@ window.GTA6.tips = {
     },
     {
      "title": "Store reopening trick",
-     "text": "After robbing the businesses near Jason's house, starting a story mission and then choosing Restart and Quit Mission during the opening cutscene supposedly reopens the stores. Reports are mixed.",
+     "text": "After robbing the businesses near Jason's house, starting a story mission and then choosing Restart and Quit Mission during the opening cutscene supposedly reopens the stores. Never confirmed by the press, and the November 30 patch changed how robbed stores reopen: most likely no longer works.",
      "why": "Would let you chain robberies; reliability uncertain, especially since the November 30 patch.",
      "platform": "youtube",
      "confidence": "viral-unverified",
@@ -1250,10 +1250,10 @@ window.GTA6.tips = {
     },
     {
      "title": "The fountain of youth",
-     "text": "A TikTok video shows a hidden fountain that supposedly increases health, stamina and Focus. No press guide has corroborated it yet.",
-     "why": "An appealing find but unconfirmed.",
+     "text": "A hidden fountain in Capri (south of town, near the gun store) gives a temporary boost to health, stamina and Focus. Available from Chapter 1; the effect wears off after a few in-game days, so come back for another drink.",
+     "why": "A free, renewable boost before a tough mission.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "single",
      "sources": [
       "https://www.tiktok.com/@botzgaming_/video/7712679451087113503"
      ],
@@ -1273,7 +1273,7 @@ window.GTA6.tips = {
     },
     {
      "title": "See the full outfit in the store",
-     "text": "When trying on a top in a clothing store, holding L2 supposedly displays the entire outfit. A tip from a Push Square reader, not verified by the editorial staff.",
+     "text": "When trying on a top in a clothing store, holding L2 supposedly displays the entire outfit. A tip from a Push Square reader, not verified by the editorial staff; no other guide mentions it.",
      "why": "Saves you from buying a piece that doesn't go with the rest.",
      "platform": "press",
      "confidence": "viral-unverified",
@@ -1486,10 +1486,10 @@ window.GTA6.tips = {
     },
     {
      "title": "60 fps trick on Xbox Series X",
-     "text": "A community report describes a method: set the console to 60 Hz, launch the game, switch to 120 Hz when the six stars of the intro appear, then restart the game from the Guide. The game supposedly runs faster outside cutscenes. Save beforehand.",
-     "why": "Unofficial and potentially unstable; no major outlet has validated it.",
+     "text": "The \"Quick Resume\" glitch (console at 60 Hz, switch to 120 Hz when the intro's six stars appear, launch another game, then come back through Quick Resume) unlocked the frame rate, but sped the game up and rarely held 60 fps (Digital Foundry). Fixed by the November 30 update: back to 30 fps.",
+     "why": "A real trick but it no longer works; there is no official 60 fps mode.",
      "platform": "reddit",
-     "confidence": "viral-unverified",
+     "confidence": "debunked",
      "sources": [
       "https://meowdb.com/gta6/glitches"
      ],

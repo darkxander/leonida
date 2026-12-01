@@ -494,10 +494,10 @@ window.GTA6.tips = {
     },
     {
      "title": "Les coffres des voitures de police",
-     "text": "Les coffres des véhicules de patrouille, par exemple à la fourrière de Hamlet, contiendraient fusil d'assaut, fusil à pompe, pistolet et gilet pare-balles. Une des vidéos à l'origine de l'astuce est signalée comme trompeuse et le contenu varie.",
-     "why": "Source d'armure gratuite renouvelable, mais ouvrir la fourrière déclenche une alarme.",
+     "text": "Les coffres des voitures de patrouille contiennent souvent un fusil d'assaut (Duke 556), un fusil à pompe, des munitions et parfois un gilet pare-balles. Le contenu varie d'une voiture à l'autre et forcer le coffre déclenche l'alarme. La fourrière de Hamlet est souvent citée, sans garantie.",
+     "why": "Source d'armes et d'armure gratuite et renouvelable, à condition d'assumer l'alarme.",
      "platform": "youtube",
-     "confidence": "viral-unverified",
+     "confidence": "verified",
      "sources": [
       "https://thegta6map.com/articles/gta-6-hidden-weapons-locations",
       "https://gameriv.com/gta-6-how-to-get-free-weapons-and-body-armor-early-in-the-game-at-hamlet-police-impound/"
@@ -678,10 +678,10 @@ window.GTA6.tips = {
     },
     {
      "title": "Les voitures gratuites vues sur TikTok",
-     "text": "Plusieurs vidéos très enregistrées annoncent des voitures gratuites : un sosie de l'Eclipse verte de Fast and Furious dans un garage de Vespucci Island, un hot rod dans un garage à digicode du verger Red Apple (code dans un magazine du grenier de la grange), une voiture équipée de nitro près de la maison de Jason. Les détails changent d'un créateur à l'autre.",
-     "why": "Pistes intéressantes mais non recoupées par la presse : à vérifier en jeu avant de s'y fier.",
+     "text": "Plusieurs voitures gratuites vues sur TikTok existent bien : la Penumbra FF verte façon Fast and Furious dans le garage d'une villa de Vespucci Island, une Turbo Ruiner à nitro près de la maison de Jason (Key Lento), et un vieux pick-up Bobcat dans le garage du verger Red Apple (code 360782, dans un magazine du grenier de la grange). Pas de hot rod, contrairement à certaines vidéos.",
+     "why": "Trois voitures gratuites recoupées par plusieurs guides.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "verified",
      "sources": [
       "https://tikfuel.com/gta-6-tiktok/",
       "https://www.tiktok.com/@looky_x/video/7710624156039073057"
@@ -853,10 +853,10 @@ window.GTA6.tips = {
     },
     {
      "title": "« Lucia vous quitte si vous ignorez ses appels »",
-     "text": "Accroche d'une vidéo TikTok à 1,5 million de vues. Ce qui est établi : ignorer les messages fait baisser la relation. Les sources divergent sur une vraie rupture ; la lecture la plus prudente est que la romance peut s'éteindre alors que le duo continue pour l'histoire.",
-     "why": "Affirmation exagérée dans sa forme virale ; à présenter avec nuance.",
+     "text": "Accroche d'une vidéo TikTok à 1,5 million de vues. En réalité, ignorer appels et messages fait descendre la relation jusqu'à « Running on Empty », le plus bas des quatre niveaux, mais le couple ne se sépare pas et reste associé. On perd les gestes tendres et l'accès à la meilleure fin ; la relation peut remonter.",
+     "why": "Affirmation virale fausse : pas de rupture, mais une relation négligée coûte la meilleure fin.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "debunked",
      "sources": [
       "https://tikfuel.com/gta-6-tiktok/",
       "https://scrollgta6.com/blog/gta-6-jason-vs-lucia/"
@@ -1049,7 +1049,7 @@ window.GTA6.tips = {
     },
     {
      "title": "Astuce de réouverture des magasins",
-     "text": "Après avoir braqué les commerces proches de la maison de Jason, lancer une mission d'histoire puis choisir Recommencer et Quitter la mission pendant la cinématique d'ouverture rouvrirait les magasins. Les retours sont partagés.",
+     "text": "Après avoir braqué les commerces proches de la maison de Jason, lancer une mission d'histoire puis choisir Recommencer et Quitter la mission pendant la cinématique d'ouverture rouvrirait les magasins. Jamais confirmée par la presse, et le correctif du 30 novembre a revu la réouverture des magasins braqués : très probablement inopérante.",
      "why": "Permettrait d'enchaîner les braquages ; fiabilité incertaine, surtout depuis le correctif du 30 novembre.",
      "platform": "youtube",
      "confidence": "viral-unverified",
@@ -1151,10 +1151,10 @@ window.GTA6.tips = {
     },
     {
      "title": "La fontaine de jouvence",
-     "text": "Une vidéo TikTok montre une fontaine cachée qui augmenterait santé, endurance et Concentration. Aucun guide de presse ne l'a encore recoupé.",
-     "why": "Trouvaille séduisante mais non confirmée.",
+     "text": "Une fontaine cachée à Capri (sud de la ville, près de l'armurerie) donne un bonus temporaire de santé, d'endurance et de Concentration. Accessible dès le chapitre 1 ; l'effet s'estompe après quelques jours en jeu, il faut revenir boire.",
+     "why": "Bonus gratuit et renouvelable avant une mission difficile.",
      "platform": "tiktok",
-     "confidence": "viral-unverified",
+     "confidence": "single",
      "sources": [
       "https://www.tiktok.com/@botzgaming_/video/7712679451087113503"
      ]
@@ -1172,7 +1172,7 @@ window.GTA6.tips = {
     },
     {
      "title": "Voir la tenue complète en boutique",
-     "text": "En essayant un haut dans un magasin de vêtements, maintenir L2 afficherait la tenue entière. Astuce donnée par un lecteur de Push Square, non vérifiée par la rédaction.",
+     "text": "En essayant un haut dans un magasin de vêtements, maintenir L2 afficherait la tenue entière. Astuce donnée par un lecteur de Push Square, non vérifiée par la rédaction ; aucun autre guide ne la mentionne.",
      "why": "Évite d'acheter une pièce qui ne va pas avec le reste.",
      "platform": "press",
      "confidence": "viral-unverified",
@@ -1368,10 +1368,10 @@ window.GTA6.tips = {
     },
     {
      "title": "Astuce 60 fps sur Xbox Series X",
-     "text": "Un rapport communautaire décrit une manipulation : régler la console en 60 Hz, lancer le jeu, passer en 120 Hz quand les six étoiles de l'intro apparaissent, puis redémarrer le jeu depuis le Guide. Le jeu tournerait plus vite hors cinématiques. Sauvegardez avant.",
-     "why": "Non officiel et potentiellement instable ; aucun média majeur ne l'a validé.",
+     "text": "Le glitch « Quick Resume » (console en 60 Hz, passage en 120 Hz aux six étoiles de l'intro, lancer un autre jeu puis revenir par Quick Resume) débloquait le framerate, mais accélérait le jeu et ne tenait 60 i/s que rarement (Digital Foundry). Corrigé par la mise à jour du 30 novembre : retour à 30 i/s.",
+     "why": "Astuce réelle mais désormais inopérante ; il n'existe pas de mode 60 i/s officiel.",
      "platform": "reddit",
-     "confidence": "viral-unverified",
+     "confidence": "debunked",
      "sources": [
       "https://meowdb.com/gta6/glitches"
      ]

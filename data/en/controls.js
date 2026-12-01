@@ -382,11 +382,13 @@ window.GTA6.controls = {
      "action": "Hold your partner's hand",
      "ps5": "R2 (hold)",
      "xbox": "RT (hold)",
-     "note": "Outdoors next to your partner. The source mentions the \"right trigger\" without naming the button: unverified.",
+     "note": "On foot, next to your partner, when the prompt appears; keep holding while walking (about 15 s to raise the relationship). Bumping into something lets go.",
      "hidden": true,
-     "confidence": "low",
+     "confidence": "high",
      "sources": [
-      "https://www.gta6.fr/guide/commandes-ps5.html"
+      "https://www.gta6.fr/guide/commandes-ps5.html",
+      "https://www.vice.com/en/article/how-to-get-hot-together-in-gta-6/",
+      "https://allthings.how/gta-6-how-to-hold-hands-as-jason-and-lucia/"
      ]
     }
    ]
@@ -2080,12 +2082,13 @@ window.GTA6.controls = {
      "action": "Change how the cap is worn / remove hat and glasses",
      "ps5": "L1 (hold) + R1",
      "xbox": "LB (hold) + RB",
-     "note": "Items tab, style option; changing accessories reportedly helps you avoid being recognized by the police (unverified).",
+     "note": "Items tab, style option. Changing your cap or glasses clears the physical-description clue, but not the outfit one: for that, change clothes.",
      "hidden": true,
-     "confidence": "low",
+     "confidence": "medium",
      "sources": [
       "https://www.keengamer.com/articles/guides/gta-6-all-hidden-controls-and-features-ps5-xbox/",
-      "https://beebom.com/gta-6-secret-controls/"
+      "https://beebom.com/gta-6-secret-controls/",
+      "https://gtaculture.com/guides/gta-6-wanted-system"
      ]
     }
    ]

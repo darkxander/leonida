@@ -78,14 +78,16 @@ window.GTA6.eastereggs = {
    "category": "creature-paranormal",
    "region": "Mount Kalaga National Park, near the Kelly/Lummox border",
    "howToFind": "Look for an abandoned campsite in the hills with a van whose doors are open; an abduction video is said to be on a phone nearby. No exact location has been published.",
-   "conditions": "At night, according to player reports.",
-   "reward": "\"Psychedelia\" livery (unverified).",
-   "status": "rumor",
+   "conditions": "No set time: reports mention night, but the videos where the van is found were shot in daylight.",
+   "reward": "\"Psychedelia\" livery, then for sale at Vice Vinyl (Vice-Dale).",
+   "status": "confirmed",
    "x": 36.58,
    "y": 19.42,
    "posConfidence": "low",
    "sources": [
-    "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
+    "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
+    "https://zero1.gg/features/7-cars-to-look-for-while-exploring-leonida",
+    "https://gta6info.com/wiki/Interdimensional_Youga"
    ],
    "_k": "Van Youga interdimensionnel"
   },
@@ -425,8 +427,8 @@ window.GTA6.eastereggs = {
    "category": "reference-gta",
    "region": "Belville, Leonard County",
    "howToFind": "Find the house that recreates the photo hidden in the Lil' Probe Inn in GTA San Andreas – The Definitive Edition, then enter the garage: an \"IT'S A SIMULATION\" board and notes from a conspiracy theorist convinced he's living in a video game.",
-   "conditions": "None. The extras mentioned by some guides (snake in a car trunk, meteorite under the bed) are unverified.",
-   "reward": "Notes to read; sellable meteorite (rumor).",
+   "conditions": "None. A meteorite lies under the bed in the garage, near the blue curtain; the snake in a car trunk mentioned by a single guide remains unverified.",
+   "reward": "Notes to read; a sellable meteorite fragment.",
    "status": "confirmed",
    "x": 62.4,
    "y": 36.01,
@@ -435,7 +437,8 @@ window.GTA6.eastereggs = {
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
     "https://www.redbull.com/us-en/gta-6-easter-eggs",
     "https://thegta6map.com/articles/gta-6-easter-eggs-secrets",
-    "https://www.dexerto.com/gta/gta-6-screenshot-hidden-in-san-andreas-back-in-2021-was-real-and-the-house-has-a-dark-secret-3429837/"
+    "https://www.dexerto.com/gta/gta-6-screenshot-hidden-in-san-andreas-back-in-2021-was-real-and-the-house-has-a-dark-secret-3429837/",
+    "https://www.gtaboom.com/gta-6-self-aware-npc-garage-location-5885"
    ],
    "_k": "Maison de Belville (photo de San Andreas 2021)"
   },
@@ -792,15 +795,17 @@ window.GTA6.eastereggs = {
    "category": "reference-gta",
    "region": "Levelheaded Machining warehouse, NW 17th St, Salton",
    "howToFind": "In the dark storage room at the back of the warehouse, lock on to the old Domestobot and flip it off: a compartment is said to open.",
-   "conditions": "As Jason, according to a single guide.",
-   "reward": "About $1,400 and a Crowex watch (unverified).",
-   "status": "rumor",
+   "conditions": "Guides mention no character requirement. Aim by holding L2, then R1.",
+   "reward": "A Crowex Submerge watch, plus drugs and marked bills to sell to a fence (about $3,000 in total).",
+   "status": "confirmed",
    "x": 62.51,
    "y": 55.25,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.middleeastgamer.com/gta-6-domestobot-location/"
+    "https://www.middleeastgamer.com/gta-6-domestobot-location/",
+    "https://gamerant.com/gta-6-domestobot-location-secret-loot/",
+    "https://www.gtaboom.com/how-to-find-domestobot-in-gta-6-and-open-his-secret-loot-da27"
    ]
   },
   {
@@ -1015,7 +1020,7 @@ window.GTA6.eastereggs = {
    "category": "reference-film-tv",
    "region": "Tallaloko dam canal, north of Millport, west side of the highway",
    "howToFind": "Go past the pumping station and down the stairs to the water: a green substance oozes from the wall, four baby turtles surround pizza boxes, and a rat lurks nearby.",
-   "conditions": "Turtles visible at night; the \"Intriguing Substance\" WAiNK scan is reported but unverified.",
+   "conditions": "At night to see the turtles; scanning the crack with WAiNK ticks off the \"Intriguing Substance\" curiosity.",
    "reward": "None.",
    "status": "confirmed",
    "x": 62.51,
@@ -1024,7 +1029,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
     "https://gtaculture.com/guides/gta-6-easter-eggs",
-    "https://www.middleeastgamer.com/gta-6-ninja-turtles-easter-egg/"
+    "https://www.middleeastgamer.com/gta-6-ninja-turtles-easter-egg/",
+    "https://www.dexerto.com/wikis/gta-6/easter-eggs/teenage-mutant-ninja-turtles/"
    ],
    "_k": "Égout des Tortues Ninja"
   },
@@ -1652,8 +1658,8 @@ window.GTA6.eastereggs = {
    "name": "Monument of Leonidan Supremacy (Manifest Canyon)",
    "category": "unsolved-mystery",
    "region": "Manifest Canyon, north of Port Gellhorn (Kelly County)",
-   "howToFind": "Approach the sculpture of four horses around a globe. The controller vibrates and beeps in a rhythm resembling Morse code; the plaque mentions the \"four pillars\" of Leonidan culture. Only established use: a WAiNK sculpture providing the last digit of the code 7304.",
-   "conditions": "Lightning is said to set the globe ablaze during a nighttime thunderstorm (unverified). Beeps and vibrations unexplained.",
+   "howToFind": "Approach the sculpture of four horses around a globe. The controller vibrates and beeps (the WAiNK scanner cue); the plaque mentions the \"four pillars\" of Leonidan culture. Only established use: a WAiNK sculpture providing the last digit of the code 7304.",
+   "conditions": "Lightning is said to set the globe ablaze during a nighttime thunderstorm (a single report, unverified). The beeps and vibrations are the WAiNK scanner cue, not Morse code.",
    "reward": "Clue for the code 7304.",
    "status": "disputed",
    "x": 25.53,
@@ -1661,7 +1667,8 @@ window.GTA6.eastereggs = {
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.redbull.com/us-en/gta-6-easter-eggs"
+    "https://www.redbull.com/us-en/gta-6-easter-eggs",
+    "https://gta6bugs.com/easter-eggs/monument-of-leonidan-supremacy"
    ]
   },
   {

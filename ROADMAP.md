@@ -1,52 +1,53 @@
 # Roadmap
 
-État au 30 novembre 2026. Déjà faits : onglet Trophées avec cases à cocher (sans PSN), version anglaise sous `/en/`, numéro de version en bas de page, bouton de retours par e-mail, export et import de l'avancement (pied de page), mentions légales et confidentialité, balises de référencement et de partage, plan du site, une vraie page par onglet dans chaque langue (22 pages, contenu pré-rendu), compteur de visites GoatCounter et connexion avec synchronisation de l'avancement (tous deux codés, à activer dans `js/config.js` une fois les comptes créés), bouton de dons (Tipeee sur le site français : fr.tipeee.com/leonidaguide ; Ko-fi sur le site anglais : ko-fi.com/leonidaguide). Le site est statique (GitHub Pages) : pas de serveur, pas de base de données. Deux des quatre points ci-dessous demandent d'en ajouter un.
+État au 1er décembre 2026 (version 1.9.2). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
 
-## 1. Onglet Trophées
+## Déjà fait
 
-**Sans compte PSN (faisable tout de suite, site statique)**
-- Liste des trophées (55 annoncés par les guides) : nom, rareté, condition, astuce, lien vers le chapitre ou le lieu sur la carte.
-- Cases à cocher mémorisées dans le navigateur, comme pour les réglages et les chapitres.
-- Signalement des trophées manquables.
+- Onglet Trophées avec cases à cocher (sans PSN).
+- Version anglaise sous `/en/`, une vraie page par onglet dans chaque langue (22 pages, contenu pré-rendu).
+- Numéro de version en bas de page, monté à chaque mise en ligne (historique dans le README).
+- Export et import de l'avancement, bandeau qui rappelle de sauvegarder.
+- Comptes et synchronisation de l'avancement (Supabase, connexion par lien e-mail, suppression du compte).
+- Mentions légales et confidentialité, balises de référencement et de partage, plan du site, page 404.
+- Compteur de visites GoatCounter, sans cookies.
+- Bouton de retours par e-mail.
+- Dons : Tipeee sur le site français, Ko-fi sur le site anglais.
+- Affichage adapté au téléphone.
+- Illustrations des véhicules et des armes : silhouettes, et photos officielles de Rockstar pour 7 des 80 « À retenir ».
 
-**Avec le profil PSN (demande un serveur)**
-- Sony ne fournit pas d'API publique pour les trophées. Les solutions existantes passent par des bibliothèques non officielles, qui exigent un jeton lié à un compte PSN, gardé côté serveur.
-- Le joueur doit avoir un profil public ; on ne lui demande que son identifiant en ligne, jamais son mot de passe.
-- Risques : l'accès peut casser à tout moment, et il n'est pas couvert par les conditions d'utilisation de Sony.
-- Équivalent Xbox à prévoir (succès), via un service tiers.
-- Dépend du point 3 (serveur).
+## À faire
 
-## 2. Enregistrer son avancement avec un compte
+### 1. Relire le contenu « non vérifié »
+Première relecture faite le 1er décembre (version 1.9.2) : 31 points revus, dont une vingtaine confirmés ou corrigés (astuce 60 i/s sur Xbox corrigée par le patch, « Lucia vous quitte » démentie, vitesses venues de GTA Online…). Restent ouverts, faute de source sérieuse : Ring the Bell! après Swamped, la boîte de cigares, Pipework, le serpent de Belville, la foudre sur le Monument, la taille de la carte, le Dolby Vision sur Xbox, la vitesse des bateaux, la tenue complète avec L2 et la réouverture des magasins. À refaire après chaque patch du jeu.
 
-Aujourd'hui, l'avancement est stocké dans le navigateur : il ne suit pas l'utilisateur d'un appareil à l'autre.
+### 2. Vérifier la politique de Rockstar et Take-Two sur les dons
+Les boutons de dons sont déjà en ligne. Leur politique sur les contenus de fans tolère en général l'usage non commercial ; recevoir de l'argent peut sortir de ce cadre. À vérifier dans leur politique en vigueur, et formuler les dons comme une participation aux frais, sans contrepartie. En France, des dons réguliers sont un revenu à déclarer.
 
-- **Étape légère, sans serveur** : exporter et importer son avancement (fichier ou code à copier).
-- **Étape complète** : connexion et synchronisation, avec un service d'authentification et de base de données hébergé (Supabase ou Firebase, par exemple). Connexion par lien envoyé par e-mail ou par compte Google ou Discord, pour ne stocker aucun mot de passe.
-- Obligations qui viennent avec les comptes : politique de confidentialité, suppression du compte et des données sur demande (RGPD), mentions légales.
+### 3. Compléter les photos des « À retenir »
+73 véhicules et armes « À retenir » n'ont qu'une silhouette. Seules des images officielles de Rockstar ou des captures faites soi-même dans le jeu peuvent être utilisées, jamais celles d'autres sites de fans.
 
-## 3. Ouvrir au public
+### 4. Nom de domaine
+Remplacer `darkxander.github.io/leonida` par un domaine à soi (environ 10 € par an), à acheter par le propriétaire du site, puis mettre à jour GitHub Pages, GoatCounter, Supabase et la Search Console.
 
-Le site est déjà accessible à toute personne qui a l'adresse. Reste à faire pour une vraie ouverture :
-- Nom de domaine et page de mentions légales (éditeur, hébergeur, contact).
-- Référencement : description, image de partage, plan du site.
-- Mesure d'audience respectueuse de la vie privée, sans bandeau de cookies si possible.
-- Moyen de signaler une erreur (formulaire ou lien vers les tickets GitHub), puisque le contenu vient de guides de fans.
-- Relecture du contenu marqué « non vérifié » et mise à jour après chaque patch du jeu.
-- Décider si le dépôt GitHub devient public lui aussi.
+### 5. Dépôt GitHub public ou privé
+À décider. Public : transparence et corrections proposées par les lecteurs. Privé : rien ne change.
 
-## 4. Dons
+### 6. Liaison PSN et Xbox (déconseillée pour l'instant)
+Sony ne fournit pas d'API publique pour les trophées. Il faudrait un serveur et une bibliothèque non officielle, liée à un jeton de compte PSN, qui peut casser à tout moment et sort des conditions d'utilisation de Sony. Même chose côté Xbox via un service tiers. Les cases à cocher suffisent.
 
-- Le plus simple : un bouton vers une page de dons externe (Ko-fi, Buy Me a Coffee, Liberapay ou PayPal). Aucun paiement ne transite par le site.
-- **Point à trancher avant** : le site repose sur une marque et un univers qui appartiennent à Rockstar Games et Take-Two. Leur politique sur les contenus de fans tolère en général l'usage non commercial ; recevoir de l'argent peut sortir de ce cadre. À vérifier dans leur politique en vigueur avant d'activer les dons.
-- Formuler les dons comme une participation aux frais d'hébergement, sans contrepartie ni contenu réservé.
-- L'atlas de la carte (gtadb.org, CC BY 4.0) autorise l'usage commercial avec crédit : pas de blocage de ce côté.
-- En France, des dons réguliers sont un revenu à déclarer.
+## À faire par le propriétaire du site
+
+- Ajouter l'IBAN sur Tipeee.
+- Passer la devise de Ko-fi en euros.
+- Tester la suppression d'un compte.
+- Publier dans les groupes Facebook (principale source de visiteurs).
+- Revoir le plan du site dans la Search Console.
 
 ## Ordre conseillé
 
-1. Onglet Trophées avec cases à cocher (sans PSN).
-2. Export et import de l'avancement.
-3. Ouverture au public (domaine, mentions légales, signalement d'erreurs).
-4. Comptes et synchronisation.
-5. Liaison PSN et Xbox.
-6. Dons, une fois la question des droits tranchée.
+1. Relecture du contenu « non vérifié ».
+2. Politique de Rockstar sur les dons.
+3. Photos des « À retenir », au fil des captures.
+4. Nom de domaine et dépôt public, quand le site aura trouvé son public.
+5. PSN et Xbox seulement si une API officielle apparaît.

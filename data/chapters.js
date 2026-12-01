@@ -102,12 +102,13 @@ window.GTA6.chapters = {
     },
     {
      "text": "Faire Ring the Bell! avant de retrouver Brian pour Swamped.",
-     "why": "Game Rant dit qu'elle se ferme au début de Swamped ; des joueurs disent qu'elle reste lançable après (non vérifié). Par sécurité, la faire avant.",
+     "why": "Game Rant et d'autres guides la disent perdue dès qu'on retrouve Brian à la marina pour Swamped ; des joueurs disent recevoir un nouveau SMS de Cal après (non vérifié). Par sécurité, la faire avant.",
      "confidence": "medium",
      "sources": [
       "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
       "https://game-checklists.com/gta6/guides/missables",
-      "https://timesaver.gg/blog/gta-6-missions"
+      "https://timesaver.gg/blog/gta-6-missions",
+      "https://leonidahub.org/en/news/don-t-miss-ring-the-bell-in-gta-6-cal-the-rusty-anchor-and-when-you-lose-it-in-chapter-1"
      ]
     },
     {
@@ -138,13 +139,15 @@ window.GTA6.chapters = {
      ]
     },
     {
-     "text": "Ramasser les magazines de la maison de Jason (Lethal By Design, Body Copy), la boîte de cigares Macizo en sortant de chez Mandy (Pipework) et l'argent de la caravane du camp Kingfisher (Gone Fishing).",
-     "why": "Objets signalés comme uniquement disponibles au chapitre 1. Signalements de joueurs en partie non vérifiés ; les magazines existeraient aussi ailleurs.",
-     "confidence": "low",
+     "text": "Ramasser le livre Lethal by Design et le magazine Body Copy dans la maison de Jason, la boîte de cigares Macizo en sortant de chez Mandy (Pipework) et l'argent de la caravane du camp Kingfisher (Gone Fishing).",
+     "why": "L'argent de la caravane est perdu une fois le camp quitté en hydravion. Pour la boîte de cigares, un seul guide dit qu'elle ne revient pas (non vérifié) ; selon Game Rant, livres et magazines changent de place après le point de non-retour.",
+     "confidence": "medium",
      "sources": [
       "https://game-checklists.com/gta6/guides/missables",
-      "https://readdork.com/gaming/gta-6-walkthrough"
-     ]
+      "https://readdork.com/gaming/gta-6-walkthrough",
+      "https://rarethief.com/all-gta-vi-magazines-books-comics-locations/"
+     ],
+     "_k": "Ramasser les magazines de la maison de Jason (Lethal By Design, Body Copy), la boîte de cigares Macizo en sortant de chez Mandy (Pipework) et l'argent de la caravane du camp Kingfisher (Gone Fishing)."
     },
     {
      "text": "Meilleures sources d'argent du moment : nettoyer les repaires (cabanes Kingfisher au nord-ouest de Key Lento, environ 1 000-2 000 $ par site), revendre la drogue à Brian/Donnie, plongées de Kenton (environ 1 400 $ la première épave). Ne pas farmer au-delà du nécessaire.",
@@ -198,10 +201,11 @@ window.GTA6.chapters = {
     },
     {
      "text": "Ne pas laisser traîner Pipework (loyer de Mandy) ni les tâches à sablier.",
-     "why": "Signalement non vérifié : le job peut disparaître si on attend trop après la demande de Brian ; les marqueurs à sablier expirent.",
-     "confidence": "low",
+     "why": "Pipework est une mission principale (elle mène à Hey Arnold!) ; l'idée qu'elle disparaisse si on attend repose sur un seul signalement (non vérifié). Les tâches à sablier, elles, expirent bien.",
+     "confidence": "medium",
      "sources": [
-      "https://game-checklists.com/gta6/guides/missables"
+      "https://game-checklists.com/gta6/guides/missables",
+      "https://outputlag.com/guides/gta-6-pipework-mission/"
      ]
     },
     {
@@ -232,7 +236,7 @@ window.GTA6.chapters = {
     },
     {
      "text": "Hey Arnold! : tuer ou épargner Arnold (attendre = épargner).",
-     "consequence": "Agit surtout sur le profil criminel de Jason (les guides divergent sur l'étiquette exacte). Épargner rapporterait 10 000 $ bien plus tard, au chapitre 4 (signalé, non vérifié)."
+     "consequence": "Agit surtout sur le profil criminel de Jason (Restrained si on l'épargne, Hardened si on le tue, selon les guides). L'épargner rapporte 10 000 $ de Brian bien plus tard, au chapitre 4."
     },
     {
      "text": "Island Dreams : sauver ou non Dobbs.",
@@ -343,13 +347,16 @@ window.GTA6.chapters = {
      ]
     },
     {
-     "text": "Pendant Slam Dunk, récupérer l'argent supplémentaire de Dr. Bill sur la piste d'atterrissage ; après Manhunt, prendre le fusil Island Poacher FF-50 sur le corps ; pendant Hit Kingpin Bowling, prendre les 3 objets du coffre.",
-     "why": "Butin de mission. Signalements non vérifiés pour Dr. Bill ; le coffre du bowling peut être rouvert plus tard.",
-     "confidence": "low",
+     "text": "Pendant Slam Dunk, récupérer l'argent supplémentaire de Dr. Bill sur la piste d'atterrissage ; après Manhunt, prendre le fusil Island Poacher FF-50 sur le corps ; pendant Hit Kingpin Bowling, prendre les 3 objets de valeur (montre, fusil, coffre).",
+     "why": "Butin de mission : environ 1 000 $ sur le corps de Dr. Bill, à prendre avant de quitter la piste. Le bowling peut être braqué de nouveau au chapitre 3 après un délai.",
+     "confidence": "high",
      "sources": [
       "https://game-checklists.com/gta6/guides/missables",
-      "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/"
-     ]
+      "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/",
+      "https://leonidata.com/blog/story-missions/gta-6-slam-dunk-walkthrough/",
+      "https://gta6bugs.com/missions/hit-kingpin-bowling"
+     ],
+     "_k": "Pendant Slam Dunk, récupérer l'argent supplémentaire de Dr. Bill sur la piste d'atterrissage ; après Manhunt, prendre le fusil Island Poacher FF-50 sur le corps ; pendant Hit Kingpin Bowling, prendre les 3 objets du coffre."
     },
     {
      "text": "Terminer l'enquête Missing Persons, les missions de Kyle (McKittrick Farm) et récupérer les véhicules en fourrière avant de partir.",
@@ -363,12 +370,13 @@ window.GTA6.chapters = {
     },
     {
      "text": "Jouer Thrillbillies et acheter les tenues du Mud Club pendant le chapitre.",
-     "why": "Signalement non vérifié que la première mission et certains vendeurs ne reviennent pas ; les jobs de Billy continuent de toute façon au chapitre 3.",
-     "confidence": "low",
+     "why": "Pas manquable selon plusieurs guides : les missions de Billy, Thrillbillies comprise, restent jouables au chapitre 3, même si le marqueur du Mud Club peut disparaître un temps au début du chapitre.",
+     "confidence": "medium",
      "sources": [
       "https://game-checklists.com/gta6/guides/missables",
       "https://space4games.com/en/games-en/gta-6-all-missions-chapters-story-progress/",
-      "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/"
+      "https://www.keengamer.com/articles/guides/gta-6-chapter-2-guide-all-missables-and-things-to-do-before-checking-out/",
+      "https://gta6bugs.com/missions/thrillbillies"
      ]
     },
     {
@@ -817,11 +825,13 @@ window.GTA6.chapters = {
     },
     {
      "text": "Garder de l'argent sur BuckMe pour Pay Abe's Fee.",
-     "why": "Les honoraires se paient via BuckMe ; le montant n'est pas confirmé (un guide avance 75 000 $, non vérifié).",
-     "confidence": "medium",
+     "why": "Les honoraires (75 000 $) se paient depuis le compte courant BuckMe : ni l'épargne ni le liquide ne comptent. Un second paiement de 150 000 $ suit au chapitre 5.",
+     "confidence": "high",
      "sources": [
       "https://readdork.com/gaming/gta-6-walkthrough",
-      "https://retrobroker.com/en-US/us/blog/gta-6-chapter-4-point-no-return"
+      "https://retrobroker.com/en-US/us/blog/gta-6-chapter-4-point-no-return",
+      "https://gta6bugs.com/missions/pay-abes-fee",
+      "https://gta6bugs.com/missions/pay-abes-fee-chapter-5"
      ]
     },
     {
@@ -910,11 +920,13 @@ window.GTA6.chapters = {
     },
     {
      "text": "Ne pas laisser l'épargne Family Savings de côté en pensant la remplir au chapitre 5.",
-     "why": "Le début du chapitre 5 serait sans monde libre (cinq missions, indice de recherche fixe) et un guide signale un gel temporaire du compte BuckMe pendant cette phase (sources contradictoires, non vérifié).",
-     "confidence": "low",
+     "why": "Le début du chapitre 5 se joue sans monde libre (cinq missions jusqu'à Operation Savage Glory) et les deux comptes BuckMe, épargne comprise, restent gelés de Starting From Zero jusqu'à la fin de cette mission.",
+     "confidence": "high",
      "sources": [
       "https://retrobroker.com/en-US/us/blog/gta-6-chapter-4-point-no-return",
-      "https://gamerant.com/gta-6-all-endings-requirements/"
+      "https://gamerant.com/gta-6-all-endings-requirements/",
+      "https://gamerant.com/gta-6-chapter-5-locked-missions-free-roam/",
+      "https://rarethief.com/do-you-lose-your-money-after-chapter-4-in-gta-vi/"
      ]
     },
     {
@@ -953,7 +965,7 @@ window.GTA6.chapters = {
      "consequence": "Game-checklists signale un choix final sans possibilité de rejouer : sauvegarder avant (détail non confirmé par les autres sources)."
     }
    ],
-   "pointOfNoReturn": "Sunset, déclenchée en prenant la note/l'enveloppe à la réception du Y Hotel après l'appel de Valentina. Elle enchaîne sur Starting From Zero puis sur le début du chapitre 5, soit six à sept missions sans monde libre. Sources en désaccord sur l'argent : aucune perte confirmée, un guide parle d'un gel temporaire du compte."
+   "pointOfNoReturn": "Sunset, déclenchée en prenant la note/l'enveloppe à la réception du Y Hotel après l'appel de Valentina. Elle enchaîne sur Starting From Zero puis sur le début du chapitre 5, soit six missions sans monde libre. L'argent n'est pas perdu, mais les comptes BuckMe restent gelés jusqu'à la fin d'Operation Savage Glory."
   },
   {
    "number": 5,

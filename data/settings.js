@@ -85,7 +85,7 @@ window.GTA6.settings = {
           "path": "Xbox : Paramètres > Général > Options TV et affichage > Modes vidéo",
           "recommended": "Non vérifié : rester en HDR10 par défaut, comparer si le TV est compatible",
           "default": null,
-          "why": "Les sources se contredisent : PowerUpGaming et zero1 disent de l'activer ou de le tester, un autre guide affirme (à tort pour la console en général) que la Xbox n'a pas de sortie Dolby Vision. Aucune mesure fiable pour GTA 6 ; à couper si vous capturez ou diffusez.",
+          "why": "La Xbox sait convertir tout jeu HDR en Dolby Vision (réglage de la console), mais rien ne prouve une intégration native par Rockstar, et aucune mesure fiable ne le compare au HDR10. À couper si vous capturez ou diffusez.",
           "platform": "Xbox",
           "confidence": "low",
           "sources": [
@@ -222,7 +222,7 @@ window.GTA6.settings = {
           "path": "Pause > Settings > Display > HDR Calibration",
           "recommended": "Lumières éteintes, partir de 0 et monter jusqu'à ce que le damier soit tout juste visible (souvent ~20 sur OLED)",
           "default": "50",
-          "why": "Méthode HDTVTest. Le curseur n'agit vraiment qu'en dessous de 50 ; 50 convient à une pièce éclairée ou à un LCD. Attention : la scène du prologue aurait un niveau de noir différent du reste du jeu (remarque de forum, non vérifiée).",
+          "why": "Méthode HDTVTest. Le curseur n'agit vraiment qu'en dessous de 50 ; 50 convient à une pièce éclairée ou à un LCD. Faites le réglage final sur une scène sombre en jeu.",
           "platform": "all",
           "confidence": "medium",
           "sources": [
@@ -851,7 +851,7 @@ window.GTA6.settings = {
           "path": "Pause > Settings > Controller > Aim & Look Sensitivity",
           "recommended": "Look 6-7, Aim 4-7 ; monter l'accélération plutôt que la sensibilité si la caméra démarre lentement",
           "default": "7",
-          "why": "Désaccord : Dexerto baisse (6 / 4), Insider Gaming et gtasix.fr augmentent, et un post viral sur X règle sur 14 en affirmant que 14 revient à désactiver l'accélération (non vérifié).",
+          "why": "Désaccord : Dexerto baisse (6 / 4), Insider Gaming et gtasix.fr augmentent. Un post viral sur X affirme que 14 désactive l'accélération : c'est faux, 14 est la valeur maximale (échelle de 0 à 14).",
           "platform": "all",
           "confidence": "low",
           "sources": [
@@ -1496,7 +1496,7 @@ window.GTA6.settings = {
     {
       "id": "accessibilite",
       "title": "Accessibilité et options de jeu",
-      "intro": "Il n'y a pas d'onglet Accessibility : les options sont dans le groupe Accessibility de l'onglet Gameplay et dispersées dans UI, Display, Camera et Audio. Aucune source consultée ne décrit d'option de sauvegarde automatique réglable : point non vérifié.",
+      "intro": "Il n'y a pas d'onglet Accessibility : les options sont dans le groupe Accessibility de l'onglet Gameplay et dispersées dans UI, Display, Camera et Audio. Aucune option ne règle la sauvegarde automatique : elle se fait seule, sur un emplacement unique qui est écrasé, surtout en fin de mission.",
       "settings": [
         {
           "name": "Tap Assist",

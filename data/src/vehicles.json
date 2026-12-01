@@ -144,7 +144,7 @@
    "customizable": true,
    "storable": true,
    "highlight": "Modèle de base le plus rapide",
-   "note": "Meilleure note de vitesse des modèles de base (WAiNK 8,7/10, accélération 8,6). Immatriculation la plus chère du jeu (100 000 $). Aucune vitesse en km/h mesurée de façon fiable ; un tracker évoque environ 199 km/h une fois améliorée (non vérifié).",
+   "note": "Meilleure note de vitesse des modèles de base (WAiNK 8,7/10, accélération 8,6). Immatriculation la plus chère du jeu (100 000 $). Aucune vitesse en km/h mesurée de façon fiable ; les « 199 km/h » qui circulent sont le chiffre de GTA Online, pas de GTA 6.",
    "confidence": "medium",
    "sources": [
     "https://gta6.evergamer.com/vehicles",
@@ -3306,7 +3306,7 @@
    "customizable": true,
    "storable": true,
    "highlight": null,
-   "note": "Vitesse 6,7, accélération 7,7. Les 290 à 310 km/h cités par des sites sont non vérifiés. Variante Smokescreen Carbon RS (7,0).",
+   "note": "Vitesse 6,7, accélération 7,7. Aucune vitesse mesurée en jeu : les 290 à 310 km/h cités par des sites sont ceux de la vraie Ducati. Variante Smokescreen Carbon RS (7,0).",
    "confidence": "medium",
    "sources": [
     "https://www.gtabase.com/articles/gta-6/gta-6-fastest-motorcycles-ranked-list-by-top-speed",
@@ -3685,7 +3685,7 @@
    "customizable": false,
    "storable": false,
    "highlight": "Bateau le plus rapide (contesté)",
-   "note": "Le plus rapide d'après les tests de GameSpot ; environ 120 km/h selon une estimation non vérifiée.",
+   "note": "Le plus rapide d'après les tests de GameSpot (d'autres classements citent le Blade 500) ; aucune vitesse en km/h fiable.",
    "confidence": "medium",
    "sources": [
     "https://www.gamespot.com/articles/fastest-land-air-and-sea-vehicles-in-gta-6-and-how-to-get-them/",
@@ -3915,7 +3915,7 @@
    "customizable": false,
    "storable": false,
    "highlight": "Meilleur jet-ski",
-   "note": "Petit engin le plus rapide (environ 110 km/h selon une estimation non vérifiée).",
+   "note": "Jet-ski le plus rapide selon plusieurs guides ; les « environ 110 km/h » cités semblent venir de GTA Online (non vérifié).",
    "confidence": "medium",
    "sources": [
     "https://gameta.gg/gta6/guides/fastest-planes-and-boats/",
