@@ -171,6 +171,8 @@ function render(page, known) {
     }
   }
   // carte : le texte seulement
+  // illustrations des véhicules et des armes : décoratives, redessinées au chargement
+  out = out.replace(/<div class="art"[^>]*><svg[\s\S]*?<\/svg><\/div>/g, '');
   out = out.replace(/<svg id="map"[\s\S]*?<\/svg>/, '').replace(/<div class="map-ctl">[\s\S]*?<\/div>/, '');
   if (/<svg|<image/.test(out)) throw new Error('il reste un dessin dans le contenu');
   if (/<input[^>]*\schecked/.test(out) || /class="[^"]*\bdone\b/.test(out)) throw new Error('le contenu dépend du visiteur (case cochée)');

@@ -831,8 +831,10 @@
       return '<div class="card"><h3>' + esc(f.title) + '</h3><p class="why">' + esc(f.text) + '</p><div class="meta">' + srcLinks(f.sources) + '</div></div>';
     }).join('') + '</div></details>' : '';
   }
+  // silhouette dessinée selon le type (js/art.js), jamais une image du jeu
+  function art(kind, x) { return window.GTA6_ART ? window.GTA6_ART[kind](x) : ''; }
   function vehicleCard(v) {
-    return '<article class="card egg"><h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
+    return '<article class="card egg">' + art('vehicle', v) + '<h3>' + esc(v.name) + (v.brand ? ' <small class="why">' + esc(v.brand) + '</small>' : '') + '</h3><div class="meta" style="margin:0">' +
       (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
       row(t('Immatriculation'), money(v.price)) + row(t('Vitesse max'), num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row(t('Places'), v.seats) +
       row(t('Obtention'), v.howToGet) + row(t('Inspiré de'), v.inspiration) + row(t('Tuning'), yesNo(v.customizable)) + row(t('Garage'), yesNo(v.storable)) + '</dl>' +
@@ -845,7 +847,7 @@
     if (st.accuracy) parts.push(t('précision') + ' ' + st.accuracy);
     if (st.range) parts.push(t('portée') + ' ' + st.range);
     if (num(st.magazine)) parts.push(t('chargeur') + ' ' + st.magazine);
-    return '<article class="card egg"><h3>' + esc(w.name) + '</h3><div class="meta" style="margin:0">' +
+    return '<article class="card egg">' + art('weapon', w) + '<h3>' + esc(w.name) + '</h3><div class="meta" style="margin:0">' +
       (w.highlight ? '<span class="badge b-ok">★ ' + esc(w.highlight) + '</span>' : '') + (w.unique ? '<span class="badge b-info">' + t('Unique') + '</span>' : '') +
       '<span class="badge b-mut">' + esc(cap(w.category)) + '</span>' + confBadge(w.confidence === 'high' ? null : w.confidence) + '</div><dl>' +
       row(t('Prix'), money(w.price)) + row(t('Où acheter'), w.whereToBuy) + row(t('Déblocage'), w.unlock) + row(t('Gratuit'), w.freeLocation) + row(t('Munitions'), w.ammo) +

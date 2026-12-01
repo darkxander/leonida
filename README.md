@@ -42,6 +42,7 @@ Tous les fichiers générés sont à publier avec le reste (GitHub Pages sert le
 
 - **Sous-pages** : elles sont dans la partie de l'adresse après `#`, sans barre oblique : `/reglages/#conduite`, `/chapitres/#3`, `/carte/#p0`, `/arsenal/#armes`, `/en/garage/#weapons`.
 - **Anciennes adresses** : les liens de la forme `/#/reglages/conduite` ou `/en/#/garage/weapons` continuent de fonctionner, ils sont remplacés par la nouvelle adresse à l'ouverture. Les noms français et anglais sont acceptés sur les deux sites.
+- **Illustrations des véhicules et des armes** : `js/art.js` dessine une silhouette par type (berline, moto, bateau, pistolet, fusil à pompe…), choisie d'après la classe ou la catégorie, et parfois le nom (char, camion, bus, couteau). Ce sont des dessins du site, pas des images du jeu : les captures et visuels officiels appartiennent à Rockstar Games. Le pré-rendu les retire, la page les redessine au chargement.
 - **Changement d'onglet** : une fois une page ouverte, passer d'un onglet à l'autre ne recharge pas la page (`js/app.js` change l'adresse et redessine le contenu). Le passage FR | EN, lui, charge la page de l'autre langue.
 
 ### Comment les pages sont générées

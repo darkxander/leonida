@@ -353,3 +353,17 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
 .savebar .btn { padding: 7px 14px; font-size: .88rem; }
 .savebar.ok { border-color: rgba(74, 222, 128, .45); background: rgba(74, 222, 128, .08); }
 .savebar.ok > span:first-child { color: var(--green); font-weight: 800; }
+
+/* Illustrations des véhicules et des armes (silhouettes dessinées, js/art.js) */
+.art { margin: -16px -18px 12px; height: 92px; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 140% at 50% 110%, color-mix(in srgb, var(--tint) 28%, transparent), transparent 70%), linear-gradient(180deg, #15122b, #1c1836);
+  border-bottom: 1px solid var(--line); color: var(--tint); overflow: hidden; }
+.art svg { width: 70%; max-width: 240px; height: 80%; fill: currentColor; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--tint) 40%, transparent)); }
+.art .g { fill: #15122b; opacity: .75; }
+.art .h { fill: #15122b; }
+.art .s, .art .s path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .o { fill: none; stroke: currentColor; stroke-width: 3; }
+.art .w { fill: none; stroke: currentColor; stroke-width: 2; opacity: .5; }
+.art .b { fill: #e6ecf5; }
+.art .l1 { fill: #ff6b6b; } .art .l2 { fill: #5aa9ff; }
+@media (max-width: 700px) { .art { margin: -13px -14px 10px; height: 78px; } }
