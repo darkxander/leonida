@@ -1096,7 +1096,7 @@
    "name": "« We Came Together » (parodie de The Last of Us)",
    "category": "reference-film-tv",
    "region": "Boutique Game Horde, Port Gellhorn",
-   "howToFind": "Inspecter les rayons : une boîte JoySystem « We Came Together – remasters des remakes I, II & III ».",
+   "howToFind": "Inspecter les rayons : une boîte JoySystem « We Came Together – remasters des remakes I, II & III ». Les rayons parodient aussi Dark Souls 2 (« Glory Souls 2 ») et Death Stranding (« Desolate Rim »).",
    "conditions": "Aucune.",
    "reward": "Aucune.",
    "status": "confirmed",
@@ -1105,7 +1105,8 @@
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.thegamer.com/gta-6-we-came-together-the-last-of-us-easter-egg/"
+    "https://www.thegamer.com/gta-6-we-came-together-the-last-of-us-easter-egg/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
    ]
   },
   {
@@ -1317,16 +1318,18 @@
    "name": "Complexe survivaliste de Freddie Gibbs",
    "category": "secret-reward",
    "region": "Rive nord du lac Leonida",
-   "howToFind": "S'introduire deux fois dans la base clôturée (château d'eau, puis caravane soulevée au bulldozer) et choisir de rester pendant l'ouragan.",
-   "conditions": "Choix final : partir avec l'argent ou affronter l'ouragan.",
-   "reward": "Benefactor Dubsta.",
+   "howToFind": "S'introduire deux fois dans la base clôturée (château d'eau, puis caravane soulevée au bulldozer), puis faire le choix final pendant l'ouragan.",
+   "conditions": "Choix final : partir (on voit l'ouragan tout de suite) ou rester (plusieurs jours d'attente dans le bunker). Les deux terminent la mission, qui compte pour Strangers & Freaks.",
+   "reward": "Ouragans débloqués pour de bon en monde libre (pluie forte, vent, débris, routes inondées). En partant : un peu plus de 6 000 $ et le Benefactor Dubsta de Freddie (revendable 13 000 $ ou à immatriculer).",
    "status": "confirmed",
    "x": 58.0,
    "y": 26.08,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.videogameschronicle.com/guide/gta-6-find-break-in-freddie-doomsday-compound-grand-theft-auto/"
+    "https://www.videogameschronicle.com/guide/gta-6-find-break-in-freddie-doomsday-compound-grand-theft-auto/",
+    "https://www.keengamer.com/articles/guides/gta-6-hurricane-weather-guide-freddies-questline-walkthrough/",
+    "https://www.thegamer.com/grand-theft-auto-6-hurricane-weather-storm-unlock-freddie-gta-guide/"
    ]
   },
   {
@@ -1764,6 +1767,54 @@
    "posConfidence": "low",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
+   ]
+  },
+  {
+   "name": "Le verre violet de Big House Storage (farce « Scared Shit »)",
+   "category": "funny-detail",
+   "region": "Big House Storage Inc., Crosstown (près du Marbelle)",
+   "howToFind": "Prendre l'ascenseur vers les box : le seul box qui s'ouvre porte un autocollant rouge « Scared Shit ». Boire le verre violet posé à l'intérieur : on se réveille en chute libre, avec un parachute.",
+   "conditions": "Seul : le box reste fermé si le partenaire est là. Probablement à partir du chapitre 3.",
+   "reward": "Tenue Scared Shit Coveralls, que l'atterrissage soit réussi ou non.",
+   "status": "confirmed",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://gamerant.com/gta-6-should-you-drink-cup-big-house-storage-scared-shit-coveralls-outfit/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
+   ]
+  },
+  {
+   "name": "Baskets « Strife » de la marque Eris (clin d'œil à Final Fantasy VII)",
+   "category": "reference-film-tv",
+   "region": "Pub Snapmatic aléatoire ; boutique Eris, Vice City",
+   "howToFind": "Une publicité Snapmatic aléatoire (vue dès le chapitre 1) vante la basket « Strife » de la marque Eris ; le compte rappelle Aeris et le seul commentaire vient de « zackattack ». La boutique Eris vend aussi des baskets au logo JoySystem, la parodie de PlayStation.",
+   "conditions": "Pub aléatoire. Clin d'œil supposé par les joueurs, non confirmé par Rockstar.",
+   "reward": "Aucune.",
+   "status": "disputed",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://www.thegamer.com/gta-6-eris-strife-final-fantasy-7-sneakers/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
+   ]
+  },
+  {
+   "name": "L'OVNI et les trois tireurs de Washington Beach",
+   "category": "creature-paranormal",
+   "region": "Toit du parking au nord-ouest de Washington Beach, Vice City",
+   "howToFind": "La nuit, depuis le toit du parking, attendre qu'un homme en cabriolet bleu soit abattu depuis l'immeuble aux lumières rouges : un OVNI apparaît au-dessus du tireur. Trois fusils de précision uniques sont ensuite à récupérer sur les toits voisins : Internal Affairs FF-SR, IAA SMS-01 et FIB SM-69.",
+   "conditions": "De nuit ; les guides ne s'accordent pas sur l'horaire (entre 21 h et 3 h, ou après minuit) ni sur l'emplacement exact de chaque fusil.",
+   "reward": "Fusils Internal Affairs FF-SR, IAA SMS-01 et FIB SM-69.",
+   "status": "rumor",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/",
+    "https://leonidahub.org/en/news/the-ufo-and-the-3-snipers-of-washington-beach-in-gta-6-where-it-starts-and-where-the-rifles-are"
    ]
   }
  ]

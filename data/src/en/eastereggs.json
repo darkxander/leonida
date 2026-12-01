@@ -1157,7 +1157,7 @@
    "name": "\"We Came Together\" (The Last of Us parody)",
    "category": "reference-film-tv",
    "region": "Game Horde store, Port Gellhorn",
-   "howToFind": "Inspect the shelves: a JoySystem box for \"We Came Together – remasters of the remakes I, II & III\".",
+   "howToFind": "Inspect the shelves: a JoySystem box for \"We Came Together – remasters of the remakes I, II & III\". The shelves also parody Dark Souls 2 (\"Glory Souls 2\") and Death Stranding (\"Desolate Rim\").",
    "conditions": "None.",
    "reward": "None.",
    "status": "confirmed",
@@ -1166,7 +1166,8 @@
    "posConfidence": "high",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.thegamer.com/gta-6-we-came-together-the-last-of-us-easter-egg/"
+    "https://www.thegamer.com/gta-6-we-came-together-the-last-of-us-easter-egg/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
    ],
    "_k": "« We Came Together » (parodie de The Last of Us)"
   },
@@ -1392,16 +1393,18 @@
    "name": "Freddie Gibbs's survivalist compound",
    "category": "secret-reward",
    "region": "North shore of Lake Leonida",
-   "howToFind": "Break into the fenced base twice (water tower, then the trailer lifted with the bulldozer) and choose to stay during the hurricane.",
-   "conditions": "Final choice: leave with the money or face the hurricane.",
-   "reward": "Benefactor Dubsta.",
+   "howToFind": "Break into the fenced compound twice (water tower, then the trailer lifted with a bulldozer), then make the final choice during the hurricane.",
+   "conditions": "Final choice: leave (you see the hurricane right away) or stay (several days of waiting in the bunker). Both complete the mission, which counts toward Strangers & Freaks.",
+   "reward": "Hurricanes permanently unlocked in free roam (heavy rain, wind, debris, flooded roads). If you leave: just over $6,000 and Freddie's Benefactor Dubsta (sells for $13,000 or can be registered).",
    "status": "confirmed",
    "x": 58.0,
    "y": 26.08,
    "posConfidence": "medium",
    "sources": [
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
-    "https://www.videogameschronicle.com/guide/gta-6-find-break-in-freddie-doomsday-compound-grand-theft-auto/"
+    "https://www.videogameschronicle.com/guide/gta-6-find-break-in-freddie-doomsday-compound-grand-theft-auto/",
+    "https://www.keengamer.com/articles/guides/gta-6-hurricane-weather-guide-freddies-questline-walkthrough/",
+    "https://www.thegamer.com/grand-theft-auto-6-hurricane-weather-storm-unlock-freddie-gta-guide/"
    ],
    "_k": "Complexe survivaliste de Freddie Gibbs"
   },
@@ -1867,6 +1870,57 @@
     "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"
    ],
    "_k": "Baleine échouée explosive"
+  },
+  {
+   "name": "The purple drink at Big House Storage (\"Scared Shit\" prank)",
+   "category": "funny-detail",
+   "region": "Big House Storage Inc., Crosstown (near the Marbelle)",
+   "howToFind": "Take the elevator to the storage units: the only one that opens has a red \"Scared Shit\" sticker. Drink the purple cup inside: you wake up in free fall, with a parachute.",
+   "conditions": "Alone: the unit stays shut if your partner is with you. Probably from Chapter 3 on.",
+   "reward": "Scared Shit Coveralls outfit, whether or not you land safely.",
+   "status": "confirmed",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://gamerant.com/gta-6-should-you-drink-cup-big-house-storage-scared-shit-coveralls-outfit/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
+   ],
+   "_k": "Le verre violet de Big House Storage (farce « Scared Shit »)"
+  },
+  {
+   "name": "Eris \"Strife\" sneakers (a Final Fantasy VII nod)",
+   "category": "reference-film-tv",
+   "region": "Random Snapmatic ad; Eris store, Vice City",
+   "howToFind": "A random Snapmatic ad (seen from Chapter 1) promotes the Eris brand's \"Strife\" sneaker; the account recalls Aeris and the only comment comes from \"zackattack\". The Eris store also sells sneakers with the JoySystem logo, the PlayStation parody.",
+   "conditions": "Random ad. A nod assumed by players, not confirmed by Rockstar.",
+   "reward": "None.",
+   "status": "disputed",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://www.thegamer.com/gta-6-eris-strife-final-fantasy-7-sneakers/",
+    "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
+   ],
+   "_k": "Baskets « Strife » de la marque Eris (clin d'œil à Final Fantasy VII)"
+  },
+  {
+   "name": "The UFO and the three Washington Beach snipers",
+   "category": "creature-paranormal",
+   "region": "Roof of the parking garage northwest of Washington Beach, Vice City",
+   "howToFind": "At night, from the parking garage roof, wait for a man in a blue convertible to be shot from the building with red lights: a UFO appears above the shooter. Three unique sniper rifles can then be picked up on nearby rooftops: Internal Affairs FF-SR, IAA SMS-01 and FIB SM-69.",
+   "conditions": "At night; guides disagree on the time window (9 pm to 3 am, or after midnight) and on exactly where each rifle is.",
+   "reward": "Internal Affairs FF-SR, IAA SMS-01 and FIB SM-69 rifles.",
+   "status": "rumor",
+   "x": null,
+   "y": null,
+   "posConfidence": "low",
+   "sources": [
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/",
+    "https://leonidahub.org/en/news/the-ufo-and-the-3-snipers-of-washington-beach-in-gta-6-where-it-starts-and-where-the-rifles-are"
+   ],
+   "_k": "L'OVNI et les trois tireurs de Washington Beach"
   }
  ]
 }

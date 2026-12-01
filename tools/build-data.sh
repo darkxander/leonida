@@ -8,7 +8,7 @@
 cd "$(dirname "$0")/.." || exit 1
 # Adresse publique du site, avec le / final : à changer ici si le site passe sur son propre nom de domaine
 SITE_URL="https://darkxander.github.io/leonida/"
-NAMES="settings chapters map eastereggs tips controls vehicles weapons trophies"
+NAMES="settings chapters map eastereggs tips controls vehicles weapons trophies updates"
 mkdir -p data/en en
 
 # Écrit un fichier de données chargeable sans serveur : js_data SOURCE.json NOM SORTIE.js

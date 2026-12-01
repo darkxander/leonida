@@ -127,6 +127,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://darkxander.github.io/leonida/astuces/"/>
   </url>
   <url>
+    <loc>https://darkxander.github.io/leonida/mises-a-jour/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://darkxander.github.io/leonida/mises-a-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://darkxander.github.io/leonida/en/updates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://darkxander.github.io/leonida/mises-a-jour/"/>
+  </url>
+  <url>
+    <loc>https://darkxander.github.io/leonida/en/updates/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://darkxander.github.io/leonida/mises-a-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://darkxander.github.io/leonida/en/updates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://darkxander.github.io/leonida/mises-a-jour/"/>
+  </url>
+  <url>
     <loc>https://darkxander.github.io/leonida/sources/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://darkxander.github.io/leonida/sources/"/>

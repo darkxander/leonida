@@ -252,14 +252,15 @@ window.GTA6.tips = {
     },
     {
      "title": "Le glitch de duplication des sacs de butin (viral)",
-     "text": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger ferait doubler sa valeur à chaque cycle (un sac de 10 000 $ monterait à plusieurs centaines de milliers en une minute). Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch.",
+     "text": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmente sa valeur. Chaque reprise ajoute la valeur de départ (10 000, 20 000, 30 000 $…) et l'effet s'arrête après une douzaine de reprises : on vend alors le sac et on recommence. Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch.",
      "why": "Fonctionne encore selon la presse, mais sera probablement corrigé ; à faire sur une sauvegarde séparée si vous tentez, car cela vide l'économie du jeu de son intérêt.",
      "platform": "tiktok",
      "confidence": "verified",
      "sources": [
       "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
       "https://www.tiktok.com/@joeyrahmz/video/7709684305974398228",
-      "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html"
+      "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html",
+      "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/"
      ]
     },
     {
@@ -402,13 +403,15 @@ window.GTA6.tips = {
     },
     {
      "title": "Pas de pot-de-vin ni d'étoiles à ramasser",
-     "text": "Aucune source ne décrit de pot-de-vin, d'avocat ou d'objet à ramasser pour effacer les étoiles. Les seules solutions sont de rompre le contact visuel, d'effacer les signalements et de quitter la zone. Les guides se contredisent sur le niveau six étoiles (impossible à perdre pour l'un, perdable en se cachant pour l'autre).",
+     "text": "Aucune source ne décrit de pot-de-vin, d'avocat ou d'objet à ramasser pour effacer les étoiles : il faut rompre le contact visuel, effacer les signalements et quitter la zone. Même six étoiles peuvent se perdre : en restant un moment dans le bunker souterrain (site noir de l'IAA), elles finissent par disparaître. Le portail vers le Vice City de 2002 efface aussi la recherche au retour, mais il ne sert qu'une fois.",
      "why": "Les réflexes des anciens GTA ne s'appliquent plus ; méfiance envers les vidéos qui promettent un moyen instantané.",
      "platform": "press",
-     "confidence": "single",
+     "confidence": "verified",
      "sources": [
       "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
-      "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/"
+      "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/",
+      "https://www.thegamer.com/gta-6-six-star-wanted-level-escaped-player-method/",
+      "https://gamerant.com/gta-6-six-star-wanted-escape-how/"
      ]
     },
     {
@@ -1098,6 +1101,16 @@ window.GTA6.tips = {
      "sources": [
       "https://meowdb.com/gta6/glitches"
      ]
+    },
+    {
+     "title": "Trois réflexes de braqueur partagés par des joueurs",
+     "text": "Lancer un objet lourd (un pack de bières) assomme vigiles et vendeurs sans déclencher d'alarme ; tirer au pistolet silencieux dans les vitrines d'une bijouterie va plus vite que les casser à la crosse ; garer un camion devant une voiture de police l'empêche de vous suivre.",
+     "why": "Gagne de précieuses secondes pendant un braquage ; méthodes relevées dans des vidéos de joueurs.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://kotaku.com/grand-theft-auto-robbery-heist-strategies-clips-beer-can-cops-2001002134"
+     ]
     }
    ]
   },
@@ -1313,7 +1326,7 @@ window.GTA6.tips = {
     },
     {
      "title": "Le mode photo s'appelle Photo Studio",
-     "text": "Depuis le menu pause, choisissez Photo Studio ou appuyez sur Carré. Réglages : profondeur de champ, exposition, filtres, vignettage, isolation de couleur, jusqu'à cinq sources de lumière, et possibilité de masquer le personnage. Pas de changement d'heure ni de météo, pas de poses. Les images vont dans la galerie de la console.",
+     "text": "Depuis le menu pause, choisissez Photo Studio ou appuyez sur Carré. Réglages : profondeur de champ, exposition, filtres, vignettage, isolation de couleur, jusqu'à cinq sources de lumière, et possibilité de masquer le personnage. Pas de changement d'heure ni de météo, pas de poses. Les images vont dans la galerie de la console. Depuis le patch du 30 novembre, le zoom va beaucoup plus près.",
      "why": "Outil complet mais sans poses : celles-ci sont dans l'appareil photo du téléphone.",
      "platform": "press",
      "confidence": "verified",
@@ -1335,14 +1348,16 @@ window.GTA6.tips = {
     },
     {
      "title": "Vue à la première personne pour inspecter",
-     "text": "À pied et à l'arrêt, maintenez L2 et appuyez sur R3 : la caméra passe en vue subjective ; R2 zoome. On ne peut pas se déplacer dans ce mode. Une manipulation plus bancale (téléphone ouvert en voiture puis bouton caméra) permettrait de garder la vue subjective jusqu'au prochain chargement.",
-     "why": "Il n'y a pas de mode première personne officiel pour jouer ; c'est le plus proche.",
+     "text": "À pied et à l'arrêt, maintenez L2 et appuyez sur R3 : la caméra passe en vue subjective ; R2 zoome. On ne peut pas se déplacer dans ce mode. L'ancien glitch du téléphone qui gardait la vue subjective a été corrigé le 30 novembre ; un nouveau circule : garer une voiture immatriculée dans un de vos garages, monter dans l'autre voiture garée là, sortir le téléphone et partir. Le court chargement qui échange les voitures garde la vue subjective, de façon bancale.",
+     "why": "Il n'y a pas de mode première personne officiel ; le nouveau glitch demande deux voitures immatriculées et sera probablement corrigé.",
      "platform": "youtube",
      "confidence": "verified",
      "sources": [
       "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
       "https://www.purexbox.com/features/12-particularly-useful-gta-6-tips-the-game-hardly-tells-you-about",
-      "https://meowdb.com/gta6/glitches"
+      "https://meowdb.com/gta6/glitches",
+      "https://kotaku.com/some-gta-6-players-are-sad-after-rockstar-patches-out-first-person-bug-why-would-they-do-that-2001001904",
+      "https://kotaku.com/grand-theft-auto-vi-gta6-first-person-exploit-mode-bug-patch-2001002056"
      ]
     },
     {

@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 1er décembre 2026 (version 1.9.2). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
+État au 1er décembre 2026 (version 1.10.0). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
 
 ## Déjà fait
 
@@ -14,6 +14,7 @@
 - Bouton de retours par e-mail.
 - Dons : Tipeee sur le site français, Ko-fi sur le site anglais.
 - Affichage adapté au téléphone.
+- Onglet Mises à jour : notes des patchs du jeu traduites, ce qu'elles changent pour le joueur, historique depuis la sortie (à compléter à chaque patch).
 - Illustrations des véhicules et des armes : silhouettes, et photos officielles de Rockstar pour 7 des 80 « À retenir ».
 
 ## À faire

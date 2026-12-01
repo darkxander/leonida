@@ -119,6 +119,19 @@
       }
     },
     {
+      "tab": "mises-a-jour",
+      "fr": {
+        "slug": "mises-a-jour",
+        "title": "Mises à jour de GTA 6 : notes de patch et historique — Leonida Guide",
+        "description": "Ce que corrige la dernière mise à jour de GTA 6, ce qu’elle change pour votre partie, les problèmes encore connus et l’historique de tous les patchs depuis la sortie."
+      },
+      "en": {
+        "slug": "updates",
+        "title": "GTA 6 Updates: Patch Notes and History — Leonida Guide",
+        "description": "What the latest GTA 6 update fixes, what it changes for your game, the issues still known, and the history of every patch since launch."
+      }
+    },
+    {
       "tab": "sources",
       "fr": {
         "slug": "sources",

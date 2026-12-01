@@ -273,14 +273,15 @@ window.GTA6.tips = {
     },
     {
      "title": "The loot bag duplication glitch (viral)",
-     "text": "Widely shared on TikTok and YouTube: crouching, dropping a loot bag via the weapon wheel and then picking it back up without moving supposedly doubles its value each cycle (a $10,000 bag would climb to several hundred thousand in a minute). Insider Gaming says it tested it successfully after the November 30 update, whose notes don't mention the glitch.",
+     "text": "Widely shared on TikTok and YouTube: crouch, drop a stash bag from the weapon wheel and pick it back up without moving, and its value goes up. Each pickup adds the starting value ($10,000, $20,000, $30,000…) and it stops after about a dozen pickups: sell the bag and start again. Insider Gaming says it tested it successfully after the November 30 update, whose notes don't mention the glitch.",
      "why": "Still works according to the press, but will probably be patched; do it on a separate save if you try it, because it strips the game's economy of its point.",
      "platform": "tiktok",
      "confidence": "verified",
      "sources": [
       "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
       "https://www.tiktok.com/@joeyrahmz/video/7709684305974398228",
-      "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html"
+      "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html",
+      "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/"
      ],
      "_k": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger ferait doubler sa valeur à chaque cycle (un sac de 10 000 $ monterait à plusieurs centaines de milliers en une minute). Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch."
     },
@@ -436,13 +437,15 @@ window.GTA6.tips = {
     },
     {
      "title": "No bribes or stars to pick up",
-     "text": "No source describes a bribe, a lawyer or a pickup that clears stars. The only solutions are breaking line of sight, clearing the reports and leaving the area. Guides contradict each other on the six-star level (impossible to lose for one, losable by hiding for the other).",
+     "text": "No source describes a bribe, a lawyer or a pickup that clears your stars: you have to break line of sight, clear the reports and leave the area. Even six stars can be lost: stay in the underground bunker (the IAA black site) for a while and they eventually go away. The portal to 2002 Vice City also clears your wanted level when you come back, but it only works once.",
      "why": "Reflexes from older GTAs no longer apply; be wary of videos promising an instant fix.",
      "platform": "press",
-     "confidence": "single",
+     "confidence": "verified",
      "sources": [
       "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/",
-      "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/"
+      "https://www.dexerto.com/wikis/gta-6/wanted-system-explained/",
+      "https://www.thegamer.com/gta-6-six-star-wanted-level-escaped-player-method/",
+      "https://gamerant.com/gta-6-six-star-wanted-escape-how/"
      ],
      "_k": "Aucune source ne décrit de pot-de-vin, d'avocat ou d'objet à ramasser pour effacer les étoiles. Les seules solutions sont de rompre le contact visuel, d'effacer les signalements et de quitter la zone. Les guides se contredisent sur le niveau six étoiles (impossible à perdre pour l'un, perdable en se cachant pour l'autre)."
     },
@@ -1193,6 +1196,17 @@ window.GTA6.tips = {
       "https://meowdb.com/gta6/glitches"
      ],
      "_k": "Certains jobs secondaires disparaissent si le personnage qui les donne meurt ou s'en va. Sans correctif connu, une sauvegarde manuelle avant de commencer est la seule protection."
+    },
+    {
+     "title": "Three robbery habits shared by players",
+     "text": "Throwing a heavy object (a beer pack) knocks out guards and clerks without setting off an alarm; shooting jewelry store cases with a suppressed pistol is faster than smashing them with the stock; parking a truck in front of a police car stops it from chasing you.",
+     "why": "Saves precious seconds during a robbery; methods spotted in player clips.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://kotaku.com/grand-theft-auto-robbery-heist-strategies-clips-beer-can-cops-2001002134"
+     ],
+     "_k": "Trois réflexes de braqueur partagés par des joueurs"
     }
    ]
   },
@@ -1426,7 +1440,7 @@ window.GTA6.tips = {
     },
     {
      "title": "Photo mode is called Photo Studio",
-     "text": "From the pause menu, choose Photo Studio or press Square. Settings: depth of field, exposure, filters, vignette, color isolation, up to five light sources, and the option to hide the character. No changing the time of day or weather, no poses. Images go to the console's gallery.",
+     "text": "From the pause menu, choose Photo Studio or press Square. Settings: depth of field, exposure, filters, vignette, color isolation, up to five light sources, and the option to hide the character. No changing the time of day or weather, no poses. Images go to the console's gallery. Since the November 30 patch, the zoom goes much closer.",
      "why": "A full-featured tool but without poses: those are in the phone's camera.",
      "platform": "press",
      "confidence": "verified",
@@ -1450,14 +1464,16 @@ window.GTA6.tips = {
     },
     {
      "title": "First-person view for inspecting",
-     "text": "On foot and standing still, hold L2 and press R3: the camera switches to first-person view; R2 zooms. You can't move in this mode. A jankier method (phone open in a car, then the camera button) supposedly lets you keep first-person view until the next load.",
-     "why": "There's no official first-person mode for playing; this is the closest thing.",
+     "text": "On foot and standing still, hold L2 and press R3: the camera switches to first person; R2 zooms. You can't move in this mode. The old phone glitch that kept first-person view was patched on November 30; a new one is going around: park a registered car in one of your garages, get into the other car parked there, bring up the phone and drive out. The short load that swaps the cars keeps the first-person view, in a glitchy way.",
+     "why": "There's no official first-person mode; the new glitch needs two registered cars and will probably be patched.",
      "platform": "youtube",
      "confidence": "verified",
      "sources": [
       "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
       "https://www.purexbox.com/features/12-particularly-useful-gta-6-tips-the-game-hardly-tells-you-about",
-      "https://meowdb.com/gta6/glitches"
+      "https://meowdb.com/gta6/glitches",
+      "https://kotaku.com/some-gta-6-players-are-sad-after-rockstar-patches-out-first-person-bug-why-would-they-do-that-2001001904",
+      "https://kotaku.com/grand-theft-auto-vi-gta6-first-person-exploit-mode-bug-patch-2001002056"
      ],
      "_k": "À pied et à l'arrêt, maintenez L2 et appuyez sur R3 : la caméra passe en vue subjective ; R2 zoome. On ne peut pas se déplacer dans ce mode. Une manipulation plus bancale (téléphone ouvert en voiture puis bouton caméra) permettrait de garder la vue subjective jusqu'au prochain chargement."
     },

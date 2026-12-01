@@ -305,7 +305,7 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
   .pills::-webkit-scrollbar { display: none; }
   .pills::after { content: ''; flex: 0 0 26px; }
   .pill { flex: none; padding: 8px 14px; }
-  .toolbar .pills { margin: 0 -12px; flex: 0 0 calc(100% + 24px); }
+  .toolbar .pills { margin: 0 -12px !important; flex: 0 0 calc(100% + 24px); } /* !important : bat le style="margin:0" posé par app.js */
   .legend { flex-wrap: wrap; }
   .toolbar { gap: 8px; }
   .toolbar .filter-input { max-width: none; flex: 1 1 100%; }
@@ -374,3 +374,16 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
 .art.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .art.photo .cr { position: absolute; right: 6px; bottom: 5px; font-size: .68rem; color: #fff; background: rgba(13, 11, 26, .7); padding: 1px 6px; border-radius: 6px; text-decoration: none; }
 .art.photo .cr:hover { text-decoration: underline; }
+
+/* Mises à jour du jeu */
+.upd .updt { margin: 0; font-size: 1.25rem; }
+.upd .updh { margin: 16px 0 6px; font-size: 1rem; color: var(--teal); }
+.upd .updl { margin: 0; padding-left: 20px; }
+.upd .updl li { margin: 3px 0; line-height: 1.5; }
+.upd .updl.known li { color: var(--muted); }
+.upd .updguide { margin: 12px 0 4px; }
+.upd .updguide h3 { margin: 0 0 6px; font-size: 1rem; }
+.upd .updguide ul { margin: 0; padding-left: 20px; }
+.upd .updguide li { margin: 3px 0; line-height: 1.5; }
+details.upd summary { line-height: 1.6; }
+details.upd[open] summary { margin-bottom: 6px; }

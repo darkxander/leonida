@@ -18,6 +18,7 @@
   var ctlGroups = controls.groups || [];
   var vehData = D.vehicles || {}, vehicles = vehData.vehicles || [];
   var troData = D.trophies || {}, trophies = troData.trophies || [];
+  var updData = D.updates || {}, updates = updData.updates || [];
   var wpnData = D.weapons || {}, weapons = wpnData.weapons || [], gear = wpnData.gear || [];
 
   var app = document.getElementById('app');
@@ -45,7 +46,7 @@
 
   /* Adresses : une page par onglet (/reglages/, /en/settings/…), la sous-page dans le hash (/reglages/#conduite, /en/garage/#weapons).
      Le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux. */
-  var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', sources: 'sources', mentions: 'legal' };
+  var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', 'mises-a-jour': 'updates', sources: 'sources', mentions: 'legal' };
   var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' }; // sous-pages de « arsenal »
   var SLUG_FR = {}, SUB_FR = {};
   Object.keys(SLUG_EN).forEach(function (k) { SLUG_FR[SLUG_EN[k]] = k; });
@@ -202,6 +203,7 @@
       nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
       nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
       nav('astuces', '💡', 'Astuces', 'Argent, police, combat, véhicules, applis du téléphone… et les intox à ignorer.') +
+      nav('mises-a-jour', '🛠️', 'Mises à jour', 'Ce que corrige le dernier patch du jeu, ce qu’il change pour vous, et l’historique des versions.') +
       nav('sources', '🔗', 'Sources', 'Tous les sites et publications utilisés pour ce guide.') +
       '</div>' +
       (warn.length ? '<h2 class="section-title">' + t('À savoir avant de lancer la partie') + '</h2><div class="grid c2">' +
@@ -1003,6 +1005,40 @@
       (buildDate() ? '<p class="why" style="margin-top:14px">' + tf('Page mise à jour le {d}.', { d: buildDate() }) + '</p>' : '');
   }
 
+  /* ---------- Mises à jour du jeu ---------- */
+  // data/src/updates.json : la plus récente en premier ; chaque mise à jour a ses groupes de changements,
+  // ce qu'elle change dans ce guide, les problèmes encore connus et ses sources
+  function updId(u) { return 'v' + String(u.version || u.date || '').replace(/[^\w]+/g, '-'); }
+  function updHead(u) {
+    return '<span class="badge b-info">' + esc(u.version ? tf('Version {v}', { v: u.version }) : t('Mise à jour')) + '</span>' +
+      (u.date ? '<span class="badge b-mut">' + esc(fmtDate(u.date)) + '</span>' : '') +
+      (u.platforms ? '<span class="badge b-mut">' + esc(u.platforms) + '</span>' : '') +
+      (u.size ? '<span class="badge b-mut">' + esc(u.size) + '</span>' : '');
+  }
+  function updBody(u) {
+    function list(title, items, cls) {   // title : déjà traduit (texte des données ou t(…))
+      return (items || []).length ? '<h3 class="updh">' + esc(title) + '</h3><ul class="updl' + (cls ? ' ' + cls : '') + '">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+    }
+    return (u.summary ? '<p class="lead" style="margin:10px 0 4px">' + esc(u.summary) + '</p>' : '') +
+      ((u.guide || []).length ? '<div class="card do updguide"><h3>' + t('Ce que ça change pour vous') + '</h3><ul>' + u.guide.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (u.groups || []).map(function (g) { return list(g.title, g.items); }).join('') +
+      list(t('Problèmes encore connus'), u.known, 'known') +
+      '<div class="meta">' + confBadge(u.confidence) + srcLinks(u.sources) + '</div>';
+  }
+  function renderUpdates(sub) {
+    if (!updates.length) { app.innerHTML = '<h1>' + t('Mises à jour') + '</h1><p class="empty">' + t('Cette page est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
+    var last = updates[0], old = updates.slice(1);
+    app.innerHTML =
+      '<h1>' + t('Mises à jour du jeu') + '</h1>' +
+      (updData.intro ? '<p class="lead">' + esc(updData.intro) + '</p>' : '') +
+      (updData.next ? '<p class="note">' + esc(updData.next.text) + ' ' + srcLinks(updData.next.sources) + '</p>' : '') +
+      '<h2 class="section-title">' + t('Dernière mise à jour') + '</h2>' +
+      '<article class="card upd" id="' + updId(last) + '"><h2 class="updt">' + esc(last.title || '') + '</h2><div class="meta" style="margin-top:6px">' + updHead(last) + '</div>' + updBody(last) + '</article>' +
+      (old.length ? '<h2 class="section-title">' + t('Historique') + '</h2>' + old.map(function (u) {
+        return '<details class="upd" id="' + updId(u) + '"' + (sub && sub === updId(u) ? ' open' : '') + '><summary>' + esc(u.title || '') + ' <span class="meta" style="display:inline-flex;margin:0 0 0 6px">' + updHead(u) + '</span></summary>' + updBody(u) + '</details>';
+      }).join('') : '');
+  }
+
   /* ---------- Sources ---------- */
   function renderSources() {
     var hosts = {};
@@ -1022,6 +1058,7 @@
     ctlGroups.forEach(function (g) { (g.controls || []).forEach(function (c) { add(c.sources); }); });
     vehicles.concat(weapons, gear, vehData.facts || [], wpnData.facts || [], trophies, troData.roadmap || []).forEach(function (x) { add(x.sources); });
     if (tipsData.online) add(tipsData.online.sources);
+    updates.forEach(function (u) { add(u.sources); });
     var names = Object.keys(hosts).sort();
     app.innerHTML =
       '<h1>' + t('Sources') + '</h1>' +
@@ -1066,6 +1103,11 @@
   trophies.forEach(function (x) { index.push({ t: x.name + (troNameFr(x) ? ' · ' + troNameFr(x) : ''), s: t('Trophée') + ' · ' + gradeInfo(x)[0] + (x.missable ? ' · ' + t('manquable') : ''), h: href('trophees'), x: norm([x.name, x.nameFr, x.condition, x.tip].join(' ')) }); });
   LM.forEach(function (l, i) { index.push({ t: l[0], s: t('Lieu nommé sur la carte') + (l[1] ? ' · ' + l[1] : ''), h: href('carte', 'l' + i), x: norm(l[0] + ' ' + l[1] + ' ' + l[5]) }); });
   cheats.forEach(function (c) { index.push({ t: c.name, s: t('Code de triche') + ' · ' + c.effect, h: href('astuces'), x: norm(c.name + ' ' + c.effect) }); });
+  updates.forEach(function (u) {
+    var all = [u.summary].concat(u.guide || [], u.known || []);
+    (u.groups || []).forEach(function (g) { all = all.concat(g.items || []); });
+    index.push({ t: u.title || u.version, s: t('Mise à jour du jeu') + (u.date ? ' · ' + fmtDate(u.date) : ''), h: href('mises-a-jour', updId(u)), x: norm([u.title, u.version].concat(all).join(' ')) });
+  });
 
   var qInput = document.getElementById('q'), resBox = document.getElementById('results');
   qInput.addEventListener('input', function () {
@@ -1086,8 +1128,8 @@
   });
 
   /* ---------- Navigation ---------- */
-  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, sources: renderSources, mentions: renderLegal };
-  var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['sources', 'Sources']];
+  var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, 'mises-a-jour': renderUpdates, sources: renderSources, mentions: renderLegal };
+  var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['mises-a-jour', 'Mises à jour'], ['sources', 'Sources']];
   var current = null;
 
   /* Textes fixes de la page (en-tête, pied de page) : écrits ici pour que les pages anglaises n'aient rien à traduire */
@@ -1278,8 +1320,9 @@
     if (d && okUrl(d.url)) return { url: d.url, name: d.name || '' };
     return okUrl(c.donateUrl) ? { url: c.donateUrl, name: 'Ko-fi' } : null;
   }
-  function buildDate() {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(BUILD.date || '');
+  function buildDate() { return fmtDate(BUILD.date); }
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     if (!m) return '';
     var d = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     return LANG === 'fr' ? d.replace(/^1 /, '1er ') : d; // « 1er décembre », pas « 1 décembre »

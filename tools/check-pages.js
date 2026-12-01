@@ -23,7 +23,7 @@ var SUBS = {
 var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' };
 function subFor(lang, s) { return lang === 'en' && SUB_EN[s] ? SUB_EN[s] : s; }
 
-console.log('1. Les 22 pages : bon onglet, bonne langue, titre, dictionnaire, fichiers');
+console.log('1. Toutes les pages : bon onglet, bonne langue, titre, dictionnaire, fichiers');
 var contents = {}, allIds = { fr: [], en: [] };
 pages.forEach(function (p) {
   var b = P.boot(p, { spy: true }), html = b.html(), src = b.source, name = p.rel || '(accueil)';

@@ -7,7 +7,7 @@
 import json, os, re, sys, glob
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-NAMES = ['settings', 'chapters', 'map', 'eastereggs', 'tips', 'controls', 'vehicles', 'weapons', 'trophies']
+NAMES = ['settings', 'chapters', 'map', 'eastereggs', 'tips', 'controls', 'vehicles', 'weapons', 'trophies', 'updates']
 SKIP_KEYS = {'id', 'sources', 'source', 'confidence', 'platform', 'status', 'grade', 'posConfidence', 'gridReference', 'type_id', 'nameFr'}
 ENUMS = {'high', 'medium', 'low', 'verified', 'single', 'viral-unverified', 'debunked', 'confirmed', 'disputed', 'rumor',
          'all', 'TV', 'PS5', 'Xbox', 'city', 'region', 'district', 'water', 'landmark', 'safehouse', 'activity', 'money',

@@ -4905,7 +4905,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "After a mission (not specified)",
+   "unlock": "The Washington Beach UFO Easter egg, at night (according to fan guides)",
    "freeLocation": "Roof of a skyscraper between the hospitals, Washington Beach",
    "ammo": "Sniper rifle ammo",
    "stats": {
@@ -4921,7 +4921,8 @@ window.GTA6.weapons = {
    "note": "Unique variant (gold icon) of the SM-69: cannot be modified, shared between Jason and Lucia once collected.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {
@@ -4956,7 +4957,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "After a mission (not specified)",
+   "unlock": "The Washington Beach UFO Easter egg, at night (according to fan guides)",
    "freeLocation": "Roof of the Aichi Condominiums, Washington Beach",
    "ammo": "Sniper rifle ammo",
    "stats": {
@@ -4972,7 +4973,8 @@ window.GTA6.weapons = {
    "note": "Unique variant (gold icon) of the SMS-01: cannot be modified, shared between Jason and Lucia once collected.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {
@@ -4981,7 +4983,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "Exploration",
+   "unlock": "The Washington Beach UFO Easter egg, at night (according to fan guides)",
    "freeLocation": "Skyscraper helipad, Northside Ave, Washington Beach",
    "ammo": "Sniper rifle ammo",
    "stats": {
@@ -4997,7 +4999,8 @@ window.GTA6.weapons = {
    "note": "Unique variant (gold icon) of the FF-SR: cannot be modified, shared between Jason and Lucia once collected.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {

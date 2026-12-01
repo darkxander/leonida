@@ -4890,7 +4890,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "Après une mission (non précisée)",
+   "unlock": "Easter egg de l'OVNI de Washington Beach, la nuit (selon des guides de fans)",
    "freeLocation": "Toit d'un gratte-ciel entre les hôpitaux, Washington Beach",
    "ammo": "Munitions de fusil de précision",
    "stats": {
@@ -4906,7 +4906,8 @@ window.GTA6.weapons = {
    "note": "Variante unique (icône dorée) du SM-69 : non modifiable, partagée entre Jason et Lucia une fois récupérée.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {
@@ -4941,7 +4942,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "Après une mission (non précisée)",
+   "unlock": "Easter egg de l'OVNI de Washington Beach, la nuit (selon des guides de fans)",
    "freeLocation": "Toit des Aichi Condominiums, Washington Beach",
    "ammo": "Munitions de fusil de précision",
    "stats": {
@@ -4957,7 +4958,8 @@ window.GTA6.weapons = {
    "note": "Variante unique (icône dorée) du SMS-01 : non modifiable, partagée entre Jason et Lucia une fois récupérée.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {
@@ -4966,7 +4968,7 @@ window.GTA6.weapons = {
    "inspiration": null,
    "price": null,
    "whereToBuy": null,
-   "unlock": "Exploration",
+   "unlock": "Easter egg de l'OVNI de Washington Beach, la nuit (selon des guides de fans)",
    "freeLocation": "Héliport d'un gratte-ciel, Northside Ave, Washington Beach",
    "ammo": "Munitions de fusil de précision",
    "stats": {
@@ -4982,7 +4984,8 @@ window.GTA6.weapons = {
    "note": "Variante unique (icône dorée) du FF-SR : non modifiable, partagée entre Jason et Lucia une fois récupérée.",
    "confidence": "low",
    "sources": [
-    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+    "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+    "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/"
    ]
   },
   {
