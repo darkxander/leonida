@@ -1150,7 +1150,7 @@
     return /^https:\/\/|^http:\/\/localhost/.test(c.supabaseUrl || '') && String(c.supabaseKey || '').length > 10;
   }
   function countVisit(tab) {
-    if (!counterOn()) return;
+    if (!counterOn() || typeof navigator === 'undefined' || typeof location === 'undefined') return; // rien à compter hors d'un vrai navigateur (pré-rendu)
     var n = navigator, h = location.hostname;
     if (n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl) return;
     if (n.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(n.userAgent || '')) return;
