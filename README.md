@@ -113,3 +113,10 @@ Mise en place (les noms de menus de Supabase peuvent avoir changé) :
 7. Relancer `./tools/build-data.sh` (la page de confidentialité mentionne alors les comptes) et pousser.
 
 Fonctionnement : à la première connexion, l'avancement du navigateur et celui du compte sont réunis. Ensuite, chaque case cochée est envoyée au compte, et à l'ouverture du site l'avancement du compte remplace celui du navigateur, sauf s'il reste des changements locaux non envoyés, auquel cas les deux sont réunis.
+
+## Versions
+
+Le numéro affiché en bas de page vient de `version` dans `js/config.js`. Changer le deuxième chiffre pour une nouveauté visible, le troisième pour une correction, puis lancer `./tools/build-data.sh`.
+
+- **1.1.0** (1er décembre 2026) : bandeau de sauvegarde sur les pages à cocher, illustration sur chaque fiche véhicule et arme, captures officielles de Rockstar sur 7 fiches « À retenir », dons par Tipeee (site français) et Ko-fi (site anglais), compteur de visites, affichage sur téléphone.
+- **1.0.0** (30 novembre 2026) : ouverture au public, version anglaise, une page par onglet, comptes et synchronisation de l'avancement.
