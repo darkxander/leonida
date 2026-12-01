@@ -215,6 +215,13 @@ code { font-family: ui-monospace, Menlo, monospace; background: var(--bg2); padd
   .map-box { height: 62vh; }
   .search { width: auto; flex: 1 1 200px; } /* la recherche partage sa ligne avec le choix de la langue */
 }
+/* Au-delà du téléphone : les onglets ont leur propre ligne, sous le logo, la recherche et la langue */
+@media (min-width: 701px) {
+  .brand { order: 1; }
+  .search { order: 2; margin-left: auto; flex: 0 1 300px; }
+  .lang { order: 3; }
+  .tabs { order: 4; flex: 0 0 100%; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 /* Manette */
