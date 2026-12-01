@@ -118,5 +118,13 @@ Fonctionnement : à la première connexion, l'avancement du navigateur et celui 
 
 Le numéro affiché en bas de page vient de `version` dans `js/config.js`. Changer le deuxième chiffre pour une nouveauté visible, le troisième pour une correction, puis lancer `./tools/build-data.sh`.
 
-- **1.1.0** (1er décembre 2026) : bandeau de sauvegarde sur les pages à cocher, illustration sur chaque fiche véhicule et arme, captures officielles de Rockstar sur 7 fiches « À retenir », dons par Tipeee (site français) et Ko-fi (site anglais), compteur de visites, affichage sur téléphone.
-- **1.0.0** (30 novembre 2026) : ouverture au public, version anglaise, une page par onglet, comptes et synchronisation de l'avancement.
+- **1.9.0** (1er décembre) : illustration sur chaque fiche véhicule et arme, et captures officielles de Rockstar sur 7 fiches « À retenir ».
+- **1.8.0** (1er décembre) : bandeau de sauvegarde sur les pages à cocher (Réglages, Chapitres, Trophées).
+- **1.7.0** (1er décembre) : dons, Tipeee sur le site français et Ko-fi sur le site anglais.
+- **1.6.0** (1er décembre) : affichage sur téléphone, en-tête sur deux lignes, compteur de visites activé.
+- **1.5.0** (30 novembre) : comptes avec connexion par code reçu par e-mail et synchronisation de l'avancement.
+- **1.4.0** (30 novembre) : compteur de visites GoatCounter, nouvelle adresse darkxander.github.io/leonida/.
+- **1.3.0** (30 novembre) : une page par onglet dans chaque langue, contenu pré-rendu, plan du site.
+- **1.2.0** (30 novembre) : ouverture au public, mentions légales et confidentialité, balises de partage, page 404.
+- **1.1.0** (30 novembre) : export et import de l'avancement.
+- **1.0.0** (30 novembre) : version anglaise, onglet Trophées, numéro de version, retours par e-mail.

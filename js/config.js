@@ -1,7 +1,7 @@
 // Réglages du site, à modifier à la main.
 window.GTA6_CONFIG = {
   // Numéro de version affiché en bas de page : à augmenter à chaque mise à jour notable.
-  version: '1.1.0',
+  version: '1.9.0',
   // Pages de dons, une par langue du site (Tipeee pour le public français, Ko-fi pour l'anglais).
   // Vide = bouton masqué pour cette langue.
   donate: {
