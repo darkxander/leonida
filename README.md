@@ -118,6 +118,7 @@ Fonctionnement : à la première connexion, l'avancement du navigateur et celui 
 
 Le numéro affiché en bas de page vient de `version` dans `js/config.js`. Changer le deuxième chiffre pour une nouveauté visible, le troisième pour une correction, puis lancer `./tools/build-data.sh`.
 
+- **1.11.0** (2 décembre) : tier list des véhicules et des armes (classement du guide tiré de la presse, avec sources, et « Mon classement » enregistré avec l'avancement), réglage « Masquer les spoilers » (chapitres, trophées cachés), recherche tolérante aux fautes de frappe, lien « Signaler une erreur » sur chaque fiche.
 - **1.10.0** (1er décembre) : onglet « Mises à jour » (notes des patchs du jeu traduites, ce qu'elles changent, historique), nouveaux easter eggs (OVNI de Washington Beach, Big House Storage, baskets Eris), six étoiles, ouragans de Freddie, glitch des sacs et vue subjective mis à jour, filtres qui ne débordent plus sur téléphone.
 - **1.9.2** (1er décembre) : relecture des points « non vérifié » (31 points revus, une dizaine encore ouverts), étiquettes « À retenir » qui ne débordent plus des fiches.
 - **1.9.1** (1er décembre) : date du pied de page écrite « 1er décembre » et non « 1 décembre ».

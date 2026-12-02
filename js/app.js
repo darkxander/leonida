@@ -47,7 +47,7 @@
   /* Adresses : une page par onglet (/reglages/, /en/settings/…), la sous-page dans le hash (/reglages/#conduite, /en/garage/#weapons).
      Le code utilise les noms français, les liens du site anglais les noms anglais ; le routeur accepte les deux. */
   var SLUG_EN = { accueil: 'home', reglages: 'settings', manette: 'controller', arsenal: 'garage', chapitres: 'chapters', trophees: 'trophies', carte: 'map', secrets: 'secrets', astuces: 'tips', 'mises-a-jour': 'updates', sources: 'sources', mentions: 'legal' };
-  var SUB_EN = { vehicules: 'vehicles', armes: 'weapons' }; // sous-pages de « arsenal »
+  var SUB_EN = { vehicules: 'vehicles', armes: 'weapons', 'vehicules-tiers': 'vehicles-tiers', 'armes-tiers': 'weapons-tiers' }; // sous-pages de « arsenal »
   var SLUG_FR = {}, SUB_FR = {};
   Object.keys(SLUG_EN).forEach(function (k) { SLUG_FR[SLUG_EN[k]] = k; });
   Object.keys(SUB_EN).forEach(function (k) { SUB_FR[SUB_EN[k]] = k; });
@@ -74,6 +74,21 @@
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return null; }
   }
   function okUrl(u) { return /^https?:\/\//i.test(u || ''); }
+  // lien « Signaler une erreur » : prépare un e-mail qui nomme la fiche ; l'adresse de la page est ajoutée au clic (pas dans le pré-rendu)
+  function reportMail() { var m = (window.GTA6_CONFIG || {}).feedbackEmail || ''; return /^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(m) ? m : ''; }
+  function reportHref(name, page) {
+    var body = t('Fiche :') + ' ' + name + '\n' + (page ? t('Page :') + ' ' + page + '\n' : '') + '\n' + t('Ce qui est faux ou manque (et votre source si vous en avez une) :') + '\n';
+    return 'mailto:' + reportMail() + '?subject=' + encodeURIComponent('Leonida Guide — ' + t('erreur') + ' : ' + name) + '&body=' + encodeURIComponent(body);
+  }
+  function report(name) {
+    if (!reportMail()) return '';
+    name = String(name || '').slice(0, 120);
+    return '<a class="report" data-report="' + esc(name) + '" href="' + esc(reportHref(name)) + '">' + t('Signaler une erreur') + '</a>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-report]');
+    if (a) a.setAttribute('href', reportHref(a.getAttribute('data-report'), location.href));
+  }, true);
   function srcLinks(list) {
     var seen = {};
     return (list || []).filter(okUrl).map(function (u) {
@@ -123,6 +138,26 @@
       '<small class="why">' + done + ' / ' + ids.length + '<span class="sr"> ' + t('faits') + '</span></small>';
   }
 
+  /* Spoilers : masqués (floutés) sur demande, révélés un par un d'un toucher. Réglage mémorisé dans le navigateur. */
+  var noSpoil = false;
+  try { noSpoil = localStorage.getItem('leonida-spoil') === '1'; } catch (e) { /* stockage indisponible */ }
+  function spoilClass() { if (document.documentElement) document.documentElement.classList.toggle('nospoil', noSpoil); }
+  spoilClass();
+  function sp(html) { return '<span class="spoil" tabindex="0">' + html + '</span>'; }
+  function spoilToggle() {
+    return '<label class="chk spoilchk"><input type="checkbox" data-spoil' + (noSpoil ? ' checked' : '') + '> ' + t('Masquer les spoilers') + '</label>';
+  }
+  function revealSpoil(e) {
+    if (!noSpoil) return;
+    var s = e.target.closest && e.target.closest('.spoil:not(.shown)');
+    if (!s || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    s.classList.add('shown');
+  }
+  document.addEventListener('click', revealSpoil, true);
+  document.addEventListener('keydown', revealSpoil, true);
+
   /* ---------- Catégories de la carte ---------- */
   var CATS = {
     safehouse: ['Planques et propriétés', '#4ade80', '🏠'],
@@ -169,7 +204,7 @@
     eggCat: 'all', eggStatus: 'all', eggQ: '',
     tipTheme: 'all', tipConf: 'all', tipQ: '',
     ctlGroup: 'all', ctlHidden: false, ctlQ: '', pad: 'ps5',
-    arsView: 'vehicules', arsCat: 'all', arsQ: '', arsSort: 'name',
+    arsView: 'vehicules', arsCat: 'all', arsQ: '', arsSort: 'name', arsMode: 'cards', tlMine: false,
     troGrade: 'all', troFilter: 'all', troQ: ''
   };
 
@@ -258,7 +293,7 @@
           (s['default'] ? '<span class="default">' + t('par défaut :') + ' ' + esc(s['default']) + '</span>' : '') + '</div>' +
           '<p class="why">' + esc(s.why) + '</p>' +
           '<div class="meta">' + (s.platform && s.platform !== 'all' ? '<span class="badge b-info">' + esc(t(s.platform)) + '</span>' : '') +
-          confBadge(s.confidence) + srcLinks(s.sources) + '</div></div></label>';
+          confBadge(s.confidence) + srcLinks(s.sources) + report(s.name) + '</div></div></label>';
       }).join('') + '</div>';
   }
 
@@ -274,6 +309,7 @@
     app.innerHTML =
       '<h1>' + t('Chapitre par chapitre') + '</h1>' +
       '<p class="lead">' + t('Pour chaque chapitre : ce qu’il faut faire avant de le terminer, et les erreurs qui coûtent cher. Les titres de missions sont affichés, sans résumé de l’histoire.') + '</p>' + saveBanner() +
+      '<div class="toolbar">' + spoilToggle() + '</div>' +
       '<div class="pills" role="tablist">' + chapters.map(function (x, i) {
         return '<button class="pill' + (i === state.chapter ? ' on' : '') + '" role="tab" aria-selected="' + (i === state.chapter) + '" data-go="' + href('chapitres', x.number) + '">' + tf('Chapitre {n}', { n: x.number }) + '</button>';
       }).join('') + '</div>' +
@@ -282,26 +318,26 @@
       (c.summary ? '<p style="margin-top:12px">' + esc(c.summary) + '</p>' : '') +
       ((c.unlocks || []).length ? '<h3 style="margin-top:14px">' + t('Ce que le chapitre débloque') + '</h3><ul class="taglist">' + c.unlocks.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' : '') +
       '</div>' +
-      (c.pointOfNoReturn ? '<p class="note"><b>' + t('Point de non-retour :') + '</b> ' + esc(c.pointOfNoReturn) + '</p>' : '') +
+      (c.pointOfNoReturn ? '<p class="note"><b>' + t('Point de non-retour :') + '</b> ' + sp(esc(c.pointOfNoReturn)) + '</p>' : '') +
       '<div class="grid c2" style="margin-top:14px">' +
       '<div class="card do"><h2>' + t('✔ À faire absolument') + '</h2><div class="toolbar">' + progress(ids) + '</div><ul class="checklist">' +
       (c.mustDo || []).map(function (m, i) {
         return '<li class="' + (checks[ids[i]] ? 'done' : '') + '"><input type="checkbox" data-check="' + ids[i] + '"' + (checks[ids[i]] ? ' checked' : '') + ' aria-label="' + t('Fait :') + ' ' + esc(m.text) + '">' +
           '<div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
-          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
+          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + report(m.text) + '</div></div></li>';
       }).join('') + '</ul></div>' +
       '<div class="card dont"><h2>' + t('✘ À ne pas faire') + '</h2><ul class="checklist">' +
       (c.dontDo || []).map(function (m) {
         return '<li><span class="x" aria-hidden="true">✘</span><div class="txt"><b>' + esc(m.text) + '</b>' + (m.why ? '<div class="why">' + esc(m.why) + '</div>' : '') +
-          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + '</div></div></li>';
+          '<div class="meta">' + confBadge(m.confidence) + srcLinks(m.sources) + report(m.text) + '</div></div></li>';
       }).join('') + '</ul></div></div>' +
       ((c.choices || []).length ? '<details><summary>' + t('Choix et conséquences') + ' (' + c.choices.length + ')</summary><ul class="checklist">' +
-        c.choices.map(function (x) { return '<li><div class="txt"><b>' + esc(x.text) + '</b><div class="why">' + esc(x.consequence) + '</div></div></li>'; }).join('') + '</ul></details>' : '') +
+        c.choices.map(function (x) { return '<li><div class="txt"><b>' + sp(esc(x.text)) + '</b><div class="why">' + sp(esc(x.consequence)) + '</div></div></li>'; }).join('') + '</ul></details>' : '') +
       ((c.missions || []).length ? '<details><summary>' + t('Liste des missions principales') + ' (' + c.missions.length + ')</summary><ol class="missions">' +
-        c.missions.map(function (m) { return '<li>' + esc(typeof m === 'string' ? m : (m.title || m.name)) + '</li>'; }).join('') + '</ol>' +
+        c.missions.map(function (m) { return '<li>' + sp(esc(typeof m === 'string' ? m : (m.title || m.name))) + '</li>'; }).join('') + '</ol>' +
         (c.missionCountNote ? '<p class="why" style="margin-top:12px">' + esc(c.missionCountNote) + '</p>' : '') + '</details>' : '') +
       ((c.optionalMissions || []).length ? '<details><summary>' + t('Missions optionnelles et tâches annexes') + ' (' + c.optionalMissions.length + ')</summary><ul class="missions">' +
-        c.optionalMissions.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></details>' : '') +
+        c.optionalMissions.map(function (m) { return '<li>' + sp(esc(m)) + '</li>'; }).join('') + '</ul></details>' : '') +
       (notes.length ? '<details><summary>' + t('Remarques générales (sauvegardes, argent, fins)') + '</summary><ul>' + notes.map(function (x) { return '<li class="why">' + linkify(x) + '</li>'; }).join('') + '</ul></details>' : '');
   }
 
@@ -699,7 +735,7 @@
           (e.howToFind ? '<dt>' + t('Où') + '</dt><dd>' + esc(e.howToFind) + '</dd>' : '') +
           (e.conditions ? '<dt>' + t('Conditions') + '</dt><dd>' + esc(e.conditions) + '</dd>' : '') +
           (e.reward ? '<dt>' + t('Récompense') + '</dt><dd>' + esc(e.reward) + '</dd>' : '') + '</dl>' +
-          '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="' + href('carte', e._id) + '">' + t('Voir sur la carte') + '</a>' : '') + srcLinks(e.sources) + '</div></article>';
+          '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="' + href('carte', e._id) + '">' + t('Voir sur la carte') + '</a>' : '') + srcLinks(e.sources) + report(e.name) + '</div></article>';
       }).join('') : '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     bindPills('eggcats', function (v) { state.eggCat = v; list(); });
@@ -727,7 +763,7 @@
       (tp.why ? '<p class="why">' + esc(tp.why) + '</p>' : '') +
       '<div class="meta">' + confBadge(tp.confidence) +
       String(tp.platform || '').split(/[|,\/]/).map(function (p) { p = p.trim().toLowerCase(); return PLAT[p] ? '<span class="badge b-mut">' + t(PLAT[p]) + '</span>' : ''; }).join('') +
-      srcLinks(tp.sources) + '</div></article>';
+      srcLinks(tp.sources) + report(tp.title || tp.text) + '</div></article>';
   }
   function renderTips(sub) {
     if (sub && (sub === 'all' || themes.some(function (th) { return th.id === sub; }))) state.tipTheme = sub;
@@ -810,7 +846,7 @@
         html += '<h2 class="section-title">' + esc(g.title) + '</h2><div class="card table-wrap"><table class="ctl"><thead><tr><th>' + t('Action') + '</th><th>' +
           t(state.pad === 'ps5' ? 'PS5' : 'Xbox') + '</th><th>' + t('Précisions') + '</th></tr></thead><tbody>' + l.map(function (c) {
             return '<tr><td><b>' + esc(c.action) + '</b>' + (c.hidden ? ' <span class="badge b-info">' + t('Peu connu') + '</span>' : '') + '</td><td class="keys">' + keys(c[state.pad]) + '</td><td class="why">' +
-              esc(c.note || '') + '<div class="meta" style="margin-top:4px">' + (c.confidence && c.confidence !== 'high' ? confBadge(c.confidence) : '') + srcLinks(c.sources) + '</div></td></tr>';
+              esc(c.note || '') + '<div class="meta" style="margin-top:4px">' + (c.confidence && c.confidence !== 'high' ? confBadge(c.confidence) : '') + srcLinks(c.sources) + report(c.action) + '</div></td></tr>';
           }).join('') + '</tbody></table></div>';
       });
       document.getElementById('ctllist').innerHTML = html || '<p class="empty">' + t('Aucun résultat.') + '</p>';
@@ -840,7 +876,7 @@
       (v.highlight ? '<span class="badge b-ok">★ ' + esc(v.highlight) + '</span>' : '') + '<span class="badge b-mut">' + esc(cap(v['class'])) + '</span>' + confBadge(v.confidence === 'high' ? null : v.confidence) + '</div><dl>' +
       row(t('Immatriculation'), money(v.price)) + row(t('Vitesse max'), num(v.topSpeedKmh) ? Math.round(v.topSpeedKmh) + ' km/h' : null) + row(t('Places'), v.seats) +
       row(t('Obtention'), v.howToGet) + row(t('Inspiré de'), v.inspiration) + row(t('Tuning'), yesNo(v.customizable)) + row(t('Garage'), yesNo(v.storable)) + '</dl>' +
-      (v.note ? '<p class="why" style="margin-top:8px">' + esc(v.note) + '</p>' : '') + '<div class="meta">' + srcLinks(v.sources) + '</div></article>';
+      (v.note ? '<p class="why" style="margin-top:8px">' + esc(v.note) + '</p>' : '') + '<div class="meta">' + srcLinks(v.sources) + report(v.name) + '</div></article>';
   }
   function weaponCard(w) {
     var st = w.stats || {}, parts = [];
@@ -854,13 +890,88 @@
       '<span class="badge b-mut">' + esc(cap(w.category)) + '</span>' + confBadge(w.confidence === 'high' ? null : w.confidence) + '</div><dl>' +
       row(t('Prix'), money(w.price)) + row(t('Où acheter'), w.whereToBuy) + row(t('Déblocage'), w.unlock) + row(t('Gratuit'), w.freeLocation) + row(t('Munitions'), w.ammo) +
       row(t('Stats'), parts.join(' · ')) + row(t('Accessoires'), (w.attachments || []).join(', ')) + row(t('Inspiré de'), w.inspiration) + '</dl>' +
-      (w.note ? '<p class="why" style="margin-top:8px">' + esc(w.note) + '</p>' : '') + '<div class="meta">' + srcLinks(w.sources) + '</div></article>';
+      (w.note ? '<p class="why" style="margin-top:8px">' + esc(w.note) + '</p>' : '') + '<div class="meta">' + srcLinks(w.sources) + report(w.name) + '</div></article>';
+  }
+  /* Tier list : classement du guide (consensus des classements publiés, data tierList) et classement personnel.
+     Le classement personnel est rangé dans les cases cochées (clé tl-<id>-<rang>) : il suit donc l'export et la synchronisation du compte. */
+  var TIERS = [['S', '#ff5d8f'], ['A', '#ffb454'], ['B', '#ffd166'], ['C', '#7bd88f'], ['D', '#7aa2ff']];
+  function tlId(x) { return 'tl-' + hash(x._k || x.name); }
+  function myTier(x) {
+    var id = tlId(x);
+    for (var i = 0; i < TIERS.length; i++) if (checks[id + '-' + TIERS[i][0]]) return TIERS[i][0];
+    return null;
+  }
+  // un rang égal à celui du guide n'est pas retenu : seul ce qui diffère du guide est enregistré
+  function setMyTier(x, tier, guide) {
+    var id = tlId(x), cur = myTier(x);
+    if (cur) delete checks[id + '-' + cur];
+    setCheck(id + '-' + tier, tier !== guide);
+  }
+  function tierEntries(isV) {
+    var tl = (isV ? vehData : wpnData).tierList || {}, items = isV ? vehicles : weapons, byName = {};
+    items.forEach(function (x) { byName[x.name] = x; });
+    return (tl.entries || []).filter(function (e) { return has(byName, e.name); }).map(function (e) {
+      return { e: e, x: byName[e.name] };
+    });
+  }
+  function renderTierList(isV) {
+    var tl = (isV ? vehData : wpnData).tierList || {}, list = tierEntries(isV), mine = state.tlMine;
+    if (!list.length) return '<p class="empty">' + t('La tier list arrive avec la prochaine mise à jour.') + '</p>';
+    var moved = list.filter(function (r) { return myTier(r.x); }).length;
+    var html = '<p class="note">' + esc(tl.criteria || '') + ' ' + t(mine
+      ? 'Touchez une fiche puis un rang pour la déplacer ; votre classement est enregistré avec votre avancement.'
+      : 'Classement établi à partir des classements publiés par la presse et les sites de guides, avec leurs sources. Touchez une fiche pour voir pourquoi.') + '</p>' +
+      '<div class="toolbar"><div class="pills" id="tlmode" style="margin:0">' + pill('guide', t('Classement du guide'), null, mine ? 'mine' : 'guide') +
+      pill('mine', t('Mon classement'), moved || null, mine ? 'mine' : 'guide') + '</div>' +
+      (mine && moved ? '<button type="button" class="btn" id="tlreset">' + t('Revenir au classement du guide') + '</button>' : '') + '</div><div class="tiers" id="tierlist">';
+    TIERS.forEach(function (T) {
+      var rows = list.filter(function (r) { return (mine && myTier(r.x) || r.e.tier) === T[0]; });
+      html += '<section class="tier" style="--tc:' + T[1] + '"><div class="tlab" aria-label="' + tf('Rang {t}', { t: T[0] }) + '">' + T[0] + '</div><div class="titems">' +
+        (rows.length ? rows.map(function (r) {
+          var x = r.x, e = r.e, my = myTier(x), pic = art(isV ? 'vehicle' : 'weapon', x);
+          return '<details class="tli"><summary>' + pic + '<span class="tn">' + esc(x.name) + '<small>' + esc(cap(x[isV ? 'class' : 'category'])) + '</small></span>' +
+            (mine && my && my !== e.tier ? '<span class="badge b-mut" title="' + esc(t('Rang du guide')) + '">' + esc(e.tier) + '</span>' : '') + '</summary>' +
+            '<div class="tlbody"><p class="why">' + esc(e.why || '') + '</p>' +
+            (mine ? '<div class="tlmove" role="group" aria-label="' + esc(tf('Classer {n}', { n: x.name })) + '">' + TIERS.map(function (U) {
+              var on = (my || e.tier) === U[0];
+              return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-tl="' + esc(x.name) + '" data-tier="' + U[0] + '" aria-pressed="' + on + '">' + U[0] + '</button>';
+            }).join('') + '</div>' : '') +
+            '<div class="meta">' + confBadge(e.confidence === 'high' ? null : e.confidence) + srcLinks(e.sources) + report(x.name) +
+            (pic.indexOf('photo') >= 0 ? '<small class="why">© Rockstar Games</small>' : '') + '</div></div></details>';
+        }).join('') : '<span class="why tempty">—</span>') + '</div></section>';
+    });
+    return html + '</div>';
+  }
+  function bindTierList(isV, redraw) {
+    bindPills('tlmode', function (v) { state.tlMine = v === 'mine'; redraw(); });
+    var reset = document.getElementById('tlreset');
+    if (reset) reset.addEventListener('click', function () {
+      if (!confirm(t('Effacer votre classement et revenir à celui du guide ?'))) return;
+      tierEntries(isV).forEach(function (r) { var m = myTier(r.x); if (m) delete checks[tlId(r.x) + '-' + m]; });
+      setCheck('tl-reset', false); // enregistre et prévient la synchronisation
+      redraw();
+    });
+    document.getElementById('tierlist').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-tl]');
+      if (!b) return;
+      var r = tierEntries(isV).filter(function (q) { return q.x.name === b.dataset.tl; })[0];
+      if (!r) return;
+      setMyTier(r.x, b.dataset.tier, r.e.tier);
+      var y = window.scrollY;
+      redraw();
+      window.scrollTo(0, y);
+      var open = document.querySelector('[data-tl="' + CSS.escape(b.dataset.tl) + '"][data-tier="' + b.dataset.tier + '"]');
+      if (open) { open.closest('details').open = true; open.focus({ preventScroll: true }); }
+    });
   }
   function renderArsenal(sub) {
+    if (sub === 'vehicules-tiers' || sub === 'armes-tiers') { sub = sub.split('-')[0]; state.arsMode = 'tier'; }
+    else if (sub === 'vehicules' || sub === 'armes') state.arsMode = 'cards';
     if (sub === 'vehicules' || sub === 'armes') { if (state.arsView !== sub) state.arsCat = 'all'; state.arsView = sub; }
     if (!vehicles.length && weapons.length) state.arsView = 'armes';
     var isV = state.arsView === 'vehicules';
     var items = isV ? vehicles : weapons, key = isV ? 'class' : 'category', data = isV ? vehData : wpnData;
+    var hasTiers = tierEntries(isV).length > 0, isTier = state.arsMode === 'tier' && hasTiers, tierSuffix = isTier ? '-tiers' : '';
     var cats = [];
     items.forEach(function (x) { if (x[key] && cats.indexOf(x[key]) < 0) cats.push(x[key]); });
     if (!vehicles.length && !weapons.length) { app.innerHTML = '<h1>' + t('Véhicules et armes') + '</h1><p class="empty">' + t('Cette page est en préparation : elle arrive avec la prochaine mise à jour.') + '</p>'; return; }
@@ -868,9 +979,12 @@
       '<h1>' + t('Véhicules et armes') + '</h1>' +
       '<p class="lead">' + esc(data.intro || t('Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.')) + '</p>' +
       '<div class="pills" role="tablist">' +
-      '<button class="pill' + (isV ? ' on' : '') + '" role="tab" aria-selected="' + isV + '" data-go="' + href('arsenal', 'vehicules') + '">' + t('Véhicules') + '<span class="n">' + vehicles.length + '</span></button>' +
-      '<button class="pill' + (!isV ? ' on' : '') + '" role="tab" aria-selected="' + !isV + '" data-go="' + href('arsenal', 'armes') + '">' + t('Armes') + '<span class="n">' + weapons.length + '</span></button></div>' +
-      factsBlock(data.facts) +
+      '<button class="pill' + (isV ? ' on' : '') + '" role="tab" aria-selected="' + isV + '" data-go="' + href('arsenal', 'vehicules' + tierSuffix) + '">' + t('Véhicules') + '<span class="n">' + vehicles.length + '</span></button>' +
+      '<button class="pill' + (!isV ? ' on' : '') + '" role="tab" aria-selected="' + !isV + '" data-go="' + href('arsenal', 'armes' + tierSuffix) + '">' + t('Armes') + '<span class="n">' + weapons.length + '</span></button>' +
+      '</div>' + (hasTiers ? '<div class="pills arsmode">' +
+        '<button class="pill' + (!isTier ? ' on' : '') + '" data-go="' + href('arsenal', state.arsView) + '" aria-pressed="' + !isTier + '">' + t('Fiches') + '</button>' +
+        '<button class="pill' + (isTier ? ' on' : '') + '" data-go="' + href('arsenal', state.arsView + '-tiers') + '" aria-pressed="' + isTier + '">🏆 ' + t('Tier list') + '</button></div>' : '') +
+      (isTier ? renderTierList(isV) : factsBlock(data.facts) +
       '<div class="pills" id="arscats">' + pill('all', t(isV ? 'Tous' : 'Toutes'), items.length, state.arsCat) + pill('top', t('★ À retenir'), items.filter(function (x) { return x.highlight; }).length, state.arsCat) +
       (!isV ? pill('std', t('Armes standard'), items.filter(function (x) { return !x.unique; }).length, state.arsCat) + pill('uniq', t('Variantes uniques'), items.filter(function (x) { return x.unique; }).length, state.arsCat) : '') +
       cats.map(function (c) { return pill(c, cap(c), items.filter(function (x) { return x[key] === c; }).length, state.arsCat); }).join('') + '</div>' +
@@ -881,7 +995,8 @@
       (!isV && gear.length ? '<h2 class="section-title">' + t('Équipement') + '</h2><div class="card table-wrap"><table><thead><tr><th>' + t('Objet') + '</th><th>' + t('Type') + '</th><th>' + t('Prix') + '</th><th>' + t('Où') + '</th><th>' + t('À savoir') + '</th></tr></thead><tbody>' +
         gear.map(function (g) {
           return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + esc(cap(g.type)) + '</td><td>' + esc(money(g.price) || '—') + '</td><td>' + esc(g.where || '—') + '</td><td class="why">' + esc(g.note || '') + '<div class="meta" style="margin-top:4px">' + srcLinks(g.sources) + '</div></td></tr>';
-        }).join('') + '</tbody></table></div>' : '');
+        }).join('') + '</tbody></table></div>' : ''));
+    if (isTier) { if (hasTiers) bindTierList(isV, function () { renderArsenal(); }); return; }
     var sel = document.getElementById('arssort');
     if (!sel.querySelector('[value="' + state.arsSort + '"]')) state.arsSort = 'name';
     sel.value = state.arsSort;
@@ -933,7 +1048,7 @@
       '<div class="toolbar"><div class="pills" id="trofilter" style="margin:0">' + pill('all', t('Tout'), null, state.troFilter) + pill('todo', t('Restants'), null, state.troFilter) +
       pill('missable', t('Manquables'), trophies.filter(function (x) { return x.missable; }).length, state.troFilter) +
       pill('hidden', t('Cachés'), trophies.filter(function (x) { return x.hidden; }).length, state.troFilter) + '</div>' +
-      '<input class="filter-input" id="troq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les trophées') + '" value="' + esc(state.troQ) + '"><small class="why" id="trocount" role="status"></small></div>' +
+      '<input class="filter-input" id="troq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les trophées') + '" value="' + esc(state.troQ) + '">' + spoilToggle() + '<small class="why" id="trocount" role="status"></small></div>' +
       '<ul class="checklist card" id="trolist"></ul>';
     function list() {
       var q = norm(state.troQ);
@@ -947,7 +1062,7 @@
       document.getElementById('trolist').innerHTML = l.length ? l.map(function (x) {
         var id = troId(x), g = gradeInfo(x);
         return '<li class="' + (checks[id] ? 'done' : '') + '"><input type="checkbox" data-check="' + id + '"' + (checks[id] ? ' checked' : '') + ' aria-label="' + t('Obtenu :') + ' ' + esc(x.name) + '">' +
-          '<div class="txt"><b>' + esc(x.name) + '</b>' + (troNameFr(x) ? ' <span class="why">· ' + esc(troNameFr(x)) + '</span>' : '') +
+          '<div class="txt"><b>' + (x.hidden ? sp(esc(x.name)) : esc(x.name)) + '</b>' + (troNameFr(x) ? ' <span class="why">· ' + (x.hidden ? sp(esc(troNameFr(x))) : esc(troNameFr(x))) + '</span>' : '') +
           '<div class="meta" style="margin:4px 0 6px"><span class="badge" style="color:' + g[1] + '">' + g[0] + '</span>' +
           (num(x.gamerscore) ? '<span class="badge b-mut">' + x.gamerscore + ' G</span>' : '') +
           (x.missable ? '<span class="badge b-bad">' + t('Manquable') + '</span>' : '') + (x.hidden ? '<span class="badge b-info">' + t('Caché') + '</span>' : '') +
@@ -955,11 +1070,11 @@
           (x.category ? '<span class="badge b-mut">' + esc(cap(x.category)) + '</span>' : '') +
           (num(x.rarityPct) ? '<span class="badge b-mut">' + tf('{p} des joueurs', { p: pct(x.rarityPct) }) + '</span>' : '') +
           confBadge(x.confidence === 'high' ? null : x.confidence) + '</div>' +
-          '<div>' + esc(x.condition) + '</div>' +
+          '<div>' + (x.hidden ? sp(esc(x.condition)) : esc(x.condition)) + '</div>' +
           (x.tip ? '<div class="why"><b>' + t('Conseil :') + '</b> ' + esc(x.tip) + '</div>' : '') +
           (x.missable && x.missableWhy ? '<div class="why"><b>' + t('Manquable :') + '</b> ' + esc(x.missableWhy) + '</div>' : '') +
           (x.difficulty ? '<div class="why"><b>' + t('Difficulté :') + '</b> ' + esc(x.difficulty) + '</div>' : '') +
-          '<div class="meta">' + srcLinks(x.sources) + '</div></div></li>';
+          '<div class="meta">' + srcLinks(x.sources) + report(x.name) + '</div></div></li>';
       }).join('') : '<li class="why">' + t('Aucun trophée ne correspond.') + '</li>';
     }
     bindPills('trogrades', function (v) { state.troGrade = v; list(); });
@@ -1109,17 +1224,66 @@
     index.push({ t: u.title || u.version, s: t('Mise à jour du jeu') + (u.date ? ' · ' + fmtDate(u.date) : ''), h: href('mises-a-jour', updId(u)), x: norm([u.title, u.version].concat(all).join(' ')) });
   });
 
+  // Distance d'édition (insertion, suppression, remplacement, inversion de deux lettres), arrêtée dès qu'elle dépasse max
+  function editDist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  // écart entre un mot cherché et les mots d'un texte : 0 si présent tel quel, sinon nombre de fautes (+0,5 si seul le début d'un mot correspond)
+  function toks(x) { return x.split(/[^a-z0-9]+/).filter(function (y, k, arr) { return y.length >= 2 && arr.indexOf(y) === k; }); }
+  function fuzzyGap(w, x, words) {
+    if (x.indexOf(w) >= 0) return 0;
+    if (w.length < 3) return Infinity;
+    var max = w.length >= 7 ? 2 : 1, best = Infinity;
+    words.forEach(function (y) {
+      var d = editDist(w, y, max);
+      if (d > max && y.length > w.length + max) d = editDist(w, y.slice(0, w.length), max) + 0.5;
+      if (d <= max + 0.5 && d < best) best = d;
+    });
+    return best;
+  }
+  // score d'une fiche : fautes dans le titre d'abord, puis dans le reste du texte (Infinity : hors sujet)
+  function fuzzyScore(words, i) {
+    if (!i.tt) { i.tn = norm(i.t); i.tt = toks(i.tn); i.w = toks(i.x); }
+    var total = 0;
+    for (var k = 0; k < words.length; k++) {
+      var g = fuzzyGap(words[k], i.tn, i.tt);
+      if (g === Infinity) { g = fuzzyGap(words[k], i.x, i.w); if (g === Infinity) return Infinity; g += 3; }
+      total += g;
+    }
+    return total;
+  }
   var qInput = document.getElementById('q'), resBox = document.getElementById('results');
   qInput.addEventListener('input', function () {
     var words = norm(qInput.value).split(/\s+/).filter(Boolean);
     if (!words.length || words.join('').length < 2) { resBox.hidden = true; return; }
-    var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); });
+    var hits = index.filter(function (i) { return words.every(function (w) { return i.x.indexOf(w) >= 0; }); }), fuzzy = false;
+    // aucun résultat exact : on tolère une faute de frappe par mot (deux pour les mots longs), « Trax » trouve « Thrax »
+    if (!hits.length && words.some(function (w) { return w.length >= 3; })) {
+      hits = index.map(function (i, n) { return [fuzzyScore(words, i), n, i]; }).filter(function (r) { return r[0] < Infinity; })
+        .sort(function (a, b) { return a[0] - b[0] || a[2].t.length - b[2].t.length || a[1] - b[1]; }).slice(0, 30).map(function (r) { return r[2]; }); // à égalité, les noms courts (véhicules, lieux) d'abord
+      fuzzy = hits.length > 0;
+    }
     // les fiches dont le titre contient les mots cherchés passent en premier
     function rank(i) { var ti = norm(i.t); return words.every(function (w) { return ti.indexOf(w) >= 0; }) ? (ti.indexOf(words[0]) === 0 ? 0 : 1) : 2; }
-    hits = hits.map(function (i, n) { return [rank(i), n, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 30).map(function (r) { return r[2]; });
-    resBox.innerHTML = hits.length ? hits.map(function (i) {
+    if (!fuzzy) hits = hits.map(function (i, n) { return [rank(i), n, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 30).map(function (r) { return r[2]; });
+    resBox.innerHTML = (fuzzy ? '<div class="none">' + t('Pas de résultat exact. Résultats approchants :') + '</div>' : '') + (hits.length ? hits.map(function (i) {
       return '<a href="' + i.h + '">' + esc(i.t.length > 90 ? i.t.slice(0, 90) + '…' : i.t) + '<small>' + esc(i.s) + '</small></a>';
-    }).join('') : '<div class="none">' + t('Aucun résultat.') + '</div>';
+    }).join('') : '<div class="none">' + t('Aucun résultat.') + '</div>');
     resBox.hidden = false;
   });
   qInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { resBox.hidden = true; qInput.blur(); } });
@@ -1302,6 +1466,14 @@
     go(u.href);
   });
   app.addEventListener('change', function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-spoil')) {
+      noSpoil = e.target.checked;
+      try { localStorage.setItem('leonida-spoil', noSpoil ? '1' : '0'); } catch (err) { /* stockage indisponible */ }
+      spoilClass();
+      app.querySelectorAll('.spoil.shown').forEach(function (x) { x.classList.remove('shown'); });
+      app.querySelectorAll('[data-spoil]').forEach(function (x) { x.checked = noSpoil; });
+      return;
+    }
     var c = e.target.closest('[data-check]');
     if (!c) return;
     setCheck(c.dataset.check, c.checked);
@@ -1334,7 +1506,8 @@
     if (!box) return;
     var pending = null; // avancement lu dans un fichier, en attente du choix « fusionner » ou « remplacer »
     var ID_OK = /^[a-z0-9-]{2,40}$/;
-    function count(o) { return Object.keys(o).length; }
+    // les rangs de « Mon classement » (tl-…) voyagent avec l'avancement mais ne sont pas des cases cochées
+    function count(o) { return Object.keys(o).filter(function (k) { return k.indexOf('tl-') !== 0; }).length; }
     function draw(msg) {
       var n = count(checks);
       box.innerHTML = '<h3>' + t('Mon avancement') + '</h3>' +

@@ -1,1 +1,1 @@
-window.GTA6_BUILD = { date: "2026-12-01", stamp: "20261201-1927" };
+window.GTA6_BUILD = { date: "2026-12-02", stamp: "20261202-0656" };

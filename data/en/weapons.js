@@ -5906,5 +5906,444 @@ window.GTA6.weapons = {
    ],
    "_k": "Nourriture et boissons"
   }
- ]
+ ],
+ "tierList": {
+  "criteria": "Effectiveness in story mode: damage, accuracy, handling and range (in-game 0–10 bars), versatility in missions, price and availability.",
+  "entries": [
+   {
+    "name": "Duke 556",
+    "tier": "S",
+    "why": "No-weakness assault rifle (30-round mag) you can buy early for $1,450: the story's all-rounder.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Fairview FF-50",
+    "tier": "S",
+    "why": "Highest non-explosive damage (8.5) and longest reach; $3,975.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Hauners H-AT",
+    "tier": "S",
+    "why": "Highest damage in the game (9.6) against vehicles and armour; $16,000 or free in a bunker near the Griffin Firing Range, but single-shot.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Shrewsbury Drifter",
+    "tier": "S",
+    "why": "Hardest-hitting shotgun (8.0) with the best range in its class; $1,150. Dexerto's stat-sum list only ranks it C.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://gtaside.com/tips/gta6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Scorpio Akulus",
+    "tier": "S",
+    "why": "Revolver with .50-level damage (7.0) and more range, $3,000 at Iron & Oak or Big Shots.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://gtaside.com/tips/gta6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Fairview FF-SR",
+    "tier": "S",
+    "why": "Most accurate sniper (damage 8.0), but slow to raise; $2,950 or free in Watson Bay.",
+    "confidence": "high",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Fortune & Son Laird 350",
+    "tier": "S",
+    "why": "Record accuracy (8.8) and 8.4 range for just $950, but modest damage (6.5).",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Shrewsbury SM-69",
+    "tier": "S",
+    "why": "Good damage (6.8) and 8.4 range; $1,850 or free at the Key Lento radio tower.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "ADB FRA",
+    "tier": "S",
+    "why": "Hardest-hitting assault rifle (5.8) with good range (6.9), $2,900; some guides rank it lower.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Deever Tech GLR40",
+    "tier": "S",
+    "why": "Six-shot grenade launcher (damage 9.2), a panic button against armour and vehicles; free at the Sunrise Motel in Tequesta.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.svg.com/2328842/gta-6-best-weapons-ranked/"
+    ]
+   },
+   {
+    "name": "Fairview Kalinga .50",
+    "tier": "A",
+    "why": "Highest handgun damage (7.0) but only 7 rounds; $3,100.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Vom Feuer VF-G1",
+    "tier": "A",
+    "why": "Best accuracy and range of the assault rifles, no stat below 5.8.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html"
+    ]
+   },
+   {
+    "name": "Hillinger Boomer",
+    "tier": "A",
+    "why": "Grenade launcher (damage 9.2) for groups and vehicles, short range; $12,000.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Hillinger M306 TMR",
+    "tier": "A",
+    "why": "Semi-auto tactical rifle with some of the best accuracy in the game; unlocked by taking gold in every shooting range challenge.",
+    "confidence": "high",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.svg.com/2328842/gta-6-best-weapons-ranked/"
+    ]
+   },
+   {
+    "name": "Duke 1922",
+    "tier": "A",
+    "why": "Cheap heavy pistol from the Keys gun stores; with a suppressor it can carry most of the story.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.svg.com/2328842/gta-6-best-weapons-ranked/"
+    ]
+   },
+   {
+    "name": "Hawk & Little Morgan",
+    "tier": "A",
+    "why": "High-stopping-power .44 Magnum revolver (5.7 damage), Ultimate Edition only.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.ssegold.com/gta-6-weapons-tier-list"
+    ]
+   },
+   {
+    "name": "Fortune & Son Moreland 850",
+    "tier": "A",
+    "why": "Pump shotgun (7.5 damage) at $350 on Gear Up: the best early close-range buy; ranked lower by Dexerto and Ofzen.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Shrewsbury Hobo",
+    "tier": "A",
+    "why": "Same 8.0 damage as a full double-barrel in a concealable frame, but very short range.",
+    "confidence": "low",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html"
+    ]
+   },
+   {
+    "name": "Vom Feuer VF5",
+    "tier": "A",
+    "why": "Most accurate, longest-range SMG ($2,325); Oslink finds its damage too low.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html"
+    ]
+   },
+   {
+    "name": "Kozlov KZ-59",
+    "tier": "A",
+    "why": "5.4 damage and 6.5 range, but less accurate than the Duke 556.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "ADB M350",
+    "tier": "A",
+    "why": "Machine gun for sustained fire from a fixed spot; inaccurate, and Dexerto puts it in D.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Survival Knife",
+    "tier": "A",
+    "why": "Fastest and silent melee weapon; $315.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Combat Knife",
+    "tier": "A",
+    "why": "Fast, silent knife for stealth takedowns; $285.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "Sticky Bomb",
+    "tier": "A",
+    "why": "Placed and remote-detonated: ideal for convoys, doorways and chases; Power Up rates it more niche.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "Mason & Keen Shortstraw",
+    "tier": "B",
+    "why": "Sawn-off with 8.0 damage that handles well indoors, but 2.0 range and $1,625 for the same performance as the Hobo.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Wortham W-14",
+    "tier": "B",
+    "why": "Cheap, accurate (7.5) tactical rifle, but its recoil is hard to control.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "Kozlov Hind",
+    "tier": "B",
+    "why": "Comfortable (handling 7.1) but the worst assault-rifle accuracy (3.5) and short range.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+     "https://gtaside.com/tips/gta6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Baseball Bat",
+    "tier": "B",
+    "why": "Decent melee weapon with no edge over the knives.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Frag Grenade",
+    "tier": "B",
+    "why": "Reliable crowd clearer, but Power Up calls it situational.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "ADB PD-90",
+    "tier": "C",
+    "why": "Compact SMG with a big magazine, but low damage and hard to justify over cheaper SMGs.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+     "https://www.ssegold.com/gta-6-weapons-tier-list"
+    ]
+   },
+   {
+    "name": "Girardi ES9",
+    "tier": "C",
+    "why": "Reliable starting pistol but far behind on damage (4.2).",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://gtaside.com/tips/gta6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Klose K17",
+    "tier": "C",
+    "why": "Lucia's pistol, 17 rounds but 4.0 damage and 3.8 range: a backup weapon at best.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Klose K17 MCD",
+    "tier": "C",
+    "why": "Full-auto fire at the cost of accuracy.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Zhang Wu Type 9",
+    "tier": "C",
+    "why": "Backup machine pistol with only a 10-round magazine.",
+    "confidence": "high",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/",
+     "https://www.ssegold.com/gta-6-weapons-tier-list"
+    ]
+   },
+   {
+    "name": "Scorpio Nipper .38",
+    "tier": "C",
+    "why": "Very easy to conceal (handling 9.0) but the lowest pistol damage (2.8).",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://gtaside.com/tips/gta6/best-weapons/",
+     "https://www.ssegold.com/gta-6-weapons-tier-list"
+    ]
+   },
+   {
+    "name": "BZI Vatra",
+    "tier": "C",
+    "why": "Good handling but a 20-round mag and 3.8 accuracy: few advantages over other SMGs.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-weapon-tier-list.html",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.dexerto.com/wikis/gta-6/best-weapons/"
+    ]
+   },
+   {
+    "name": "Molotov",
+    "tier": "C",
+    "why": "Flushes enemies from cover, but slower than a frag.",
+    "confidence": "low",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/",
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/"
+    ]
+   },
+   {
+    "name": "Coil Shocker",
+    "tier": "C",
+    "why": "Non-lethal, among the weakest in the ranking.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Brass Knuckles",
+    "tier": "D",
+    "why": "Niche melee option ranked D by Power Up (A at Ofzen).",
+    "confidence": "low",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   },
+   {
+    "name": "Baton",
+    "tier": "D",
+    "why": "Niche melee option with no edge over the knives.",
+    "confidence": "low",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/19/gta-6-weapon-tier-list-best-sidearms-rifles-heavy-guns/",
+     "https://www.ofzenandcomputing.com/best-gta-6-weapons-ranked-by-class/"
+    ]
+   }
+  ]
+ }
 };

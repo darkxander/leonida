@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 1er décembre 2026 (version 1.10.0). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
+État au 2 décembre 2026 (version 1.11.0). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
 
 ## Déjà fait
 
@@ -15,6 +15,8 @@
 - Dons : Tipeee sur le site français, Ko-fi sur le site anglais.
 - Affichage adapté au téléphone.
 - Onglet Mises à jour : notes des patchs du jeu traduites, ce qu'elles changent pour le joueur, historique depuis la sortie (à compléter à chaque patch).
+- Tier list des véhicules et des armes (classement du guide sourcé, et classement personnel).
+- Spoilers masquables, recherche tolérante aux fautes, lien « Signaler une erreur » sur chaque fiche.
 - Illustrations des véhicules et des armes : silhouettes, et photos officielles de Rockstar pour 7 des 80 « À retenir ».
 
 ## À faire
@@ -36,6 +38,13 @@ Remplacer `darkxander.github.io/leonida` par un domaine à soi (environ 10 € p
 
 ### 6. Liaison PSN et Xbox (déconseillée pour l'instant)
 Sony ne fournit pas d'API publique pour les trophées. Il faudrait un serveur et une bibliothèque non officielle, liée à un jeton de compte PSN, qui peut casser à tout moment et sort des conditions d'utilisation de Sony. Même chose côté Xbox via un service tiers. Les cases à cocher suffisent.
+
+### 7. Idées venues de l'appli GTACity
+- Missions pas à pas : une fiche par mission (objectifs, conseils pour la médaille d'or, pièges).
+- Collectibles et véhicules « À retenir » sur la carte, avec une case « trouvé ».
+- Vue liste compacte dans Véhicules et armes.
+- Votes sur la tier list (table Supabase, un vote par compte), quand le trafic le justifiera.
+- Onglet Personnages, sans spoilers.
 
 ## À faire par le propriétaire du site
 

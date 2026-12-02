@@ -387,3 +387,39 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
 .upd .updguide li { margin: 3px 0; line-height: 1.5; }
 details.upd summary { line-height: 1.6; }
 details.upd[open] summary { margin-bottom: 6px; }
+
+/* Tier list des véhicules et des armes */
+.pills.arsmode { margin-top: -8px; }
+.tiers { display: grid; gap: 8px; margin-top: 12px; }
+.tier { display: grid; grid-template-columns: 56px 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card, rgba(255,255,255,.03)); }
+.tier .tlab { display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 900; color: #15122b; background: var(--tc); }
+.tier .titems { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; padding: 8px; align-items: start; }
+.tier .tempty { padding: 8px; }
+.tli { border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.02); }
+.tli[open] { border-color: var(--tc); grid-column: 1 / -1; }
+.tli summary { display: flex; align-items: center; gap: 10px; padding: 6px 8px; cursor: pointer; list-style: none; }
+.tli summary::-webkit-details-marker { display: none; }
+.tli .art { margin: 0; flex: 0 0 64px; width: 64px; height: 36px; border-radius: 6px; border: 0; }
+.tli .art.photo { height: 36px; aspect-ratio: auto; }
+.tli .art .cr { display: none; }
+.tli .art svg { width: 90%; height: 90%; }
+.tli .tn { flex: 1; min-width: 0; font-weight: 700; line-height: 1.2; }
+.tli .tn small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+.tlbody { padding: 0 10px 10px; }
+.tlbody .why { margin: 4px 0 8px; }
+.tlmove { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.tlmove .pill { min-width: 40px; justify-content: center; }
+@media (max-width: 700px) {
+  .tier { grid-template-columns: 40px 1fr; }
+  .tier .tlab { font-size: 1.3rem; }
+  .tier .titems { grid-template-columns: 1fr; padding: 6px; }
+}
+
+/* Spoilers masqués (réglage « Masquer les spoilers ») */
+.nospoil .spoil:not(.shown) { filter: blur(6px); cursor: pointer; user-select: none; transition: filter .2s; }
+.nospoil .spoil:not(.shown):hover { filter: blur(4px); }
+.spoil:focus-visible { outline: 2px solid var(--accent, #ff4fa3); outline-offset: 2px; border-radius: 4px; }
+.spoilchk { white-space: nowrap; }
+.report { margin-left: auto; font-size: .78rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.report::before { content: "⚑ "; }
+.report:hover { color: var(--text, #fff); text-decoration: underline; }

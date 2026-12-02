@@ -4178,5 +4178,409 @@ window.GTA6.vehicles = {
     "https://gta6wiki.eu/vehicles/all/"
    ]
   }
- ]
+ ],
+ "tierList": {
+  "criteria": "Utilité en mode histoire : vitesse et accélération (notes du jeu sur 10), tenue de route, robustesse et facilité d'obtention (emplacement, traceur, coût d'immatriculation).",
+  "entries": [
+   {
+    "name": "Andrew Node's Thrax",
+    "tier": "S",
+    "why": "Voiture la mieux notée en vitesse (9,2/10, accélération 8,9), sans alarme ni traceur ; garage du manoir d'Andrew Node à Starfish Island, immatriculation 70 000 $.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/"
+    ]
+   },
+   {
+    "name": "Seaspray Emerus",
+    "tier": "S",
+    "why": "Vitesse 8,9/10, en tête des classements Dexerto ; garage résidentiel au nord-ouest de Capri, mais traceur avancé et 59 900 $ d'immatriculation.",
+    "confidence": "high",
+    "sources": [
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/",
+     "https://www.dexerto.fr/gta/voitures-motos-les-plus-rapides-gta-6-1664740/",
+     "https://www.dexerto.com/wikis/gta-6/vehicle-tier-lists/"
+    ]
+   },
+   {
+    "name": "Black Widow Emerus",
+    "tier": "S",
+    "why": "Vitesse 8,9/10 et meilleur total de stats ex aequo chez Dexerto ; dans un conteneur du port de Vice City (coupe-cadenas requis), immatriculation 29 900 $ seulement.",
+    "confidence": "high",
+    "sources": [
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/",
+     "https://www.dexerto.com/wikis/gta-6/vehicle-tier-lists/"
+    ]
+   },
+   {
+    "name": "Dante's Vitello",
+    "tier": "S",
+    "why": "La supercar qui tient le mieux la route, idéale pour les fuites (vitesse 8,6) ; manoir de Dante à Starfish Island, cloneur de clés nécessaire.",
+    "confidence": "high",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles",
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/",
+     "https://www.dexerto.fr/gta/voitures-motos-les-plus-rapides-gta-6-1664740/",
+     "https://www.dexerto.com/wikis/gta-6/vehicle-tier-lists/"
+    ]
+   },
+   {
+    "name": "Thrax",
+    "tier": "S",
+    "why": "Supercar de série la plus rapide (vitesse 8,7, accélération 8,6) ; sur les porte-voitures du Boone Speedway à Hamlet, mais traceur avancé et immatriculation la plus chère (100 000 $).",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/"
+    ]
+   },
+   {
+    "name": "Emerus",
+    "tier": "S",
+    "why": "Meilleure tenue de route de série et vitesse 8,3, première des voitures de série chez Dexerto ; apparaît rarement, dans les quartiers riches.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/",
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/"
+    ]
+   },
+   {
+    "name": "Vitello",
+    "tier": "S",
+    "why": "Meilleure accélération des voitures de série (8,4) et première du classement « meilleures voitures » de Dexerto ; alarme et traceur avancé, immatriculation 43 750 $.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/",
+     "https://www.dexerto.com/wikis/gta-6/vehicle-tier-lists/"
+    ]
+   },
+   {
+    "name": "Royal Ruby Emerus",
+    "tier": "A",
+    "why": "Vitesse 8,6, sans traceur et seulement 29 900 $ d'immatriculation ; au manoir de Vespucci Island.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/",
+     "https://www.dexerto.fr/gta/voitures-motos-les-plus-rapides-gta-6-1664740/",
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/"
+    ]
+   },
+   {
+    "name": "Honeycomb Emerus",
+    "tier": "A",
+    "why": "Vitesse 8,9 comme les meilleures Emerus et facile à trouver devant Dolos Exotic Car Rental, mais traceur avancé.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/"
+    ]
+   },
+   {
+    "name": "Furia",
+    "tier": "A",
+    "why": "Bonne note sur route et très présente dans les classements ; circule près de Peacock Estates et de NINE1NINE.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Itali RSX",
+    "tier": "A",
+    "why": "Vitesse 7,5 et bonne tenue hors route pour une supercar, mais perd du terrain sur autoroute ; traceur avancé.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Gauntlet Hellfire",
+    "tier": "A",
+    "why": "Meilleure muscle car en vitesse et accélération, mais virages approximatifs et peu robuste.",
+    "confidence": "high",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Comet S2",
+    "tier": "A",
+    "why": "Vitesse 7,7, accélération 8,0 : sportive équilibrée, un peu courte en ligne droite.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Tempesta",
+    "tier": "A",
+    "why": "Vitesse 7,6, très facile à conduire ; louable pour les courses et présente sur la liste de Randy.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Zorrusso",
+    "tier": "A",
+    "why": "Meilleure tenue hors route des supercars ; obtenue dans la mission « Clonin' Keys, Makin' Gs » et comptée dans la liste de Randy.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Banshee",
+    "tier": "A",
+    "why": "Sportive de la liste de Randy, bien notée en vitesse et accélération.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.aoeah.com/news/4946--gta-6-car-tier-list--fastest-cars--best-vehicles-early--endgame"
+    ]
+   },
+   {
+    "name": "Burnished Alvino",
+    "tier": "A",
+    "why": "Moto la plus rapide du jeu (7,6/10), sans traceur ni cloneur ; garage à Starfish Island, gare à la sécurité.",
+    "confidence": "high",
+    "sources": [
+     "https://insider-gaming.com/top-10-fastest-motorcycles-gta-6-all-locations/",
+     "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/"
+    ]
+   },
+   {
+    "name": "Alvino V1",
+    "tier": "A",
+    "why": "Superbike de série en tête chez Dexerto (vitesse 6,9) ; peut apparaître devant Chuck's Tackle and Bait Shop à Key Lento.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.dexerto.fr/gta/voitures-motos-les-plus-rapides-gta-6-1664740/",
+     "https://www.dexerto.com/wikis/gta-6/vehicle-tier-lists/",
+     "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/"
+    ]
+   },
+   {
+    "name": "Caracara 4x4",
+    "tier": "A",
+    "why": "Pick-up rapide et excellent hors route, avec 6 places de sacs de butin ; dans un complexe gardé au nord de Port Gellhorn.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.sortiraparis.com/en/what-to-do-in-paris/gaming/articles/359174-gta-6-the-best-cars-and-where-to-find-them"
+    ]
+   },
+   {
+    "name": "Dominator Buggy '67",
+    "tier": "A",
+    "why": "Tout-terrain plus rapide que l'Outlaw ; bonus de l'Édition Ultime, obtenu au chapitre 2 via la course de Wyman.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.sortiraparis.com/en/what-to-do-in-paris/gaming/articles/359174-gta-6-the-best-cars-and-where-to-find-them"
+    ]
+   },
+   {
+    "name": "Outlaw",
+    "tier": "A",
+    "why": "Meilleure maniabilité hors route, assez petit pour les forêts denses, mais lent et peu pratique sur l'asphalte ; près du lac Cottonmouth.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles"
+    ]
+   },
+   {
+    "name": "Squalo",
+    "tier": "A",
+    "why": "Bateau rapide et maniable qui passe dans les canaux des Grassrivers ; Édition Ultime, cloneur de clés requis.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles"
+    ]
+   },
+   {
+    "name": "Dodo",
+    "tier": "A",
+    "why": "Meilleur avion pour les longs trajets : hydravion discret qui se pose sur l'eau, contrairement aux jets qui attirent l'armée.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles"
+    ]
+   },
+   {
+    "name": "Infernus '96",
+    "tier": "B",
+    "why": "Vitesse 7,1 de série mais meilleure adhérence hors route des supercars ; sur la liste de Randy.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html"
+    ]
+   },
+   {
+    "name": "Coquette D10",
+    "tier": "B",
+    "why": "Accélération de premier plan mais classée B chez Power Up, S chez Dexerto ; conteneur rouge sur les docks ouest de Waxman Island.",
+    "confidence": "low",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "Neon",
+    "tier": "B",
+    "why": "Électrique à 4 places, vitesse 7,1, mais lourde dans les virages serrés.",
+    "confidence": "low",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/",
+     "https://www.dexerto.com/wikis/gta-6/fastest-cars/"
+    ]
+   },
+   {
+    "name": "V-STR",
+    "tier": "B",
+    "why": "Berline la plus rapide, mais sous-vire si on entre trop vite en virage.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/"
+    ]
+   },
+   {
+    "name": "SFB 1000",
+    "tier": "B",
+    "why": "Moto de série la plus rapide (7,1) et robuste, mais classée C par Power Up pour son contrôle hors route ; apparitions aléatoires.",
+    "confidence": "low",
+    "sources": [
+     "https://insider-gaming.com/top-10-fastest-motorcycles-gta-6-all-locations/",
+     "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/",
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/"
+    ]
+   },
+   {
+    "name": "Carbon RS",
+    "tier": "B",
+    "why": "Vitesse 6,7, plus facile à diriger que la plupart des superbikes ; peut apparaître devant l'appartement de Tyron.",
+    "confidence": "medium",
+    "sources": [
+     "https://games.gg/grand-theft-auto-vi/guides/fastest-motorcycles-in-gta-6/",
+     "https://www.dexerto.fr/gta/voitures-motos-les-plus-rapides-gta-6-1664740/"
+    ]
+   },
+   {
+    "name": "Sultan",
+    "tier": "B",
+    "why": "Bon compromis vitesse/coffre (4 sacs), classée S par Oslink mais B par AOEAH ; parking du Gellhorn Raceway.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.aoeah.com/news/4946--gta-6-car-tier-list--fastest-cars--best-vehicles-early--endgame"
+    ]
+   },
+   {
+    "name": "Contender",
+    "tier": "B",
+    "why": "Camion qui encaisse chocs et balles, treuil pour arracher les distributeurs ; lent, traceur avancé (liste de Randy pour l'immatriculer).",
+    "confidence": "medium",
+    "sources": [
+     "https://www.redbull.com/us-en/gta-6-best-vehicles"
+    ]
+   },
+   {
+    "name": "Toros",
+    "tier": "C",
+    "why": "Meilleur SUV hors route, mais encombrant en ville et loin des sportives en vitesse.",
+    "confidence": "medium",
+    "sources": [
+     "https://powerupgaming.co.uk/2026/11/25/gta-6-car-tier-list-fastest-vehicles-ranked-wpdts-month-name-wpdts-year/"
+    ]
+   },
+   {
+    "name": "PMP 700",
+    "tier": "C",
+    "why": "Berline pratique (4 places, 4 sacs) mais sans performances : B chez Oslink, C chez AOEAH.",
+    "confidence": "low",
+    "sources": [
+     "https://www.oslink.io/blog/guide/grand-theft-auto-6-vehicle-tier-list.html",
+     "https://www.aoeah.com/news/4946--gta-6-car-tier-list--fastest-cars--best-vehicles-early--endgame"
+    ]
+   },
+   {
+    "name": "Parkland '71",
+    "tier": "C",
+    "why": "Maladroite en ville comme sur terre (route 3,2, vitesse 3,5).",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Woodland '85",
+    "tier": "C",
+    "why": "Un peu plus vive que les pires (vitesse 3,8), mais 7 400 $ d'immatriculation pour un break lent.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Reclaimer",
+    "tier": "D",
+    "why": "Parmi les pires tenues de route (route 2,9, vitesse 2,6) pour 7 500 $ d'immatriculation.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Emperor '85",
+    "tier": "D",
+    "why": "Tenue de route 2,7 et vitesse 3,3 : trop lente pour semer la police.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Bobcat 500 '55",
+    "tier": "D",
+    "why": "Lourde (route 3,1, accélération 2,6) et 14 750 $ d'immatriculation difficiles à justifier.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Hustler '32",
+    "tier": "D",
+    "why": "Se conduit « comme un bus » (accélération 2,7) et coûte 21 900 $ à immatriculer.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   },
+   {
+    "name": "Slamvan '56",
+    "tier": "D",
+    "why": "Conduite médiocre (route 3,2, vitesse 3,2) pour 17 500 $ d'immatriculation.",
+    "confidence": "medium",
+    "sources": [
+     "https://gurugamer.com/pc-console/cars-to-skip-in-gta-6-the-7-worst-handling-options-27646"
+    ]
+   }
+  ]
+ }
 };
