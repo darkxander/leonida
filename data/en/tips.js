@@ -273,7 +273,7 @@ window.GTA6.tips = {
     },
     {
      "title": "The loot bag duplication glitch (viral)",
-     "text": "Widely shared on TikTok and YouTube: crouch, drop a stash bag from the weapon wheel and pick it back up without moving, and its value goes up. Each pickup adds the starting value ($10,000, $20,000, $30,000…) and it stops after about a dozen pickups: sell the bag and start again. Insider Gaming says it tested it successfully after the November 30 update, whose notes don't mention the glitch.",
+     "text": "Widely shared on TikTok and YouTube: crouch, drop a stash bag from the weapon wheel and pick it back up without moving, and its value goes up. Each pickup adds the starting value ($10,000, $20,000, $30,000…) and it stops after about a dozen pickups: sell the bag and start again. Insider Gaming says it tested it successfully after the November 30 update, whose notes don't mention the glitch. Other outlets confirm it after the patch, with inconsistent results: the value can also drop.",
      "why": "Still works according to the press, but will probably be patched; do it on a separate save if you try it, because it strips the game's economy of its point.",
      "platform": "tiktok",
      "confidence": "verified",
@@ -281,20 +281,23 @@ window.GTA6.tips = {
       "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
       "https://www.tiktok.com/@joeyrahmz/video/7709684305974398228",
       "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html",
-      "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/"
+      "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/",
+      "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969"
      ],
-     "_k": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger ferait doubler sa valeur à chaque cycle (un sac de 10 000 $ monterait à plusieurs centaines de milliers en une minute). Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch."
+     "_k": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmente sa valeur. Chaque reprise ajoute la valeur de départ (10 000, 20 000, 30 000 $…) et l'effet s'arrête après une douzaine de reprises : on vend alors le sac et on recommence. Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch. D'autres médias confirment après le patch, avec des résultats irréguliers : la valeur peut aussi redescendre."
     },
     {
-     "title": "The Apollo Aggregates loot loop",
-     "text": "From Chapter 2 on, at the Apollo Aggregates site: stashing the loot in your car, saving and then reloading the same slot supposedly makes the loot respawn (about $10,000 per run). Moving about 800 m away and coming back supposedly gives the same result.",
-     "why": "A more low-key alternative to the bag glitch, reported as working by a community database.",
+     "title": "The Apollo Aggregates loot loop (fixed)",
+     "text": "From Chapter 2 on, at the Apollo Aggregates site: stashing the loot in your car, saving and then reloading the same slot supposedly makes the loot respawn (about $10,000 per run). Moving about 800 m away and coming back supposedly gives the same result. The 30 November patch broke it: the loot no longer respawns on reload.",
+     "why": "No point trying it since 30 November.",
      "platform": "youtube",
-     "confidence": "single",
+     "confidence": "verified",
      "sources": [
-      "https://meowdb.com/gta6/glitches"
+      "https://meowdb.com/gta6/glitches",
+      "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969",
+      "https://stealthygaming.com/gta-6-money-glitch/"
      ],
-     "_k": "À partir du chapitre 2, sur le site Apollo Aggregates : ranger le butin dans sa voiture, sauvegarder puis recharger le même emplacement ferait réapparaître le butin (environ 10 000 $ par passage). S'éloigner d'environ 800 m puis revenir donnerait le même résultat."
+     "_k": "À partir du chapitre 2, sur le site Apollo Aggregates : ranger le butin dans sa voiture, sauvegarder puis recharger le même emplacement ferait réapparaître le butin (environ 10 000 $ par passage). S'éloigner d'environ 800 m puis revenir donnerait le même résultat. Le patch du 30 novembre l'a rendue inopérante : le butin ne réapparaît plus au rechargement."
     },
     {
      "title": "The parrot that rats out a cash stash",
@@ -471,6 +474,31 @@ window.GTA6.tips = {
       "https://www.begeek.fr/gta-6-cette-astuce-permet-enfin-de-garder-un-vehicule-de-flic-443479"
      ],
      "_k": "Dans le comté de Mariana, un Construction Bison apparaît parfois en version shérif. Le jeu le traite comme un Bravado Bison ordinaire : on peut l'enregistrer dans un atelier, avec livrée, sirènes et radio. Si c'est la version chantier qui sort, alternez entre Jason et Lucia éloignés l'un de l'autre pour relancer l'apparition. Ne le repeignez pas (livrée perdue) ; les sirènes ne font pas se ranger le trafic."
+    },
+    {
+     "title": "Impound lot: the alarm sounds again",
+     "text": "During the first week you could break into the impound lot without triggering an alarm; the 30 November patch fixed that. Taking your car back for free now draws the police, while using Scooter Bros (about $600) gives no stars. According to one guide, a Scooter Bros delivery may however confiscate loot left in the trunk.",
+     "why": "Choose based on what is in the trunk: with loot, break in yourself and flee; without it, paying is safer.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://screenrant.com/gta-6-update-impound-glitch-fix/",
+      "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size",
+      "https://pro-gamer.gg/how-to-get-car-out-of-impound-gta-6-scooter-bros-fee-stealth-break-in-guide/"
+     ],
+     "_k": "Pendant la première semaine, on pouvait forcer la fourrière sans déclencher d'alarme ; le patch du 30 novembre a corrigé ce point. Récupérer sa voiture gratuitement attire maintenant la police, alors que passer par Scooter Bros (environ 600 $) ne donne aucune étoile. Selon un guide, la livraison par Scooter Bros peut toutefois faire confisquer le butin laissé dans le coffre."
+    },
+    {
+     "title": "Talk a cop down to clear one star",
+     "text": "With a single star, holster your weapon, hold L2 on the officer and pick the peaceful option (Defuse): if it works, the star disappears. It no longer works once officers have opened fire.",
+     "why": "A minor offence can be settled in seconds without a chase or an outfit change.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
+      "https://space4games.com/en/games-en/gta-6-lower-wanted-level-guide/"
+     ],
+     "_k": "Avec une seule étoile, rangez votre arme, maintenez L2 sur l'agent et choisissez l'option pacifique (« Désamorcer ») : si elle réussit, l'étoile disparaît. Ça ne marche plus une fois que les policiers ont ouvert le feu."
     }
    ]
   },
@@ -643,6 +671,18 @@ window.GTA6.tips = {
       "https://gta6.house/guides/gta-6-myths-debunked"
      ],
      "_k": "Les armes à feu sont bloquées à l'intérieur de tous les établissements du jeu (hors braquage et missions). Ce n'est ni un bug ni une restriction propre à un lieu."
+    },
+    {
+     "title": "Whistling to isolate a guard finally works",
+     "text": "While sneaking, hold L2 aimed at an enemy and accept the whistle prompt (Triangle according to most guides): they walk toward you alone. Before 30 November the whistle often attracted nobody; the patch fixes this, along with throwing knives and unarmed takedowns not triggering.",
+     "why": "If the whistle seemed useless at launch, try again: it lets you take guards out one by one without alerting the group.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
+      "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
+     ],
+     "_k": "En infiltration, maintenez L2 en visant un ennemi puis validez l'invite de sifflet (Triangle d'après la plupart des guides) : il vient vers vous, seul. Avant le 30 novembre, le sifflet n'attirait souvent personne ; le patch corrige ce bug ainsi que les couteaux de lancer et les éliminations au corps à corps qui ne se déclenchaient pas."
     }
    ]
   },
@@ -859,6 +899,30 @@ window.GTA6.tips = {
       "https://www.gta-xtreme.com/en/gta-6-buy-planes-and-boats"
      ],
      "_k": "Au lancement, aucun concessionnaire de bateaux ou d'avions, aucun hangar ni marina achetable n'a été trouvé, et on ne peut pas enregistrer ces engins. Options gratuites : le bateau de Jason à son ponton de Key Lento, et un avion d'épandage Bottcher Duster sur une petite piste de Boundary Road (comté de Mariana), à environ 1,4 km de la maison de Jason."
+    },
+    {
+     "title": "Fuel matters: watch the gauge",
+     "text": "Nearly every vehicle uses fuel; a full tank lasts about 18 to 29 minutes of driving in one test. The game warns at half a tank and near empty; at a pump, open Services, choose Refuel and hold R2 (about ten seconds). Electric cars use a charger, and stolen cars often start with a partly empty tank.",
+     "why": "Running dry mid-chase or far from anything costs you the car and a lot of time.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://timesaver.gg/blog/gta-6-fuel",
+      "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
+     ],
+     "_k": "Presque tous les véhicules consomment du carburant ; un plein dure environ 18 à 29 minutes de conduite selon un test. Le jeu prévient à mi-réservoir puis à la réserve ; à la pompe, ouvrez Services, choisissez Faire le plein et maintenez R2 (une dizaine de secondes). Les voitures électriques se rechargent à une borne, et une voiture volée part souvent avec un réservoir entamé."
+    },
+    {
+     "title": "Pump repairs: fine for bodywork, not for the engine",
+     "text": "The station Services menu also offers a repair: a few tens of dollars for light dents. For a damaged engine, the bill tops $700 without a full fix; use a Pay 'N' Spray or a mod shop instead.",
+     "why": "You get quick, cheap fixes on the road without paying a fortune for a partial result.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://timesaver.gg/blog/gta-6-fuel",
+      "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
+     ],
+     "_k": "Le menu Services des stations propose aussi une réparation : quelques dizaines de dollars pour des bosses légères. Pour un moteur abîmé, la facture dépasse 700 $ sans réparation complète ; passez plutôt par un Pay 'N' Spray ou un garage de modification."
     }
    ]
   },
@@ -974,6 +1038,18 @@ window.GTA6.tips = {
       "https://www.6cheats.com/en/guides/gta-6-get-fat-weight-gain-food-gym"
      ],
      "_k": "Un test montre la Force de Jason passer du niveau 4 en fin de chapitre 1 au niveau 1 au début du chapitre 2 (charge au squat passée d'environ 143 kg à 102 kg), alors que Cardio et Concentration restent. Plus généralement, sauter régulièrement les séances fait baisser Force et Cardio ; la Concentration ne baisse jamais."
+    },
+    {
+     "title": "Lucia's steroids (Making Gainz)",
+     "text": "In the Making Gainz mission (Chapter 4, Lucia), Nate offers steroids during the workout; the default choice is to refuse. Accepting maxes out Lucia's muscle stat and makes the gym mini-games easier, with no known story consequence. Guides disagree on how long it lasts (permanent or lost without training), so save first.",
+     "why": "The choice lastingly changes Lucia's look and is made with a single button press.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://en.gamegpu.com/news/igry/v-gta-6-nashli-skrytuyu-vozmozhnost-izmenit-fizicheskuyu-formu-lyusii",
+      "https://www.gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it"
+     ],
+     "_k": "Dans la mission Making Gainz (chapitre 4, Lucia), Nate propose des stéroïdes pendant l'entraînement ; le choix par défaut est de refuser. Accepter pousse la musculature de Lucia au maximum et facilite les mini-jeux de la salle, sans conséquence connue sur l'histoire. Les guides divergent sur la durée de l'effet (définitif ou perdu sans entraînement), donc sauvegardez avant."
     }
    ]
   },
@@ -1207,6 +1283,30 @@ window.GTA6.tips = {
       "https://kotaku.com/grand-theft-auto-robbery-heist-strategies-clips-beer-can-cops-2001002134"
      ],
      "_k": "Trois réflexes de braqueur partagés par des joueurs"
+    },
+    {
+     "title": "Robberies: no more wait between threats",
+     "text": "An unlisted change spotted on Reddit: since the 30 November update, the Threaten prompt comes back instantly, whereas it used to need a few seconds. You can now keep pressuring the clerk during a store robbery.",
+     "why": "Store robberies go faster, which cuts the time spent on site before the police arrive.",
+     "platform": "reddit",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
+      "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
+     ],
+     "_k": "Changement absent des notes de patch repéré sur Reddit : depuis la mise à jour du 30 novembre, l'invite « Menacer » se réactive sans délai, alors qu'il fallait patienter quelques secondes. On peut donc presser le caissier en continu pendant un braquage de magasin."
+    },
+    {
+     "title": "Races: hang back, then strike late",
+     "text": "A widely discussed Reddit tip: rivals speed up when you lead, so sit in 2nd or 3rd, keep the car clean, and only overtake in the last 10 to 30 percent, saving nitrous for the final straight. To try again, restart from the pause menu: according to one guide, Retry on the results screen charges the entry fee again.",
+     "why": "The AI has no time to catch up, and you avoid its ramming early in the race.",
+     "platform": "reddit",
+     "confidence": "verified",
+     "sources": [
+      "https://www.notebookcheck.net/GTA-6-This-unusual-trick-makes-winning-races-easier.1466631.0.html",
+      "https://timesaver.gg/blog/gta-6-races"
+     ],
+     "_k": "Astuce très discutée sur Reddit : les adversaires accélèrent quand vous menez, alors restez en 2e ou 3e position, au propre, et ne doublez que dans les 10 à 30 derniers pour cent, nitro gardée pour la dernière ligne droite. Pour réessayer, recommencez depuis le menu pause : selon un guide, le bouton Réessayer de l'écran de résultats refait payer l'inscription."
     }
    ]
   },
@@ -1306,6 +1406,18 @@ window.GTA6.tips = {
       "https://www.thebiglead.com/gta-6-tips-the-game-doesnt-tell-you/"
      ],
      "_k": "En surface, un clic sur le stick donne une accélération, un second la vitesse maximale, au prix de l'endurance. Quand elle est vide, plongez : sous l'eau, c'est la capacité pulmonaire qui est utilisée, ce qui double à peu près la durée de nage rapide."
+    },
+    {
+     "title": "Ask the clerk for Zombix",
+     "text": "Zombix, the healing item you can use mid-fight, is not on the shelves: in a convenience store (247, LTD, Globe Oil, Ramon's Groceries…), hold L2 on the clerk then Triangle to browse. It costs $15 and is used from the item wheel (L1).",
+     "why": "It is the cheapest healing to carry before a mission or a robbery.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://allthings.how/gta-6-where-to-buy-zombix-convenience-stores/",
+      "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016"
+     ],
+     "_k": "Le Zombix, objet de soin utilisable en combat, n'est pas en rayon : dans une supérette (247, LTD, Globe Oil, Ramon's Groceries…), maintenez L2 sur le caissier puis Triangle pour voir sa liste. Il coûte 15 $ et se prend ensuite depuis la roue d'objets (L1)."
     }
    ]
   },
@@ -1405,6 +1517,18 @@ window.GTA6.tips = {
       "https://thegta6map.com/articles/gta-6-hidden-weapons-locations"
      ],
      "_k": "À l'avant-poste de recherche du sud-ouest de Pelican Valley : rétablir le courant, trouver le mot de passe de l'ordinateur, lire la note du chercheur pour le code du coffre (un peu plus de 1 000 $ et le code du ponton), puis récupérer la mitraillette unique Crabshack VF5 dans le bâtiment du quai."
+    },
+    {
+     "title": "The locked room at Evergreen Cabin (code 7304)",
+     "text": "After Chapter 2, photograph with the phone (reading is not enough) two emails: Marcus Fielding's in the back office of Poppers Convenience in Watson Bay, and Zanda Burg's in the underwater BURG facility west of Mile Zero Air Station. The upstairs keypad at Evergreen Cabin, on the west shore of Lake Tallaloko, then accepts code 7304. Inside: the Tallaloko Knife and jewellery worth over $60,000.",
+     "why": "It is the payoff of the horse monument mystery, with a unique weapon and a big haul.",
+     "platform": "reddit",
+     "confidence": "verified",
+     "sources": [
+      "https://gta6.house/guides/gta-6-horse-statue-mystery-hidden-room-code",
+      "https://www.magicgameworld.com/gta-6-evergreen-cabin-code-tallaloko-knife-guide/"
+     ],
+     "_k": "Après le chapitre 2, photographiez avec le téléphone (les lire ne suffit pas) deux e-mails : celui de Marcus Fielding dans l'arrière-boutique de Poppers Convenience à Watson Bay, et celui de Zanda Burg dans la station sous-marine BURG, à l'ouest de Mile Zero Air Station. Le pavé de l'étage d'Evergreen Cabin, sur la rive ouest du lac Tallaloko, accepte alors le code 7304. À l'intérieur : le couteau Tallaloko et des bijoux d'une valeur de plus de 60 000 $."
     }
    ]
   },
@@ -1510,6 +1634,18 @@ window.GTA6.tips = {
       "https://meowdb.com/gta6/glitches"
      ],
      "_k": "Un rapport communautaire décrit une manipulation : régler la console en 60 Hz, lancer le jeu, passer en 120 Hz quand les six étoiles de l'intro apparaissent, puis redémarrer le jeu depuis le Guide. Le jeu tournerait plus vite hors cinématiques. Sauvegardez avant."
+    },
+    {
+     "title": "Photo Studio zooms closer since the patch",
+     "text": "Another unannounced change spotted by a player: the Photo Studio camera can now get much closer, to the point that the character leaves the frame. There is still no true free camera.",
+     "why": "It allows close-ups of scenery or vehicle details that were impossible before 30 November.",
+     "platform": "reddit",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
+      "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
+     ],
+     "_k": "Autre changement non annoncé repéré par un joueur : la caméra de Photo Studio peut maintenant s'approcher bien plus près, au point que le personnage sort du cadre. Il n'y a toujours pas de vraie caméra libre."
     }
    ]
   },
@@ -1631,6 +1767,29 @@ window.GTA6.tips = {
       "https://meowdb.com/gta6/glitches"
      ],
      "_k": "Recommencer une mission qui contient une arme unique peut la faire disparaître, et les variantes ne sont pas toujours comptées dans les statistiques. Sauvegardez avant ces missions."
+    },
+    {
+     "title": "Endless sunshine on PS5: clear the cache",
+     "text": "If the weather stays stuck on sunny despite the fixes, turn the PS5 off, boot into Safe Mode (hold the button until the second beep), choose option 6 to clear the cache, then relaunch the game. Players report rain returning straight away.",
+     "why": "It is safe for your saves and does not require waiting for another patch.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://www.vice.com/en/article/how-to-fix-gta-6s-weather-glitch-without-waiting-for-another-rockstar-update/",
+      "https://time.news/rockstar-games-patches-gta-6-autosave-bug-weather-stuck-in-endless-sunshine-fixed/"
+     ],
+     "_k": "Si la météo reste bloquée au beau fixe malgré les correctifs, éteignez la PS5, démarrez en mode sans échec (maintenir le bouton jusqu'au second bip), choisissez l'option 6 pour vider le cache, puis relancez le jeu. Des joueurs disent avoir vu la pluie revenir aussitôt."
+    },
+    {
+     "title": "Small bugs, player-voted workarounds",
+     "text": "Jason stays naked after a shower: sleep at the apartment. The long gun vanished from the trunk: select the empty long-gun slot and cycle it. The Power Play whiteboard won't flip: fully close the game (not Rest Mode), relaunch and go back to the planning room.",
+     "why": "Most player votes confirm these fixes, while reloading an older save works less well.",
+     "platform": "reddit",
+     "confidence": "single",
+     "sources": [
+      "https://gta6bugs.com/news/gta-6-which-fixes-work-week-3-player-data"
+     ],
+     "_k": "Jason reste nu après la douche : dormez dans l'appartement. L'arme longue a disparu du coffre : sélectionnez l'emplacement d'arme longue vide et faites-le défiler. Le tableau de Power Play ne se retourne pas : fermez complètement le jeu (pas le mode repos), relancez et retournez dans la salle de préparation."
     }
    ]
   },
@@ -1811,6 +1970,18 @@ window.GTA6.tips = {
       "https://www.gtabase.com/articles/gta-6/when-is-gta-6-online-coming-out"
      ],
      "_k": "La date du 3 décembre qui circule est une simple extrapolation de l'écart de deux semaines entre GTA V et GTA Online en 2013. Aucune fuite ni annonce ne la soutient."
+    },
+    {
+     "title": "FALSE: the 'GTA VI Online in March 2027' press release",
+     "text": "The 'Rockstar press release' posted on X on 24 November was AI-generated: its author admitted it, the image footer names the model used, its financial figures do not match Take-Two's, and its last line admits no date exists. Rockstar has announced no date or name for an online mode.",
+     "why": "Official news always comes through Rockstar's Newswire and accounts, never through a bare screenshot.",
+     "platform": "x",
+     "confidence": "debunked",
+     "sources": [
+      "https://mobstersdaily.com/blogs/articles/gta-6-online-march-2027-fake",
+      "https://thegameextras.com/guides/gta-6-online-march-2027-leak-is-fake-when-is-gta-6-online-actually-coming-out/"
+     ],
+     "_k": "Le « communiqué de Rockstar » diffusé sur X le 24 novembre a été généré par une IA : son auteur l'a reconnu, le pied d'image cite le modèle utilisé, ses chiffres financiers ne correspondent pas à ceux de Take-Two et sa dernière ligne admet qu'aucune date n'existe. Rockstar n'a annoncé ni date, ni nom pour un mode en ligne."
     }
    ]
   }
@@ -2013,4 +2184,5 @@ window.GTA6.tips = {
    "https://www.newsminimalist.com/articles/gta-6-online-rumors-debunked-no-completion-requirement-for-multiplayer-access-8bbcef6d"
   ]
  }
-};
+}
+;
