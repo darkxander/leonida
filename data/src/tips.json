@@ -1646,6 +1646,16 @@
      "sources": [
       "https://gta6bugs.com/news/gta-6-which-fixes-work-week-3-player-data"
      ]
+    },
+    {
+     "title": "Chapitre 5 : garde-robe vide au début de « Bird in the Hand »",
+     "text": "Au début de cette mission, le jeu demande de s'habiller, mais chez certains joueurs la garde-robe ne propose que « Quitter » et l'histoire est bloquée. Le patch du 30 novembre ne corrige pas ce bug, et redémarrer, recharger un checkpoint ou réinstaller n'y change rien. Les joueurs touchés ont souvent acheté beaucoup de vêtements, sans que la cause soit confirmée ; une seule personne dit s'en être sortie en changeant de personnage.",
+     "why": "Si vous n'êtes pas encore au chapitre 5, faites une sauvegarde manuelle à part avant cette mission : c'est elle qui vous permettra de continuer quand un patch corrigera le bug.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6bugs.com/news/gta-6-chapter-5-wardrobe-softlock-players-who-bought-lots-of-clothes"
+     ]
     }
    ]
   },
@@ -1821,6 +1831,59 @@
      "sources": [
       "https://mobstersdaily.com/blogs/articles/gta-6-online-march-2027-fake",
       "https://thegameextras.com/guides/gta-6-online-march-2027-leak-is-fake-when-is-gta-6-online-actually-coming-out/"
+     ]
+    },
+    {
+     "title": "FAUX : un patch est annoncé pour le 7 décembre",
+     "text": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour.",
+     "why": "Un patch peut sortir ce jour-là, mais rien d'officiel ne l'annonce : ne mettez pas votre partie en pause en l'attendant.",
+     "platform": "press",
+     "confidence": "debunked",
+     "sources": [
+      "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
+      "https://gta6bugs.com/patch-notes"
+     ]
+    },
+    {
+     "title": "FAUX : les patchs ont dégradé les graphismes",
+     "text": "Digital Foundry a comparé les mêmes scènes avant et après le patch du 23 novembre, sur PS5 Pro, PS5 et Xbox Series X : ombres, éclairage en ray tracing, textures, netteté et densité de foule n'ont pas changé. Ce que les joueurs remarquent vient de la météo, qui change plus souvent depuis le patch : les nuages adoucissent les ombres et ternissent les couleurs.",
+     "why": "Si l'image paraît plus terne, regardez le ciel avant d'accuser le patch. Le test ne couvre pas encore le patch du 30 novembre.",
+     "platform": "press",
+     "confidence": "debunked",
+     "sources": [
+      "https://comicbook.com/gaming/news/gta-6-graphical-downgrade-complaints-debunked-in-new-analysis/",
+      "https://www.pcguide.com/news/there-is-no-difference-gta-6-graphics-downgrade-reports-dismissed-with-new-side-by-side-comparison/"
+     ]
+    },
+    {
+     "title": "FAUX : GTA 6 vend votre profil psychologique aux assureurs",
+     "text": "Un compte X anonyme, présenté comme un ancien ingénieur de Rockstar, accuse un système « Lens » de noter les joueurs et de revendre ces profils à des assureurs ou des employeurs. Il n'a publié aucun document ni aucune capture réseau, la filiale qu'il cite n'apparaît dans aucun dépôt officiel de Take-Two, et il prétend que la manette mesure la pression sur les gâchettes alors que la DualSense n'en mesure que la position.",
+     "why": "La politique de confidentialité de Take-Two décrit la vraie collecte de données (dont de la publicité ciblée) ; c'est là qu'il faut regarder, pas sur un compte anonyme.",
+     "platform": "x",
+     "confidence": "debunked",
+     "sources": [
+      "https://www.notebookcheck.net/Viral-claim-says-GTA-6-profiles-players-for-insurers-and-employers-but-proof-is-missing.1457783.0.html",
+      "https://www.ibtimes.co.uk/gta-6-lens-player-profiling-allegations-unverified-1833975"
+     ]
+    },
+    {
+     "title": "FAUX : la photo de « l'équipe de développeuses de GTA VI »",
+     "text": "La photo de femmes devant une bannière GTA VI, partagée pour faire passer des messages sur le jeu, est un montage. L'original est une publication de Rockstar pour la Journée internationale des droits des femmes de 2019, devant les bureaux de Rockstar North à Édimbourg, avec une bannière Red Dead Redemption 2.",
+     "why": "Une recherche d'image inversée suffit souvent à démonter ce genre de visuel viral.",
+     "platform": "facebook",
+     "confidence": "debunked",
+     "sources": [
+      "https://www.cp24.com/news/entertainment/2026/12/03/fact-file-photo-of-women-used-to-spread-false-claims-about-grand-theft-auto/"
+     ]
+    },
+    {
+     "title": "FAUX : la carte de Street Trash III prouve un DLC Liberty City",
+     "text": "Un moddeur a exploré avec Jason la carte de Street Trash III: Dezombifier, le mini-jeu de la console de la planque, qui ressemble à Liberty City. Il a fallu des outils de modding : impossible d'y aller en jeu normal. Rockstar n'a rien annoncé, et une carte de mini-jeu détaillée ne prouve pas qu'une extension est prévue.",
+     "why": "Il n'y a rien à chercher dans votre partie, et aucune extension n'est annoncée.",
+     "platform": "press",
+     "confidence": "debunked",
+     "sources": [
+      "https://www.gamingbible.com/news/gta-6-player-load-explore-bonus-map-dlc-speculation-391782-20261204"
      ]
     }
    ]

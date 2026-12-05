@@ -2,9 +2,13 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publishes its update notes on its support site. Here they are in full, with what each patch actually changes for your game and the issues players still report.",
  "next": {
-  "text": "As of December 1, Rockstar hasn't announced another update. GTA Online for GTA 6 has no official date or window: the \"2027\" or \"March 2027\" claims going around don't come from Rockstar.",
+  "text": "As of December 5, no new update has been released or announced: the \"December 7 patch\" is press speculation. Coming from Rockstar: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
   "sources": [
-   "https://www.pushsquare.com/guides/gta-6-patch-notes"
+   "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
+   "https://gta6bugs.com/patch-notes",
+   "https://insider-gaming.com/music-of-gta-6-live-game-awards/",
+   "https://www.gtavice.net/news/rockstar-officially-announces-gta-vi-original-score-by-justice-coming-december-11",
+   "https://www.dexerto.com/gta/gta-6-pc-release-gets-a-fresh-update-as-take-two-targets-unofficial-port-3433882/"
   ]
  },
  "updates": [
@@ -261,4 +265,5 @@ window.GTA6.updates = {
    ]
   }
  ]
-};
+}
+;

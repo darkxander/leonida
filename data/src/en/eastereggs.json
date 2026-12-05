@@ -1921,6 +1921,67 @@
     "https://leonidahub.org/en/news/the-ufo-and-the-3-snipers-of-washington-beach-in-gta-6-where-it-starts-and-where-the-rifles-are"
    ],
    "_k": "L'OVNI et les trois tireurs de Washington Beach"
+  },
+  {
+   "name": "Rita, the Grayson psychic",
+   "category": "hidden-encounter",
+   "region": "Grayson, Lummox County",
+   "howToFind": "At night, go to the lit house with a 'Psychic' sign, past the gas station and Pay 'N' Spray in Grayson, and accept the palm reading. Her predictions draw on your save (story progress, side missions, the Jason-Lucia relationship, criminal profile) and hint at mysteries you may not have found yet, such as the pet cemetery or the Skunk Ape.",
+   "conditions": "Night only; she may be asleep on the first visit. One source says you must come alone and walk the last stretch (unconfirmed).",
+   "reward": "No known reward besides the optional $50 reading.",
+   "status": "confirmed",
+   "x": 30.6,
+   "y": 15.3,
+   "posConfidence": "low",
+   "sources": [
+    "https://www.gtabase.com/gta-6/characters/rita",
+    "https://www.bozokmedia.com/en/technology/2026/12/05/gta-6-features-a-mysterious-fortune-teller-who-knows-your-every-secret-465013/"
+   ],
+   "_k": "Rita, la voyante de Grayson"
+  },
+  {
+   "name": "Dogs that mourn their owner",
+   "category": "funny-detail",
+   "region": "Anywhere in Leonida",
+   "howToFind": "When a passer-by walking a dog is killed, the dog doesn't run off: it sniffs the body, drops its ears and lies down beside it, sometimes whining. If the owner is only knocked out, the dog tries to help. Watch from a distance.",
+   "conditions": "The dog turns aggressive if you get too close to the body. Reactions vary from one time to the next. The detail spread widely on X on 1 December.",
+   "reward": "None",
+   "status": "confirmed",
+   "sources": [
+    "https://sundayguardianlive.com/trending/watch-gta-6-viral-video-players-discover-what-dogs-do-after-their-owners-are-killed-this-heartbreaking-detail-is-leaving-gamers-emotional-331105",
+    "https://www.aol.com/articles/gta-6-players-left-heartbroken-082705000.html"
+   ],
+   "_k": "Les chiens qui pleurent leur maître"
+  },
+  {
+   "name": "The crashed plane and the UNDAUNTED yacht",
+   "category": "secret-reward",
+   "region": "Pelican Valley, then off Bobcat Key (Grassrivers)",
+   "howToFind": "A small smuggling plane has crashed on a bank in Pelican Valley, north-west of Key Lento. Read the pilot's notepad in the cockpit: it mentions Bobcat Key and a yacht called UNDAUNTED. Take the free small yellow boat at Bobcat Key and head due west: the yacht is abandoned, its lower deck covered in blood, with nobody aboard.",
+   "conditions": "The wreck is visible during the mission 'Swamped' or while collecting Donnie's lost packages. Don't confuse it with the random plane crash near Hamlet. One source places the yacht in Watson Bay.",
+   "reward": "About $650 in cash and three bricks of cocaine (about $1,200), close to $1,900.",
+   "status": "confirmed",
+   "x": 17.5,
+   "y": 65,
+   "posConfidence": "low",
+   "sources": [
+    "https://playgta6.co.uk/gta-6-plane-crash-location/",
+    "https://vicecitydb.org/secrets"
+   ],
+   "_k": "L'avion écrasé et le yacht UNDAUNTED"
+  },
+  {
+   "name": "The invisible car",
+   "category": "unsolved-mystery",
+   "region": "Northern Leonida (location unknown)",
+   "howToFind": "A Reddit player posted a short clip of Jason driving while seated in a completely invisible car. They say they found it in a northern warehouse, behind pallets that have to be moved with a forklift. Nobody has reproduced it yet.",
+   "conditions": "Unknown.",
+   "reward": "The vehicle, if it exists.",
+   "status": "rumor",
+   "sources": [
+    "https://opencritic.com/news/40814/somebody-just-found-an-invisible-car-in-gta-6"
+   ],
+   "_k": "La voiture invisible"
   }
  ]
 }
