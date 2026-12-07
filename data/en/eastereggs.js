@@ -1983,6 +1983,19 @@ window.GTA6.eastereggs = {
     "https://opencritic.com/news/40814/somebody-just-found-an-invisible-car-in-gta-6"
    ],
    "_k": "La voiture invisible"
+  },
+  {
+   "name": "The GTA III, Vice City and San Andreas toy cars",
+   "category": "reference-gta",
+   "region": "Leonida (location not given)",
+   "howToFind": "Toy cars based on vehicles from GTA III, Vice City and San Andreas are hidden in the scenery, according to a list of details picked up by the press.",
+   "conditions": "Exact location not given.",
+   "reward": "None, just a nod.",
+   "status": "rumor",
+   "sources": [
+    "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
+   ],
+   "_k": "Les petites voitures de GTA III, Vice City et San Andreas"
   }
  ]
 }

@@ -629,6 +629,16 @@ window.GTA6.tips = {
       "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
      ]
+    },
+    {
+     "title": "Voir les stats d'une arme avant de la ramasser",
+     "text": "Placez-vous au-dessus d'une arme au sol et maintenez L1 (LB sur Xbox) : ses statistiques s'affichent avant de la prendre. Pratique, car on ne porte que quatre armes à la fois.",
+     "why": "Évite de remplacer une bonne arme par une moins bonne sans le savoir.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ]
     }
    ]
   },
@@ -849,6 +859,16 @@ window.GTA6.tips = {
      "sources": [
       "https://timesaver.gg/blog/gta-6-fuel",
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
+     ]
+    },
+    {
+     "title": "Sangles de chargement et bateaux troués",
+     "text": "Tirer sur les sangles d'un camion fait tomber sa cargaison (elle se renverse aussi en cas d'accident). Un bateau percé sous la ligne de flottaison finit par couler.",
+     "why": "Une façon de bloquer une poursuite, et une raison de ménager son bateau.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
      ]
     }
    ]
@@ -1305,6 +1325,16 @@ window.GTA6.tips = {
       "https://allthings.how/gta-6-where-to-buy-zombix-convenience-stores/",
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016"
      ]
+    },
+    {
+     "title": "Endurance boostée : cocaïne et adrénaline",
+     "text": "Dans les versions internationales, consommer de la cocaïne depuis la roue d'objets donne environ 30 secondes d'endurance renforcée. Cette option manque dans les versions australienne et néo-zélandaise ; l'adrénaline, elle, booste l'endurance partout.",
+     "why": "Utile pour une fuite à pied ou une longue nage.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ]
     }
    ]
   },
@@ -1406,6 +1436,26 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/guides/gta-6-horse-statue-mystery-hidden-room-code",
       "https://www.magicgameworld.com/gta-6-evergreen-cabin-code-tallaloko-knife-guide/"
+     ]
+    },
+    {
+     "title": "Calmer les chiens de garde avec des friandises",
+     "text": "Donner une friandise pour animaux à un chien de garde le garde silencieux, ce qui aide à passer sans donner l'alerte. Le guide qui le rapporte ne précise pas quels magasins en vendent.",
+     "why": "Les aboiements trahissent souvent une approche discrète.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ]
+    },
+    {
+     "title": "Trains : les arrêter, les faire dérailler, les attaquer",
+     "text": "Une liste de détails reprise par la presse affirme qu'on peut arrêter les trains, les faire dérailler ou les braquer comme dans Red Dead Redemption. Aucune méthode précise n'est donnée.",
+     "why": "Si c'est confirmé, c'est un gros terrain de jeu en monde ouvert.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
      ]
     }
    ]

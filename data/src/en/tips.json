@@ -682,6 +682,17 @@
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
      ],
      "_k": "En infiltration, maintenez L2 en visant un ennemi puis validez l'invite de sifflet (Triangle d'après la plupart des guides) : il vient vers vous, seul. Avant le 30 novembre, le sifflet n'attirait souvent personne ; le patch corrige ce bug ainsi que les couteaux de lancer et les éliminations au corps à corps qui ne se déclenchaient pas."
+    },
+    {
+     "title": "Check a weapon's stats before picking it up",
+     "text": "Stand over a weapon on the ground and hold L1 (LB on Xbox): its stats appear before you take it. Handy, since you can only carry four weapons at once.",
+     "why": "Stops you swapping a good gun for a worse one without knowing.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ],
+     "_k": "Placez-vous au-dessus d'une arme au sol et maintenez L1 (LB sur Xbox) : ses statistiques s'affichent avant de la prendre. Pratique, car on ne porte que quatre armes à la fois."
     }
    ]
   },
@@ -922,6 +933,17 @@
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
      ],
      "_k": "Le menu Services des stations propose aussi une réparation : quelques dizaines de dollars pour des bosses légères. Pour un moteur abîmé, la facture dépasse 700 $ sans réparation complète ; passez plutôt par un Pay 'N' Spray ou un garage de modification."
+    },
+    {
+     "title": "Cargo straps and holed boats",
+     "text": "Shooting a truck's cargo straps spills its load (it also spills in a rollover). A boat holed below the waterline eventually sinks.",
+     "why": "A way to block a chase, and a reason to look after your boat.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
+     ],
+     "_k": "Tirer sur les sangles d'un camion fait tomber sa cargaison (elle se renverse aussi en cas d'accident). Un bateau percé sous la ligne de flottaison finit par couler."
     }
    ]
   },
@@ -1417,6 +1439,17 @@
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016"
      ],
      "_k": "Le Zombix, objet de soin utilisable en combat, n'est pas en rayon : dans une supérette (247, LTD, Globe Oil, Ramon's Groceries…), maintenez L2 sur le caissier puis Triangle pour voir sa liste. Il coûte 15 $ et se prend ensuite depuis la roue d'objets (L1)."
+    },
+    {
+     "title": "Stamina boosts: cocaine and adrenaline",
+     "text": "In international versions, taking cocaine from the item wheel gives about 30 seconds of boosted stamina. It's missing from the Australian and New Zealand versions; adrenaline boosts stamina everywhere.",
+     "why": "Useful for an escape on foot or a long swim.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ],
+     "_k": "Dans les versions internationales, consommer de la cocaïne depuis la roue d'objets donne environ 30 secondes d'endurance renforcée. Cette option manque dans les versions australienne et néo-zélandaise ; l'adrénaline, elle, booste l'endurance partout."
     }
    ]
   },
@@ -1528,6 +1561,28 @@
       "https://www.magicgameworld.com/gta-6-evergreen-cabin-code-tallaloko-knife-guide/"
      ],
      "_k": "Après le chapitre 2, photographiez avec le téléphone (les lire ne suffit pas) deux e-mails : celui de Marcus Fielding dans l'arrière-boutique de Poppers Convenience à Watson Bay, et celui de Zanda Burg dans la station sous-marine BURG, à l'ouest de Mile Zero Air Station. Le pavé de l'étage d'Evergreen Cabin, sur la rive ouest du lac Tallaloko, accepte alors le code 7304. À l'intérieur : le couteau Tallaloko et des bijoux d'une valeur de plus de 60 000 $."
+    },
+    {
+     "title": "Quiet guard dogs with pet treats",
+     "text": "Giving a pet treat to a guard dog keeps it quiet, which helps you slip past without raising the alarm. The guide reporting it doesn't say which shops sell them.",
+     "why": "Barking often gives away a stealthy approach.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
+     ],
+     "_k": "Donner une friandise pour animaux à un chien de garde le garde silencieux, ce qui aide à passer sans donner l'alerte. Le guide qui le rapporte ne précise pas quels magasins en vendent."
+    },
+    {
+     "title": "Trains: stop them, derail them, rob them",
+     "text": "A list of details picked up by the press claims trains can be stopped, derailed or robbed Red Dead Redemption-style. No exact method is given.",
+     "why": "If confirmed, it's a big open-world playground.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
+     ],
+     "_k": "Une liste de détails reprise par la presse affirme qu'on peut arrêter les trains, les faire dérailler ou les braquer comme dans Red Dead Redemption. Aucune méthode précise n'est donnée."
     }
    ]
   },

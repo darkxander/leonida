@@ -2,8 +2,10 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publishes its update notes on its support site. Here they are in full, with what each patch actually changes for your game and the issues players still report.",
  "next": {
-  "text": "As of December 5, no new update has been released or announced: the \"December 7 patch\" is press speculation. Coming from Rockstar: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
+  "text": "As of December 7, no new update has been released or announced: version 1.003 from November 30 is still the latest, and the \"December 7 patch\" was only press speculation. Coming from Rockstar: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
   "sources": [
+   "https://www.playstationinfo.de/en/2026/12/07/gta-6-is-the-next-update-coming-today-rockstar-could-continue-its-previous-release-rhythm/",
+   "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
    "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
    "https://gta6bugs.com/patch-notes",
    "https://insider-gaming.com/music-of-gta-6-live-game-awards/",
