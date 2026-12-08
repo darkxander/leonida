@@ -448,7 +448,8 @@ window.GTA6.tips = {
       "https://screenrant.com/gta-6-update-impound-glitch-fix/",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size",
       "https://pro-gamer.gg/how-to-get-car-out-of-impound-gta-6-scooter-bros-fee-stealth-break-in-guide/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Calmer un policier pour effacer une étoile",
@@ -459,7 +460,8 @@ window.GTA6.tips = {
      "sources": [
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
       "https://space4games.com/en/games-en/gta-6-lower-wanted-level-guide/"
-     ]
+     ],
+     "added": "2026-12-03"
     }
    ]
   },
@@ -628,7 +630,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Voir les stats d'une arme avant de la ramasser",
@@ -638,7 +641,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
-     ]
+     ],
+     "added": "2026-12-07"
     }
    ]
   },
@@ -848,7 +852,8 @@ window.GTA6.tips = {
      "sources": [
       "https://timesaver.gg/blog/gta-6-fuel",
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Réparer à la pompe : bien pour la carrosserie, pas pour le moteur",
@@ -859,7 +864,8 @@ window.GTA6.tips = {
      "sources": [
       "https://timesaver.gg/blog/gta-6-fuel",
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Sangles de chargement et bateaux troués",
@@ -869,7 +875,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
-     ]
+     ],
+     "added": "2026-12-07"
     }
    ]
   },
@@ -986,7 +993,8 @@ window.GTA6.tips = {
      "sources": [
       "https://en.gamegpu.com/news/igry/v-gta-6-nashli-skrytuyu-vozmozhnost-izmenit-fizicheskuyu-formu-lyusii",
       "https://www.gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it"
-     ]
+     ],
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1200,7 +1208,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://kotaku.com/grand-theft-auto-robbery-heist-strategies-clips-beer-can-cops-2001002134"
-     ]
+     ],
+     "added": "2026-12-01"
     },
     {
      "title": "Braquages : plus d'attente entre deux menaces",
@@ -1211,7 +1220,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Courses : rester derrière puis attaquer à la fin",
@@ -1222,7 +1232,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.notebookcheck.net/GTA-6-This-unusual-trick-makes-winning-races-easier.1466631.0.html",
       "https://timesaver.gg/blog/gta-6-races"
-     ]
+     ],
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1324,7 +1335,8 @@ window.GTA6.tips = {
      "sources": [
       "https://allthings.how/gta-6-where-to-buy-zombix-convenience-stores/",
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Endurance boostée : cocaïne et adrénaline",
@@ -1334,7 +1346,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
-     ]
+     ],
+     "added": "2026-12-07"
     }
    ]
   },
@@ -1436,7 +1449,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/guides/gta-6-horse-statue-mystery-hidden-room-code",
       "https://www.magicgameworld.com/gta-6-evergreen-cabin-code-tallaloko-knife-guide/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Calmer les chiens de garde avec des friandises",
@@ -1446,7 +1460,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
-     ]
+     ],
+     "added": "2026-12-07"
     },
     {
      "title": "Trains : les arrêter, les faire dérailler, les attaquer",
@@ -1456,7 +1471,8 @@ window.GTA6.tips = {
      "confidence": "viral-unverified",
      "sources": [
       "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
-     ]
+     ],
+     "added": "2026-12-07"
     }
    ]
   },
@@ -1564,7 +1580,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
-     ]
+     ],
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1686,7 +1703,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.vice.com/en/article/how-to-fix-gta-6s-weather-glitch-without-waiting-for-another-rockstar-update/",
       "https://time.news/rockstar-games-patches-gta-6-autosave-bug-weather-stuck-in-endless-sunshine-fixed/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Petits bugs, parades votées par les joueurs",
@@ -1696,7 +1714,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://gta6bugs.com/news/gta-6-which-fixes-work-week-3-player-data"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "Chapitre 5 : garde-robe vide au début de « Bird in the Hand »",
@@ -1706,7 +1725,8 @@ window.GTA6.tips = {
      "confidence": "single",
      "sources": [
       "https://gta6bugs.com/news/gta-6-chapter-5-wardrobe-softlock-players-who-bought-lots-of-clothes"
-     ]
+     ],
+     "added": "2026-12-05"
     }
    ]
   },
@@ -1882,7 +1902,8 @@ window.GTA6.tips = {
      "sources": [
       "https://mobstersdaily.com/blogs/articles/gta-6-online-march-2027-fake",
       "https://thegameextras.com/guides/gta-6-online-march-2027-leak-is-fake-when-is-gta-6-online-actually-coming-out/"
-     ]
+     ],
+     "added": "2026-12-03"
     },
     {
      "title": "FAUX : un patch est annoncé pour le 7 décembre",
@@ -1893,7 +1914,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
       "https://gta6bugs.com/patch-notes"
-     ]
+     ],
+     "added": "2026-12-05"
     },
     {
      "title": "FAUX : les patchs ont dégradé les graphismes",
@@ -1904,7 +1926,8 @@ window.GTA6.tips = {
      "sources": [
       "https://comicbook.com/gaming/news/gta-6-graphical-downgrade-complaints-debunked-in-new-analysis/",
       "https://www.pcguide.com/news/there-is-no-difference-gta-6-graphics-downgrade-reports-dismissed-with-new-side-by-side-comparison/"
-     ]
+     ],
+     "added": "2026-12-05"
     },
     {
      "title": "FAUX : GTA 6 vend votre profil psychologique aux assureurs",
@@ -1915,7 +1938,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.notebookcheck.net/Viral-claim-says-GTA-6-profiles-players-for-insurers-and-employers-but-proof-is-missing.1457783.0.html",
       "https://www.ibtimes.co.uk/gta-6-lens-player-profiling-allegations-unverified-1833975"
-     ]
+     ],
+     "added": "2026-12-05"
     },
     {
      "title": "FAUX : la photo de « l'équipe de développeuses de GTA VI »",
@@ -1925,7 +1949,8 @@ window.GTA6.tips = {
      "confidence": "debunked",
      "sources": [
       "https://www.cp24.com/news/entertainment/2026/12/03/fact-file-photo-of-women-used-to-spread-false-claims-about-grand-theft-auto/"
-     ]
+     ],
+     "added": "2026-12-05"
     },
     {
      "title": "FAUX : la carte de Street Trash III prouve un DLC Liberty City",
@@ -1935,7 +1960,8 @@ window.GTA6.tips = {
      "confidence": "debunked",
      "sources": [
       "https://www.gamingbible.com/news/gta-6-player-load-explore-bonus-map-dlc-speculation-391782-20261204"
-     ]
+     ],
+     "added": "2026-12-05"
     }
    ]
   }

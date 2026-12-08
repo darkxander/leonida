@@ -75,6 +75,7 @@ Le site français est à la racine, le site anglais dans `en/`. Le bouton « FR 
 
 - **Données en français** : `data/src/*.json` (la référence), converties en `data/*.js`.
 - **Données en anglais** : `data/src/en/*.json`, converties en `data/en/*.js`. Un fichier absent est remplacé par sa version française, et le script le signale. Dans ces fichiers, le champ `_k` garde le nom français d'origine : il sert d'identifiant commun pour les cases cochées, ne pas le modifier.
+- **Date d'ajout** : chaque nouvelle astuce (`tips.json`) et chaque nouvel easter egg (`eastereggs.json`) reçoit un champ `added` au format `AAAA-MM-JJ`, en français et en anglais. Il alimente le bloc « Nouveau cette semaine » de l'accueil et le badge « Nouveau » (7 jours avant le dernier ajout, tant que ce dernier a moins de 8 jours). Le contenu de la mise en ligne n'a pas de date.
 - **Textes de l'interface** (menus, titres, boutons, messages) : écrits en français dans `js/app.js` à travers la fonction `t('…')`, et traduits dans `js/i18n.js`, un dictionnaire « texte français → texte anglais ». Un texte absent du dictionnaire s'affiche en français sur le site anglais.
 - **Pages anglaises** : générées à partir de `index.html`, comme les pages françaises (voir « Comment les pages sont générées »). Les titres et descriptions des deux langues sont dans `tools/pages.json`.
 
@@ -118,6 +119,7 @@ Fonctionnement : à la première connexion, l'avancement du navigateur et celui 
 
 Le numéro affiché en bas de page vient de `version` dans `js/config.js`. Changer le deuxième chiffre pour une nouveauté visible, le troisième pour une correction, puis lancer `./tools/build-data.sh`.
 
+- **1.13.0** (8 décembre) : bloc « Nouveau cette semaine » sur l'accueil (les 6 derniers ajouts, les autres dépliables), qui mène directement à la fiche ; badge « Nouveau » sur les astuces et easter eggs récents, placés en tête de leur thème ; date d'ajout sur chaque fiche ajoutée depuis la mise en ligne.
 - **1.12.0** (8 décembre) : nouvelle organisation pour le téléphone. Astuces et Easter eggs repliés par thème avec une rangée de thèmes qui reste en haut de l'écran (pages environ 7 fois plus courtes) ; menu réordonné selon les pages les plus lues, avec un bouton « Plus » sur téléphone ; accueil avec des chiffres compacts, trois entrées « Par où commencer ? » et des rubriques sur deux colonnes.
 - **1.11.3** (7 décembre) : 5 nouvelles astuces (statistiques d'une arme avant de la ramasser, friandises pour les chiens de garde, endurance boostée, trains attaquables à confirmer, sangles de chargement et bateaux troués), 1 easter egg à confirmer (petites voitures des anciens GTA), onglet Mises à jour : toujours pas de patch au 7 décembre.
 - **1.11.2** (5 décembre) : 4 nouveaux easter eggs (Rita la voyante de Grayson, les chiens qui pleurent leur maître, le yacht UNDAUNTED, la voiture invisible), 6 nouvelles astuces (blocage de la garde-robe au chapitre 5, cinq faux tuyaux démentis), onglet Mises à jour : pas de nouveau patch au 5 décembre, Game Awards et bande originale à venir.

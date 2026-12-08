@@ -1784,7 +1784,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://gamerant.com/gta-6-should-you-drink-cup-big-house-storage-scared-shit-coveralls-outfit/",
     "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
-   ]
+   ],
+   "added": "2026-12-01"
   },
   {
    "name": "Baskets « Strife » de la marque Eris (clin d'œil à Final Fantasy VII)",
@@ -1800,7 +1801,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://www.thegamer.com/gta-6-eris-strife-final-fantasy-7-sneakers/",
     "https://www.thegamer.com/grand-theft-auto-6-gta-all-easter-eggs-secrets-location-guide/"
-   ]
+   ],
+   "added": "2026-12-01"
   },
   {
    "name": "L'OVNI et les trois tireurs de Washington Beach",
@@ -1816,7 +1818,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-gta6-ufo-legendary-secret-sniper-easter-egg/",
     "https://leonidahub.org/en/news/the-ufo-and-the-3-snipers-of-washington-beach-in-gta-6-where-it-starts-and-where-the-rifles-are"
-   ]
+   ],
+   "added": "2026-12-01"
   },
   {
    "name": "Rita, la voyante de Grayson",
@@ -1832,7 +1835,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://www.gtabase.com/gta-6/characters/rita",
     "https://www.bozokmedia.com/en/technology/2026/12/05/gta-6-features-a-mysterious-fortune-teller-who-knows-your-every-secret-465013/"
-   ]
+   ],
+   "added": "2026-12-05"
   },
   {
    "name": "Les chiens qui pleurent leur maître",
@@ -1845,7 +1849,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://sundayguardianlive.com/trending/watch-gta-6-viral-video-players-discover-what-dogs-do-after-their-owners-are-killed-this-heartbreaking-detail-is-leaving-gamers-emotional-331105",
     "https://www.aol.com/articles/gta-6-players-left-heartbroken-082705000.html"
-   ]
+   ],
+   "added": "2026-12-05"
   },
   {
    "name": "L'avion écrasé et le yacht UNDAUNTED",
@@ -1861,7 +1866,8 @@ window.GTA6.eastereggs = {
    "sources": [
     "https://playgta6.co.uk/gta-6-plane-crash-location/",
     "https://vicecitydb.org/secrets"
-   ]
+   ],
+   "added": "2026-12-05"
   },
   {
    "name": "La voiture invisible",
@@ -1873,7 +1879,8 @@ window.GTA6.eastereggs = {
    "status": "rumor",
    "sources": [
     "https://opencritic.com/news/40814/somebody-just-found-an-invisible-car-in-gta-6"
-   ]
+   ],
+   "added": "2026-12-05"
   },
   {
    "name": "Les petites voitures de GTA III, Vice City et San Andreas",
@@ -1885,7 +1892,8 @@ window.GTA6.eastereggs = {
    "status": "rumor",
    "sources": [
     "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
-   ]
+   ],
+   "added": "2026-12-07"
   }
  ]
 }

@@ -486,7 +486,8 @@ window.GTA6.tips = {
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size",
       "https://pro-gamer.gg/how-to-get-car-out-of-impound-gta-6-scooter-bros-fee-stealth-break-in-guide/"
      ],
-     "_k": "Pendant la première semaine, on pouvait forcer la fourrière sans déclencher d'alarme ; le patch du 30 novembre a corrigé ce point. Récupérer sa voiture gratuitement attire maintenant la police, alors que passer par Scooter Bros (environ 600 $) ne donne aucune étoile. Selon un guide, la livraison par Scooter Bros peut toutefois faire confisquer le butin laissé dans le coffre."
+     "_k": "Pendant la première semaine, on pouvait forcer la fourrière sans déclencher d'alarme ; le patch du 30 novembre a corrigé ce point. Récupérer sa voiture gratuitement attire maintenant la police, alors que passer par Scooter Bros (environ 600 $) ne donne aucune étoile. Selon un guide, la livraison par Scooter Bros peut toutefois faire confisquer le butin laissé dans le coffre.",
+     "added": "2026-12-03"
     },
     {
      "title": "Talk a cop down to clear one star",
@@ -498,7 +499,8 @@ window.GTA6.tips = {
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
       "https://space4games.com/en/games-en/gta-6-lower-wanted-level-guide/"
      ],
-     "_k": "Avec une seule étoile, rangez votre arme, maintenez L2 sur l'agent et choisissez l'option pacifique (« Désamorcer ») : si elle réussit, l'étoile disparaît. Ça ne marche plus une fois que les policiers ont ouvert le feu."
+     "_k": "Avec une seule étoile, rangez votre arme, maintenez L2 sur l'agent et choisissez l'option pacifique (« Désamorcer ») : si elle réussit, l'étoile disparaît. Ça ne marche plus une fois que les policiers ont ouvert le feu.",
+     "added": "2026-12-03"
     }
    ]
   },
@@ -682,7 +684,8 @@ window.GTA6.tips = {
       "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
      ],
-     "_k": "En infiltration, maintenez L2 en visant un ennemi puis validez l'invite de sifflet (Triangle d'après la plupart des guides) : il vient vers vous, seul. Avant le 30 novembre, le sifflet n'attirait souvent personne ; le patch corrige ce bug ainsi que les couteaux de lancer et les éliminations au corps à corps qui ne se déclenchaient pas."
+     "_k": "En infiltration, maintenez L2 en visant un ennemi puis validez l'invite de sifflet (Triangle d'après la plupart des guides) : il vient vers vous, seul. Avant le 30 novembre, le sifflet n'attirait souvent personne ; le patch corrige ce bug ainsi que les couteaux de lancer et les éliminations au corps à corps qui ne se déclenchaient pas.",
+     "added": "2026-12-03"
     },
     {
      "title": "Check a weapon's stats before picking it up",
@@ -693,7 +696,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
      ],
-     "_k": "Placez-vous au-dessus d'une arme au sol et maintenez L1 (LB sur Xbox) : ses statistiques s'affichent avant de la prendre. Pratique, car on ne porte que quatre armes à la fois."
+     "_k": "Placez-vous au-dessus d'une arme au sol et maintenez L1 (LB sur Xbox) : ses statistiques s'affichent avant de la prendre. Pratique, car on ne porte que quatre armes à la fois.",
+     "added": "2026-12-07"
     }
    ]
   },
@@ -921,7 +925,8 @@ window.GTA6.tips = {
       "https://timesaver.gg/blog/gta-6-fuel",
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
      ],
-     "_k": "Presque tous les véhicules consomment du carburant ; un plein dure environ 18 à 29 minutes de conduite selon un test. Le jeu prévient à mi-réservoir puis à la réserve ; à la pompe, ouvrez Services, choisissez Faire le plein et maintenez R2 (une dizaine de secondes). Les voitures électriques se rechargent à une borne, et une voiture volée part souvent avec un réservoir entamé."
+     "_k": "Presque tous les véhicules consomment du carburant ; un plein dure environ 18 à 29 minutes de conduite selon un test. Le jeu prévient à mi-réservoir puis à la réserve ; à la pompe, ouvrez Services, choisissez Faire le plein et maintenez R2 (une dizaine de secondes). Les voitures électriques se rechargent à une borne, et une voiture volée part souvent avec un réservoir entamé.",
+     "added": "2026-12-03"
     },
     {
      "title": "Pump repairs: fine for bodywork, not for the engine",
@@ -933,7 +938,8 @@ window.GTA6.tips = {
       "https://timesaver.gg/blog/gta-6-fuel",
       "https://space4games.com/en/games-en/gta-6-how-to-refuel-cars-gas-stations-guide/"
      ],
-     "_k": "Le menu Services des stations propose aussi une réparation : quelques dizaines de dollars pour des bosses légères. Pour un moteur abîmé, la facture dépasse 700 $ sans réparation complète ; passez plutôt par un Pay 'N' Spray ou un garage de modification."
+     "_k": "Le menu Services des stations propose aussi une réparation : quelques dizaines de dollars pour des bosses légères. Pour un moteur abîmé, la facture dépasse 700 $ sans réparation complète ; passez plutôt par un Pay 'N' Spray ou un garage de modification.",
+     "added": "2026-12-03"
     },
     {
      "title": "Cargo straps and holed boats",
@@ -944,7 +950,8 @@ window.GTA6.tips = {
      "sources": [
       "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
      ],
-     "_k": "Tirer sur les sangles d'un camion fait tomber sa cargaison (elle se renverse aussi en cas d'accident). Un bateau percé sous la ligne de flottaison finit par couler."
+     "_k": "Tirer sur les sangles d'un camion fait tomber sa cargaison (elle se renverse aussi en cas d'accident). Un bateau percé sous la ligne de flottaison finit par couler.",
+     "added": "2026-12-07"
     }
    ]
   },
@@ -1071,7 +1078,8 @@ window.GTA6.tips = {
       "https://en.gamegpu.com/news/igry/v-gta-6-nashli-skrytuyu-vozmozhnost-izmenit-fizicheskuyu-formu-lyusii",
       "https://www.gtabase.com/gta-6/articles/how-to-get-steroids-in-gta-6-and-are-they-worth-it"
      ],
-     "_k": "Dans la mission Making Gainz (chapitre 4, Lucia), Nate propose des stéroïdes pendant l'entraînement ; le choix par défaut est de refuser. Accepter pousse la musculature de Lucia au maximum et facilite les mini-jeux de la salle, sans conséquence connue sur l'histoire. Les guides divergent sur la durée de l'effet (définitif ou perdu sans entraînement), donc sauvegardez avant."
+     "_k": "Dans la mission Making Gainz (chapitre 4, Lucia), Nate propose des stéroïdes pendant l'entraînement ; le choix par défaut est de refuser. Accepter pousse la musculature de Lucia au maximum et facilite les mini-jeux de la salle, sans conséquence connue sur l'histoire. Les guides divergent sur la durée de l'effet (définitif ou perdu sans entraînement), donc sauvegardez avant.",
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1304,7 +1312,8 @@ window.GTA6.tips = {
      "sources": [
       "https://kotaku.com/grand-theft-auto-robbery-heist-strategies-clips-beer-can-cops-2001002134"
      ],
-     "_k": "Trois réflexes de braqueur partagés par des joueurs"
+     "_k": "Trois réflexes de braqueur partagés par des joueurs",
+     "added": "2026-12-01"
     },
     {
      "title": "Robberies: no more wait between threats",
@@ -1316,7 +1325,8 @@ window.GTA6.tips = {
       "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
      ],
-     "_k": "Changement absent des notes de patch repéré sur Reddit : depuis la mise à jour du 30 novembre, l'invite « Menacer » se réactive sans délai, alors qu'il fallait patienter quelques secondes. On peut donc presser le caissier en continu pendant un braquage de magasin."
+     "_k": "Changement absent des notes de patch repéré sur Reddit : depuis la mise à jour du 30 novembre, l'invite « Menacer » se réactive sans délai, alors qu'il fallait patienter quelques secondes. On peut donc presser le caissier en continu pendant un braquage de magasin.",
+     "added": "2026-12-03"
     },
     {
      "title": "Races: hang back, then strike late",
@@ -1328,7 +1338,8 @@ window.GTA6.tips = {
       "https://www.notebookcheck.net/GTA-6-This-unusual-trick-makes-winning-races-easier.1466631.0.html",
       "https://timesaver.gg/blog/gta-6-races"
      ],
-     "_k": "Astuce très discutée sur Reddit : les adversaires accélèrent quand vous menez, alors restez en 2e ou 3e position, au propre, et ne doublez que dans les 10 à 30 derniers pour cent, nitro gardée pour la dernière ligne droite. Pour réessayer, recommencez depuis le menu pause : selon un guide, le bouton Réessayer de l'écran de résultats refait payer l'inscription."
+     "_k": "Astuce très discutée sur Reddit : les adversaires accélèrent quand vous menez, alors restez en 2e ou 3e position, au propre, et ne doublez que dans les 10 à 30 derniers pour cent, nitro gardée pour la dernière ligne droite. Pour réessayer, recommencez depuis le menu pause : selon un guide, le bouton Réessayer de l'écran de résultats refait payer l'inscription.",
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1439,7 +1450,8 @@ window.GTA6.tips = {
       "https://allthings.how/gta-6-where-to-buy-zombix-convenience-stores/",
       "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016"
      ],
-     "_k": "Le Zombix, objet de soin utilisable en combat, n'est pas en rayon : dans une supérette (247, LTD, Globe Oil, Ramon's Groceries…), maintenez L2 sur le caissier puis Triangle pour voir sa liste. Il coûte 15 $ et se prend ensuite depuis la roue d'objets (L1)."
+     "_k": "Le Zombix, objet de soin utilisable en combat, n'est pas en rayon : dans une supérette (247, LTD, Globe Oil, Ramon's Groceries…), maintenez L2 sur le caissier puis Triangle pour voir sa liste. Il coûte 15 $ et se prend ensuite depuis la roue d'objets (L1).",
+     "added": "2026-12-03"
     },
     {
      "title": "Stamina boosts: cocaine and adrenaline",
@@ -1450,7 +1462,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
      ],
-     "_k": "Dans les versions internationales, consommer de la cocaïne depuis la roue d'objets donne environ 30 secondes d'endurance renforcée. Cette option manque dans les versions australienne et néo-zélandaise ; l'adrénaline, elle, booste l'endurance partout."
+     "_k": "Dans les versions internationales, consommer de la cocaïne depuis la roue d'objets donne environ 30 secondes d'endurance renforcée. Cette option manque dans les versions australienne et néo-zélandaise ; l'adrénaline, elle, booste l'endurance partout.",
+     "added": "2026-12-07"
     }
    ]
   },
@@ -1561,7 +1574,8 @@ window.GTA6.tips = {
       "https://gta6.house/guides/gta-6-horse-statue-mystery-hidden-room-code",
       "https://www.magicgameworld.com/gta-6-evergreen-cabin-code-tallaloko-knife-guide/"
      ],
-     "_k": "Après le chapitre 2, photographiez avec le téléphone (les lire ne suffit pas) deux e-mails : celui de Marcus Fielding dans l'arrière-boutique de Poppers Convenience à Watson Bay, et celui de Zanda Burg dans la station sous-marine BURG, à l'ouest de Mile Zero Air Station. Le pavé de l'étage d'Evergreen Cabin, sur la rive ouest du lac Tallaloko, accepte alors le code 7304. À l'intérieur : le couteau Tallaloko et des bijoux d'une valeur de plus de 60 000 $."
+     "_k": "Après le chapitre 2, photographiez avec le téléphone (les lire ne suffit pas) deux e-mails : celui de Marcus Fielding dans l'arrière-boutique de Poppers Convenience à Watson Bay, et celui de Zanda Burg dans la station sous-marine BURG, à l'ouest de Mile Zero Air Station. Le pavé de l'étage d'Evergreen Cabin, sur la rive ouest du lac Tallaloko, accepte alors le code 7304. À l'intérieur : le couteau Tallaloko et des bijoux d'une valeur de plus de 60 000 $.",
+     "added": "2026-12-03"
     },
     {
      "title": "Quiet guard dogs with pet treats",
@@ -1572,7 +1586,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
      ],
-     "_k": "Donner une friandise pour animaux à un chien de garde le garde silencieux, ce qui aide à passer sans donner l'alerte. Le guide qui le rapporte ne précise pas quels magasins en vendent."
+     "_k": "Donner une friandise pour animaux à un chien de garde le garde silencieux, ce qui aide à passer sans donner l'alerte. Le guide qui le rapporte ne précise pas quels magasins en vendent.",
+     "added": "2026-12-07"
     },
     {
      "title": "Trains: stop them, derail them, rob them",
@@ -1583,7 +1598,8 @@ window.GTA6.tips = {
      "sources": [
       "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
      ],
-     "_k": "Une liste de détails reprise par la presse affirme qu'on peut arrêter les trains, les faire dérailler ou les braquer comme dans Red Dead Redemption. Aucune méthode précise n'est donnée."
+     "_k": "Une liste de détails reprise par la presse affirme qu'on peut arrêter les trains, les faire dérailler ou les braquer comme dans Red Dead Redemption. Aucune méthode précise n'est donnée.",
+     "added": "2026-12-07"
     }
    ]
   },
@@ -1700,7 +1716,8 @@ window.GTA6.tips = {
       "https://gta6.house/news/gta-6-update-1-003-hidden-changes-robbery-photo-mode",
       "https://www.taishgaming.com/news/gta-6-update-1-003-000-patch-notes-size"
      ],
-     "_k": "Autre changement non annoncé repéré par un joueur : la caméra de Photo Studio peut maintenant s'approcher bien plus près, au point que le personnage sort du cadre. Il n'y a toujours pas de vraie caméra libre."
+     "_k": "Autre changement non annoncé repéré par un joueur : la caméra de Photo Studio peut maintenant s'approcher bien plus près, au point que le personnage sort du cadre. Il n'y a toujours pas de vraie caméra libre.",
+     "added": "2026-12-03"
     }
    ]
   },
@@ -1833,7 +1850,8 @@ window.GTA6.tips = {
       "https://www.vice.com/en/article/how-to-fix-gta-6s-weather-glitch-without-waiting-for-another-rockstar-update/",
       "https://time.news/rockstar-games-patches-gta-6-autosave-bug-weather-stuck-in-endless-sunshine-fixed/"
      ],
-     "_k": "Si la météo reste bloquée au beau fixe malgré les correctifs, éteignez la PS5, démarrez en mode sans échec (maintenir le bouton jusqu'au second bip), choisissez l'option 6 pour vider le cache, puis relancez le jeu. Des joueurs disent avoir vu la pluie revenir aussitôt."
+     "_k": "Si la météo reste bloquée au beau fixe malgré les correctifs, éteignez la PS5, démarrez en mode sans échec (maintenir le bouton jusqu'au second bip), choisissez l'option 6 pour vider le cache, puis relancez le jeu. Des joueurs disent avoir vu la pluie revenir aussitôt.",
+     "added": "2026-12-03"
     },
     {
      "title": "Small bugs, player-voted workarounds",
@@ -1844,7 +1862,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6bugs.com/news/gta-6-which-fixes-work-week-3-player-data"
      ],
-     "_k": "Jason reste nu après la douche : dormez dans l'appartement. L'arme longue a disparu du coffre : sélectionnez l'emplacement d'arme longue vide et faites-le défiler. Le tableau de Power Play ne se retourne pas : fermez complètement le jeu (pas le mode repos), relancez et retournez dans la salle de préparation."
+     "_k": "Jason reste nu après la douche : dormez dans l'appartement. L'arme longue a disparu du coffre : sélectionnez l'emplacement d'arme longue vide et faites-le défiler. Le tableau de Power Play ne se retourne pas : fermez complètement le jeu (pas le mode repos), relancez et retournez dans la salle de préparation.",
+     "added": "2026-12-03"
     },
     {
      "title": "Chapter 5: empty wardrobe at the start of 'Bird in the Hand'",
@@ -1855,7 +1874,8 @@ window.GTA6.tips = {
      "sources": [
       "https://gta6bugs.com/news/gta-6-chapter-5-wardrobe-softlock-players-who-bought-lots-of-clothes"
      ],
-     "_k": "Au début de cette mission, le jeu demande de s'habiller, mais chez certains joueurs la garde-robe ne propose que « Quitter » et l'histoire est bloquée. Le patch du 30 novembre ne corrige pas ce bug, et redémarrer, recharger un checkpoint ou réinstaller n'y change rien. Les joueurs touchés ont souvent acheté beaucoup de vêtements, sans que la cause soit confirmée ; une seule personne dit s'en être sortie en changeant de personnage."
+     "_k": "Au début de cette mission, le jeu demande de s'habiller, mais chez certains joueurs la garde-robe ne propose que « Quitter » et l'histoire est bloquée. Le patch du 30 novembre ne corrige pas ce bug, et redémarrer, recharger un checkpoint ou réinstaller n'y change rien. Les joueurs touchés ont souvent acheté beaucoup de vêtements, sans que la cause soit confirmée ; une seule personne dit s'en être sortie en changeant de personnage.",
+     "added": "2026-12-05"
     }
    ]
   },
@@ -2047,7 +2067,8 @@ window.GTA6.tips = {
       "https://mobstersdaily.com/blogs/articles/gta-6-online-march-2027-fake",
       "https://thegameextras.com/guides/gta-6-online-march-2027-leak-is-fake-when-is-gta-6-online-actually-coming-out/"
      ],
-     "_k": "Le « communiqué de Rockstar » diffusé sur X le 24 novembre a été généré par une IA : son auteur l'a reconnu, le pied d'image cite le modèle utilisé, ses chiffres financiers ne correspondent pas à ceux de Take-Two et sa dernière ligne admet qu'aucune date n'existe. Rockstar n'a annoncé ni date, ni nom pour un mode en ligne."
+     "_k": "Le « communiqué de Rockstar » diffusé sur X le 24 novembre a été généré par une IA : son auteur l'a reconnu, le pied d'image cite le modèle utilisé, ses chiffres financiers ne correspondent pas à ceux de Take-Two et sa dernière ligne admet qu'aucune date n'existe. Rockstar n'a annoncé ni date, ni nom pour un mode en ligne.",
+     "added": "2026-12-03"
     },
     {
      "title": "FALSE: a patch is announced for 7 December",
@@ -2059,7 +2080,8 @@ window.GTA6.tips = {
       "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
       "https://gta6bugs.com/patch-notes"
      ],
-     "_k": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour."
+     "_k": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour.",
+     "added": "2026-12-05"
     },
     {
      "title": "FALSE: the patches downgraded the graphics",
@@ -2071,7 +2093,8 @@ window.GTA6.tips = {
       "https://comicbook.com/gaming/news/gta-6-graphical-downgrade-complaints-debunked-in-new-analysis/",
       "https://www.pcguide.com/news/there-is-no-difference-gta-6-graphics-downgrade-reports-dismissed-with-new-side-by-side-comparison/"
      ],
-     "_k": "Digital Foundry a comparé les mêmes scènes avant et après le patch du 23 novembre, sur PS5 Pro, PS5 et Xbox Series X : ombres, éclairage en ray tracing, textures, netteté et densité de foule n'ont pas changé. Ce que les joueurs remarquent vient de la météo, qui change plus souvent depuis le patch : les nuages adoucissent les ombres et ternissent les couleurs."
+     "_k": "Digital Foundry a comparé les mêmes scènes avant et après le patch du 23 novembre, sur PS5 Pro, PS5 et Xbox Series X : ombres, éclairage en ray tracing, textures, netteté et densité de foule n'ont pas changé. Ce que les joueurs remarquent vient de la météo, qui change plus souvent depuis le patch : les nuages adoucissent les ombres et ternissent les couleurs.",
+     "added": "2026-12-05"
     },
     {
      "title": "FALSE: GTA 6 sells your psychological profile to insurers",
@@ -2083,7 +2106,8 @@ window.GTA6.tips = {
       "https://www.notebookcheck.net/Viral-claim-says-GTA-6-profiles-players-for-insurers-and-employers-but-proof-is-missing.1457783.0.html",
       "https://www.ibtimes.co.uk/gta-6-lens-player-profiling-allegations-unverified-1833975"
      ],
-     "_k": "Un compte X anonyme, présenté comme un ancien ingénieur de Rockstar, accuse un système « Lens » de noter les joueurs et de revendre ces profils à des assureurs ou des employeurs. Il n'a publié aucun document ni aucune capture réseau, la filiale qu'il cite n'apparaît dans aucun dépôt officiel de Take-Two, et il prétend que la manette mesure la pression sur les gâchettes alors que la DualSense n'en mesure que la position."
+     "_k": "Un compte X anonyme, présenté comme un ancien ingénieur de Rockstar, accuse un système « Lens » de noter les joueurs et de revendre ces profils à des assureurs ou des employeurs. Il n'a publié aucun document ni aucune capture réseau, la filiale qu'il cite n'apparaît dans aucun dépôt officiel de Take-Two, et il prétend que la manette mesure la pression sur les gâchettes alors que la DualSense n'en mesure que la position.",
+     "added": "2026-12-05"
     },
     {
      "title": "FALSE: the photo of 'the women who made GTA VI'",
@@ -2094,7 +2118,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.cp24.com/news/entertainment/2026/12/03/fact-file-photo-of-women-used-to-spread-false-claims-about-grand-theft-auto/"
      ],
-     "_k": "La photo de femmes devant une bannière GTA VI, partagée pour faire passer des messages sur le jeu, est un montage. L'original est une publication de Rockstar pour la Journée internationale des droits des femmes de 2019, devant les bureaux de Rockstar North à Édimbourg, avec une bannière Red Dead Redemption 2."
+     "_k": "La photo de femmes devant une bannière GTA VI, partagée pour faire passer des messages sur le jeu, est un montage. L'original est une publication de Rockstar pour la Journée internationale des droits des femmes de 2019, devant les bureaux de Rockstar North à Édimbourg, avec une bannière Red Dead Redemption 2.",
+     "added": "2026-12-05"
     },
     {
      "title": "FALSE: the Street Trash III map proves a Liberty City DLC",
@@ -2105,7 +2130,8 @@ window.GTA6.tips = {
      "sources": [
       "https://www.gamingbible.com/news/gta-6-player-load-explore-bonus-map-dlc-speculation-391782-20261204"
      ],
-     "_k": "Un moddeur a exploré avec Jason la carte de Street Trash III: Dezombifier, le mini-jeu de la console de la planque, qui ressemble à Liberty City. Il a fallu des outils de modding : impossible d'y aller en jeu normal. Rockstar n'a rien annoncé, et une carte de mini-jeu détaillée ne prouve pas qu'une extension est prévue."
+     "_k": "Un moddeur a exploré avec Jason la carte de Street Trash III: Dezombifier, le mini-jeu de la console de la planque, qui ressemble à Liberty City. Il a fallu des outils de modding : impossible d'y aller en jeu normal. Rockstar n'a rien annoncé, et une carte de mini-jeu détaillée ne prouve pas qu'une extension est prévue.",
+     "added": "2026-12-05"
     }
    ]
   }

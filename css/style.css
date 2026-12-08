@@ -127,6 +127,17 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px clamp(12px, 3vw, 32px) 6
 .section-title.first { margin-top: 26px; }
 .entries .entry { border-color: rgba(255, 122, 182, .45); background: linear-gradient(160deg, rgba(255, 122, 182, .12), rgba(95, 224, 176, .06)), var(--card); }
 .entries .entry h3 { font-size: 1.15rem; }
+/* Accueil : nouveautés */
+.section-title .n { font-size: .8em; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.newcard { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text); padding: 12px 14px; transition: border-color .15s; }
+.newcard:hover { border-color: var(--pink); }
+.badge.b-new { background: var(--grad); color: #1a0b1c; border-color: transparent; font-weight: 700; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--pink); } to { box-shadow: 0 0 0 3px transparent; } }
+.card.flash { animation: flash 2.4s ease-out; border-color: var(--pink); }
+.newcard .kind { color: var(--teal); font-size: .78rem; font-weight: 600; }
+.newcard b { font-size: .98rem; line-height: 1.35; }
+.newcard .when { color: var(--muted); font-size: .78rem; margin-top: auto; }
+details.more-new > summary h2 { font-size: 1rem; }
 /* Onglets : bouton « Plus » (téléphone seulement) */
 .tabs .more { display: none; }
 /* Listes longues : un bloc repliable par thème ou catégorie */
@@ -349,6 +360,8 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
   .grid { gap: 10px; }
   .grid.c2, .grid.c3 { grid-template-columns: 1fr; }
   .grid.c3.navgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid.c3.newgrid { gap: 8px; }
+  .newcard { padding: 10px 12px; }
   /* Entrées « Par où commencer » : icône à gauche, plus compactes */
   .entries .entry { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; }
   .entries .entry .ico { grid-row: span 2; font-size: 1.6rem; }

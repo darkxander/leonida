@@ -209,6 +209,17 @@
   };
 
   /* ---------- Accueil ---------- */
+  /* Ajouts récents : 7 jours avant le dernier ajout daté (champ added), tant que ce dernier a moins de 8 jours */
+  var NEW_SINCE = (function () {
+    var last = '';
+    themes.forEach(function (th) { (th.tips || []).forEach(function (x) { if (x.added > last) last = x.added; }); });
+    eggs.forEach(function (e) { if (e.added > last) last = e.added; });
+    if (!last || Date.now() - Date.parse(last) >= 8 * 864e5) return null;
+    return new Date(Date.parse(last) - 6 * 864e5).toISOString().slice(0, 10);
+  })();
+  function isNew(x) { return !!(NEW_SINCE && x.added && x.added >= NEW_SINCE); }
+  function newFirst(l) { return l.filter(isNew).concat(l.filter(function (x) { return !isNew(x); })); }
+  function newBadge(x) { return isNew(x) ? '<span class="badge b-new">' + t('Nouveau') + '</span>' : ''; }
   function countTips() { return themes.reduce(function (n, th) { return n + (th.tips || []).length; }, 0); }
   function countSettings() { return settings.categories.reduce(function (n, c) { return n + (c.settings || []).length; }, 0); }
 
@@ -234,6 +245,7 @@
       entry(href('chapitres'), '📖', 'Je suis en pleine histoire', 'Ce qu’il faut faire et ne surtout pas faire avant de finir chaque chapitre.') +
       entry(href('carte'), '🗺️', 'J’explore Leonida', 'La carte des lieux utiles, les easter eggs et les véhicules rares.') +
       '</div>' +
+      whatsNew() +
       '<h2 class="section-title">' + t('Toutes les rubriques') + '</h2><div class="grid c3 navgrid">' +
       nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
       nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
@@ -251,6 +263,31 @@
           return '<div class="card dont"><h3>' + esc(w.text) + '</h3><p class="why">' + esc(w.why) + '</p><div class="meta">' + confBadge(w.confidence) + srcLinks(w.sources) + '</div></div>';
         }).join('') + '</div>' : '') +
       (first.length ? '<h2 class="section-title">' + t('Les premières heures') + '</h2><div class="grid c3">' + first.map(tipCard).join('') + '</div>' : '');
+  }
+  /* Nouveautés : astuces et easter eggs ajoutés dans les 7 jours qui précèdent le dernier ajout (champ added des données) */
+  function whatsNew() {
+    var items = [];
+    themes.forEach(function (th) {
+      (th.tips || []).forEach(function (x) { if (x.added) items.push({ d: x.added, title: x.title || x.text, bad: x.confidence === 'debunked', kind: '💡 ' + t('Astuce'), sub: th.title, h: href('astuces', th.id) }); });
+    });
+    eggs.forEach(function (e) { if (e.added) items.push({ d: e.added, title: e.name, kind: '🥚 ' + t('Easter egg'), sub: eggCat(e.category), h: href('secrets', e.category) }); });
+    if (!items.length) return '';
+    items.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+    var day = 864e5, last = Date.parse(items[0].d), recent = Date.now() - last < 8 * day;
+    items = items.filter(function (x) { return last - Date.parse(x.d) < 7 * day; });
+    function card(x) {
+      return '<a class="card newcard" href="' + x.h + '" data-goto="' + esc(x.title) + '"><span class="kind">' + x.kind + ' · ' + esc(x.sub) + '</span><b>' + (x.bad ? '🚫 ' : '') + esc(x.title) + '</b><span class="when">' + shortDate(x.d) + '</span></a>';
+    }
+    var shown = items.slice(0, 6), rest = items.slice(6);
+    return '<h2 class="section-title">' + t(recent ? 'Nouveau cette semaine' : 'Derniers ajouts') + ' <span class="n">' + items.length + '</span></h2>' +
+      '<div class="grid c3 newgrid">' + shown.map(card).join('') + '</div>' +
+      (rest.length ? '<details class="grp more-new"><summary><h2>' + tf('Voir les {n} autres ajouts', { n: rest.length }) + '</h2></summary><div class="grid c3 newgrid">' + rest.map(card).join('') + '</div></details>' : '');
+  }
+  function shortDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
+    return LANG === 'fr' ? d.replace(/^1 /, '1er ') : d;
   }
   function stat(n, l) { return '<span class="stat"><b>' + n + '</b> ' + t(l) + '</span>'; }
   function entry(h, i, title, p) {
@@ -742,15 +779,15 @@
       var fold = state.eggCat === 'all' && !q && state.eggStatus === 'all';
       if (fold) {
         document.getElementById('egglist').innerHTML = cats.map(function (c, i) {
-          var g = l.filter(function (e) { return e.category === c; });
+          var g = newFirst(l.filter(function (e) { return e.category === c; }));
           return group(eggCat(c), g.length, '<div class="grid c2">' + g.map(eggCard).join('') + '</div>', true, i === 0);
         }).join('');
         return;
       }
-      document.getElementById('egglist').innerHTML = l.length ? '<div class="grid c2">' + l.map(eggCard).join('') + '</div>' : '<p class="empty">' + t('Aucun résultat.') + '</p>';
+      document.getElementById('egglist').innerHTML = l.length ? '<div class="grid c2">' + newFirst(l).map(eggCard).join('') + '</div>' : '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
     function eggCard(e) {
-        return '<article class="card egg"><h3>' + esc(e.name) + '</h3><div class="meta" style="margin:0">' + confBadge(e.status) +
+        return '<article class="card egg"><h3>' + esc(e.name) + '</h3><div class="meta" style="margin:0">' + newBadge(e) + confBadge(e.status) +
           '<span class="badge b-mut">' + esc(eggCat(e.category)) + '</span></div><dl>' +
           (e.region ? '<dt>' + t('Zone') + '</dt><dd>' + esc(e.region) + '</dd>' : '') +
           (e.howToFind ? '<dt>' + t('Où') + '</dt><dd>' + esc(e.howToFind) + '</dd>' : '') +
@@ -796,7 +833,7 @@
     var bad = tp.confidence === 'debunked';
     return '<article class="card tip' + (bad ? ' debunked' : '') + '"><h3>' + (bad ? '🚫 ' : '') + esc(tp.title || '') + '</h3><p>' + esc(tp.text) + '</p>' +
       (tp.why ? '<p class="why">' + esc(tp.why) + '</p>' : '') +
-      '<div class="meta">' + confBadge(tp.confidence) +
+      '<div class="meta">' + newBadge(tp) + confBadge(tp.confidence) +
       String(tp.platform || '').split(/[|,\/]/).map(function (p) { p = p.trim().toLowerCase(); return PLAT[p] ? '<span class="badge b-mut">' + t(PLAT[p]) + '</span>' : ''; }).join('') +
       srcLinks(tp.sources) + report(tp.title || tp.text) + '</div></article>';
   }
@@ -828,6 +865,7 @@
             (!q || norm([x.title, x.text, x.why].join(' ')).indexOf(q) >= 0);
         });
         if (!l.length) return;
+        l = newFirst(l);
         html += group(th.title, l.length, '<div class="grid c2">' + l.map(tipCard).join('') + '</div>', fold, n++ === 0);
       });
       document.getElementById('tiplist').innerHTML = html || '<p class="empty">' + t('Aucun résultat.') + '</p>';
@@ -1461,6 +1499,8 @@
     });
   }
 
+  var gotoTitle = null;
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-goto]'); if (a) gotoTitle = a.getAttribute('data-goto'); }, true);
   function route() {
     var r = parseLoc(), tab = r.tab, sub = r.sub;
     if (r.old) { // ancienne adresse : on la remplace par la nouvelle, sans recharger si le navigateur le permet
@@ -1487,6 +1527,17 @@
     // au changement d'onglet, le focus passe au contenu pour que les lecteurs d'écran annoncent la nouvelle page
     if (current && current !== tab) app.focus({ preventScroll: true });
     window.scrollTo(0, keepScroll ? y : 0);
+    // arrivée depuis une carte « Nouveau cette semaine » : on amène la fiche visée à l'écran
+    if (gotoTitle) {
+      var want = gotoTitle; gotoTitle = null;
+      var hit = [].filter.call(app.querySelectorAll('article h3'), function (h) { return h.textContent.replace(/^🚫 /, '') === want; })[0];
+      if (hit) {
+        var art = hit.closest('article'), grp = art.closest('details');
+        if (grp) grp.open = true;
+        art.scrollIntoView({ block: 'center', behavior: 'instant' });
+        art.classList.add('flash');
+      }
+    }
     if (current !== tab) countVisit(tab);
     current = tab;
   }
