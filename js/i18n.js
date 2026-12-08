@@ -6,6 +6,15 @@ window.GTA6_I18N = {
 
     // En-tête, pied de page, navigation
     "Sections": "Sections",
+    "Plus": "More",
+    "Par où commencer ?": "Where to start?",
+    "Je commence le jeu": "I'm just starting",
+    "Les bons réflexes des premières heures et les pièges qui coûtent cher plus tard.": "Good habits for the first hours and the traps that cost you later.",
+    "Je suis en pleine histoire": "I'm in the middle of the story",
+    "Ce qu’il faut faire et ne surtout pas faire avant de finir chaque chapitre.": "What to do, and what never to do, before finishing each chapter.",
+    "J’explore Leonida": "I'm exploring Leonida",
+    "La carte des lieux utiles, les easter eggs et les véhicules rares.": "The map of useful places, easter eggs and rare vehicles.",
+    "Toutes les rubriques": "All sections",
     "Langue": "Language",
     "Accueil": "Home",
     "Réglages": "Settings",

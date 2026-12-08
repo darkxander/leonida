@@ -225,19 +225,24 @@
       '<section class="hero">' +
       '<h1>' + t('Tout ce qu’il faut savoir pour <span>profiter de Leonida</span>') + '</h1>' +
       '<p class="lead">' + t('Réglages à changer avant de jouer, pièges à éviter chapitre par chapitre, carte interactive des lieux utiles, easter eggs et astuces repérées dans les guides, la presse et ce qui circule sur TikTok, Reddit et YouTube.') + '</p>' +
-      '<div class="stats">' +
-      stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') + stat(vehicles.length, 'véhicules') + stat(weapons.length, 'armes') + stat(trophies.length, 'trophées') + stat(chapters.length, 'chapitres') + stat(markers.length, 'lieux sur la carte') +
-      stat(eggs.length, 'easter eggs') + stat(countTips(), 'astuces') +
-      '</div></section>' +
-      '<div class="grid c3">' +
-      nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
-      nav('manette', '🎮', 'Manette', 'Toutes les commandes PS5 et Xbox par situation, et les raccourcis peu connus.') +
+      '<p class="stats">' +
+      stat(countTips(), 'astuces') + stat(eggs.length, 'easter eggs') + stat(markers.length, 'lieux sur la carte') + stat(vehicles.length, 'véhicules') +
+      stat(weapons.length, 'armes') + stat(trophies.length, 'trophées') + stat(countSettings(), 'réglages') + stat(countControls(), 'commandes') +
+      '</p></section>' +
+      '<h2 class="section-title first">' + t('Par où commencer ?') + '</h2><div class="grid c3 entries">' +
+      entry(href('astuces', 'getting-started'), '🚀', 'Je commence le jeu', 'Les bons réflexes des premières heures et les pièges qui coûtent cher plus tard.') +
+      entry(href('chapitres'), '📖', 'Je suis en pleine histoire', 'Ce qu’il faut faire et ne surtout pas faire avant de finir chaque chapitre.') +
+      entry(href('carte'), '🗺️', 'J’explore Leonida', 'La carte des lieux utiles, les easter eggs et les véhicules rares.') +
+      '</div>' +
+      '<h2 class="section-title">' + t('Toutes les rubriques') + '</h2><div class="grid c3 navgrid">' +
       nav('chapitres', '📖', 'Chapitres', 'Ce qu’il faut absolument faire et ne surtout pas faire avant de finir chaque chapitre.') +
+      nav('reglages', '🎛️', 'Réglages', 'HDR, image, conduite, visée, caméra, audio : les valeurs conseillées, onglet par onglet.') +
       nav('arsenal', '🚗', 'Véhicules et armes', 'Comment obtenir chaque véhicule et chaque arme, à quel prix, et lesquels valent le détour.') +
-      nav('trophees', '🏆', 'Trophées', 'La liste complète, les trophées manquables et la feuille de route du platine, avec suivi de votre avancement.') +
-      nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
-      nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
       nav('astuces', '💡', 'Astuces', 'Argent, police, combat, véhicules, applis du téléphone… et les intox à ignorer.') +
+      nav('carte', '🗺️', 'Carte interactive', 'Planques, boutiques, activités, argent, véhicules rares et secrets, avec filtres.') +
+      nav('manette', '🎮', 'Manette', 'Toutes les commandes PS5 et Xbox par situation, et les raccourcis peu connus.') +
+      nav('secrets', '🥚', 'Easter eggs', 'Références, créatures, rencontres cachées et mystères non résolus.') +
+      nav('trophees', '🏆', 'Trophées', 'La liste complète, les trophées manquables et la feuille de route du platine, avec suivi de votre avancement.') +
       nav('mises-a-jour', '🛠️', 'Mises à jour', 'Ce que corrige le dernier patch du jeu, ce qu’il change pour vous, et l’historique des versions.') +
       nav('sources', '🔗', 'Sources', 'Tous les sites et publications utilisés pour ce guide.') +
       '</div>' +
@@ -247,7 +252,10 @@
         }).join('') + '</div>' : '') +
       (first.length ? '<h2 class="section-title">' + t('Les premières heures') + '</h2><div class="grid c3">' + first.map(tipCard).join('') + '</div>' : '');
   }
-  function stat(n, l) { return '<div class="stat"><b>' + n + '</b><span>' + t(l) + '</span></div>'; }
+  function stat(n, l) { return '<span class="stat"><b>' + n + '</b> ' + t(l) + '</span>'; }
+  function entry(h, i, title, p) {
+    return '<a class="card navcard entry" href="' + h + '"><div class="ico">' + i + '</div><h3>' + t(title) + '</h3><p>' + t(p) + '</p></a>';
+  }
   function nav(tab, i, h, p) {
     return '<a class="card navcard" href="' + href(tab) + '"><div class="ico">' + i + '</div><h3>' + t(h) + '</h3><p>' + t(p) + '</p></a>';
   }
@@ -709,26 +717,39 @@
     'hidden-encounter': 'Rencontres cachées', 'secret-reward': 'Récompenses secrètes', 'unsolved-mystery': 'Mystères non résolus', 'funny-detail': 'Détails amusants'
   };
   function eggCat(c) { return has(EGG_CATS, c) ? t(EGG_CATS[c]) : c || ''; }
-  function renderEggs() {
+  function renderEggs(sub) {
     var cats = [];
+    if (sub && (sub === 'all' || eggs.some(function (e) { return e.category === sub; }))) state.eggCat = sub;
     eggs.forEach(function (e) { if (cats.indexOf(e.category) < 0) cats.push(e.category); });
+    var order = Object.keys(EGG_CATS);
+    cats.sort(function (a, b) { return (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99); });
     app.innerHTML =
       '<h1>' + t('Easter eggs et secrets') + '</h1>' +
       '<p class="lead">' + t('Tout ce que les joueurs ont trouvé jusqu’ici. Les trouvailles confirmées sont séparées des rumeurs : méfiez-vous des vidéos virales non recoupées.') + '</p>' +
-      '<div class="pills" id="eggcats">' + pill('all', t('Tous'), eggs.length, state.eggCat) + cats.map(function (c) {
+      '<div class="pills stick" id="eggcats">' + pill('all', t('Tous'), eggs.length, state.eggCat) + cats.map(function (c) {
         return pill(c, eggCat(c), eggs.filter(function (e) { return e.category === c; }).length, state.eggCat);
       }).join('') + '</div>' +
       '<div class="toolbar"><div class="pills" id="eggstatus" style="margin:0">' +
       pill('all', t('Tout statut'), null, state.eggStatus) + pill('confirmed', t('Confirmés'), null, state.eggStatus) + pill('disputed', t('Discutés'), null, state.eggStatus) + pill('rumor', t('Rumeurs'), null, state.eggStatus) +
       '</div><input class="filter-input" id="eggq" type="search" placeholder="' + t('Filtrer…') + '" aria-label="' + t('Filtrer les easter eggs') + '" value="' + esc(state.eggQ) + '"></div>' +
-      '<div class="grid c2" id="egglist"></div>';
+      '<div id="egglist"></div>';
     function list() {
       var q = norm(state.eggQ);
       var l = eggs.filter(function (e) {
         return (state.eggCat === 'all' || e.category === state.eggCat) && (state.eggStatus === 'all' || e.status === state.eggStatus) &&
           (!q || norm([e.name, e.region, e.howToFind, e.conditions, e.reward].join(' ')).indexOf(q) >= 0);
       });
-      document.getElementById('egglist').innerHTML = l.length ? l.map(function (e) {
+      var fold = state.eggCat === 'all' && !q && state.eggStatus === 'all';
+      if (fold) {
+        document.getElementById('egglist').innerHTML = cats.map(function (c, i) {
+          var g = l.filter(function (e) { return e.category === c; });
+          return group(eggCat(c), g.length, '<div class="grid c2">' + g.map(eggCard).join('') + '</div>', true, i === 0);
+        }).join('');
+        return;
+      }
+      document.getElementById('egglist').innerHTML = l.length ? '<div class="grid c2">' + l.map(eggCard).join('') + '</div>' : '<p class="empty">' + t('Aucun résultat.') + '</p>';
+    }
+    function eggCard(e) {
         return '<article class="card egg"><h3>' + esc(e.name) + '</h3><div class="meta" style="margin:0">' + confBadge(e.status) +
           '<span class="badge b-mut">' + esc(eggCat(e.category)) + '</span></div><dl>' +
           (e.region ? '<dt>' + t('Zone') + '</dt><dd>' + esc(e.region) + '</dd>' : '') +
@@ -736,9 +757,8 @@
           (e.conditions ? '<dt>' + t('Conditions') + '</dt><dd>' + esc(e.conditions) + '</dd>' : '') +
           (e.reward ? '<dt>' + t('Récompense') + '</dt><dd>' + esc(e.reward) + '</dd>' : '') + '</dl>' +
           '<div class="meta">' + (e._onMap ? '<a class="linkbtn" href="' + href('carte', e._id) + '">' + t('Voir sur la carte') + '</a>' : '') + srcLinks(e.sources) + report(e.name) + '</div></article>';
-      }).join('') : '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
-    bindPills('eggcats', function (v) { state.eggCat = v; list(); });
+    bindPills('eggcats', function (v) { state.eggCat = v; list(); toList('egglist'); });
     bindPills('eggstatus', function (v) { state.eggStatus = v; list(); });
     document.getElementById('eggq').addEventListener('input', function (e) { state.eggQ = e.target.value; list(); });
     list();
@@ -753,6 +773,21 @@
       [].forEach.call(box.querySelectorAll('.pill'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       fn(b.dataset.v);
     });
+  }
+
+  /* Bloc de liste : titre de section, ou bloc repliable (titre et nombre d'éléments) quand fold est vrai */
+  function group(title, n, body, fold, open) {
+    if (!fold) return '<h2 class="section-title">' + esc(title) + '</h2>' + body;
+    return '<details class="grp"' + (open ? ' open' : '') + '><summary><h2>' + esc(title) + '</h2><span class="n">' + n + '</span></summary>' + body + '</details>';
+  }
+  /* Après un changement de filtre depuis une rangée collante : on revient au début de la liste si elle est passée au-dessus */
+  function toList(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var top = el.getBoundingClientRect().top;
+    var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--toph')) || 0;
+    var sticky = app.querySelector('.pills.stick');
+    if (sticky) h += sticky.offsetHeight;
+    if (top < h) window.scrollTo({ top: window.scrollY + top - h - 8, behavior: 'instant' });
   }
 
   /* ---------- Astuces ---------- */
@@ -771,7 +806,7 @@
     app.innerHTML =
       '<h1>' + t('Astuces et mécaniques cachées') + '</h1>' +
       '<p class="lead">' + t('Classées par thème, avec leur niveau de fiabilité. Le filtre « Intox » regroupe les fausses astuces virales à ne pas croire.') + '</p>' +
-      '<div class="pills" id="tipthemes">' + pill('all', t('Toutes'), countTips(), state.tipTheme) + themes.map(function (th) {
+      '<div class="pills stick" id="tipthemes">' + pill('all', t('Toutes'), countTips(), state.tipTheme) + themes.map(function (th) {
         return pill(th.id, th.title, (th.tips || []).length, state.tipTheme);
       }).join('') + '</div>' +
       '<div class="toolbar"><div class="pills" id="tipconf" style="margin:0">' +
@@ -783,18 +818,21 @@
         '</tbody></table></div>' : '') +
       (online && online.status ? '<h2 class="section-title">' + t('GTA Online') + '</h2><div class="card"><p>' + esc(online.status) + '</p><div class="meta">' + srcLinks(online.sources) + '</div></div>' : '');
     function list() {
-      var q = norm(state.tipQ), html = '';
+      var q = norm(state.tipQ), html = '', n = 0;
+      // « Toutes » sans filtre : un bloc repliable par thème, le premier ouvert ; avec un filtre, tout est déplié
+      var fold = state.tipTheme === 'all' && !q && state.tipConf === 'all';
       themes.forEach(function (th) {
         if (state.tipTheme !== 'all' && th.id !== state.tipTheme) return;
         var l = (th.tips || []).filter(function (x) {
           return (state.tipConf === 'all' || confGroup(x.confidence) === state.tipConf) &&
             (!q || norm([x.title, x.text, x.why].join(' ')).indexOf(q) >= 0);
         });
-        if (l.length) html += '<h2 class="section-title">' + esc(th.title) + '</h2><div class="grid c2">' + l.map(tipCard).join('') + '</div>';
+        if (!l.length) return;
+        html += group(th.title, l.length, '<div class="grid c2">' + l.map(tipCard).join('') + '</div>', fold, n++ === 0);
       });
       document.getElementById('tiplist').innerHTML = html || '<p class="empty">' + t('Aucun résultat.') + '</p>';
     }
-    bindPills('tipthemes', function (v) { state.tipTheme = v; list(); });
+    bindPills('tipthemes', function (v) { state.tipTheme = v; list(); toList('tiplist'); });
     bindPills('tipconf', function (v) { state.tipConf = v; list(); });
     document.getElementById('tipq').addEventListener('input', function (e) { state.tipQ = e.target.value; list(); });
     list();
@@ -1205,7 +1243,7 @@
     index.push({ t: m.name, s: cat(m.kind)[0] + (m.region ? ' · ' + m.region : ''), h: href('carte', m.id), x: norm([m.name, m.region, m.desc, m.tip].join(' ')) });
   });
   eggs.forEach(function (e) {
-    if (!e._onMap) index.push({ t: e.name, s: t('Easter egg') + (e.region ? ' · ' + e.region : ''), h: href('secrets'), x: norm([e.name, e.region, e.howToFind].join(' ')) });
+    if (!e._onMap) index.push({ t: e.name, s: t('Easter egg') + (e.region ? ' · ' + e.region : ''), h: href('secrets', e.category), x: norm([e.name, e.region, e.howToFind].join(' ')) });
   });
   themes.forEach(function (th) {
     (th.tips || []).forEach(function (x) { index.push({ t: x.title || x.text, s: t('Astuce') + ' · ' + th.title, h: href('astuces', th.id), x: norm([x.title, x.text, x.why].join(' ')) }); });
@@ -1293,13 +1331,28 @@
 
   /* ---------- Navigation ---------- */
   var ROUTES = { accueil: renderHome, reglages: renderSettings, manette: renderControls, arsenal: renderArsenal, trophees: renderTrophies, chapitres: renderChapters, carte: renderMap, secrets: renderEggs, astuces: renderTips, 'mises-a-jour': renderUpdates, sources: renderSources, mentions: renderLegal };
-  var TABS = [['accueil', 'Accueil'], ['reglages', 'Réglages'], ['manette', 'Manette'], ['chapitres', 'Chapitres'], ['arsenal', 'Véhicules et armes'], ['trophees', 'Trophées'], ['carte', 'Carte'], ['secrets', 'Easter eggs'], ['astuces', 'Astuces'], ['mises-a-jour', 'Mises à jour'], ['sources', 'Sources']];
+  // Ordre des onglets : les pages les plus lues d'abord. Sur téléphone, seuls les MAIN_TABS premiers restent visibles,
+  // les autres passent sous le bouton « Plus » (l'onglet ouvert reste toujours affiché).
+  var TABS = [['accueil', 'Accueil'], ['chapitres', 'Chapitres'], ['reglages', 'Réglages'], ['arsenal', 'Véhicules et armes'], ['astuces', 'Astuces'], ['carte', 'Carte'], ['manette', 'Manette'], ['secrets', 'Easter eggs'], ['trophees', 'Trophées'], ['mises-a-jour', 'Mises à jour'], ['sources', 'Sources']];
+  var MAIN_TABS = 3;
   var current = null;
 
   /* Textes fixes de la page (en-tête, pied de page) : écrits ici pour que les pages anglaises n'aient rien à traduire */
   var tabsBox = document.getElementById('tabs'), langBox = document.getElementById('lang'), brand = document.getElementById('brand');
   tabsBox.setAttribute('aria-label', t('Sections'));
-  tabsBox.innerHTML = TABS.map(function (x) { return '<a href="' + href(x[0]) + '" data-tab="' + x[0] + '">' + t(x[1]) + '</a>'; }).join('');
+  tabsBox.innerHTML = TABS.map(function (x, i) { return '<a href="' + href(x[0]) + '" data-tab="' + x[0] + '"' + (i >= MAIN_TABS ? ' class="x"' : '') + '>' + t(x[1]) + '</a>'; }).join('') +
+    '<button type="button" class="more" aria-expanded="false">' + t('Plus') + '</button>';
+  tabsBox.addEventListener('click', function (e) {
+    var more = e.target.closest('.more'), open = !!more && !tabsBox.classList.contains('open');
+    if (!more && !e.target.closest('a')) return;
+    tabsBox.classList.toggle('open', open);
+    tabsBox.querySelector('.more').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // hauteur de l'en-tête collant : les rangées de filtres collantes se placent juste dessous
+  var topEl = document.querySelector('.top');
+  function topH() { if (topEl) document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px'); }
+  topH(); window.addEventListener('resize', topH);
+  if (window.ResizeObserver && topEl) new ResizeObserver(topH).observe(topEl);
   if (brand) { brand.setAttribute('href', href('accueil')); brand.setAttribute('aria-label', t('Accueil')); }
   qInput.setAttribute('placeholder', t('Rechercher partout…'));
   qInput.setAttribute('aria-label', t('Rechercher dans tout le guide'));

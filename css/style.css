@@ -121,10 +121,24 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px clamp(12px, 3vw, 32px) 6
 /* Home */
 .hero { padding: 34px 0 20px; }
 .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 30px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 18px; min-width: 130px; }
-.stat b { display: block; font-size: 1.7rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { color: var(--muted); font-size: .86rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 18px 0 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--muted); font-size: .86rem; white-space: nowrap; }
+.stat b { color: var(--text); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-title.first { margin-top: 26px; }
+.entries .entry { border-color: rgba(255, 122, 182, .45); background: linear-gradient(160deg, rgba(255, 122, 182, .12), rgba(95, 224, 176, .06)), var(--card); }
+.entries .entry h3 { font-size: 1.15rem; }
+/* Onglets : bouton « Plus » (téléphone seulement) */
+.tabs .more { display: none; }
+/* Listes longues : un bloc repliable par thème ou catégorie */
+details.grp { background: none; border: 0; padding: 0; margin: 10px 0; border-radius: 0; }
+details.grp > summary { display: flex; align-items: center; gap: 10px; list-style: none; padding: 12px 16px; margin-top: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+details.grp > summary::-webkit-details-marker { display: none; }
+details.grp > summary h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+details.grp > summary .n { color: var(--muted); font-weight: 600; font-size: .9rem; }
+details.grp > summary::after { content: '▾'; color: var(--muted); transition: transform .15s; }
+details.grp:not([open]) > summary::after { transform: rotate(-90deg); }
+details.grp[open] > summary { margin-bottom: 14px; border-color: var(--pink); }
 .navcard { display: block; text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
 .navcard:hover { transform: translateY(-3px); border-color: var(--pink); }
 .navcard .ico { font-size: 1.7rem; }
@@ -310,17 +324,36 @@ button.btn:disabled { opacity: .45; cursor: not-allowed; }
   .toolbar { gap: 8px; }
   .toolbar .filter-input { max-width: none; flex: 1 1 100%; }
 
-  /* Chiffres de l'accueil : trois par ligne */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 22px; }
-  .stat { min-width: 0; padding: 9px 10px; }
-  .stat b { font-size: 1.25rem; }
-  .stat span { font-size: .74rem; }
+  /* Accueil : chiffres en petites pastilles, rubriques sur deux colonnes sans description */
+  .stat { font-size: .78rem; padding: 3px 10px; }
+  .navgrid .navcard { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+  .navgrid .navcard .ico { font-size: 1.25rem; }
+  .navgrid .navcard h3 { margin: 0; font-size: .95rem; }
+  .navgrid .navcard p { display: none; }
+  /* Onglets : les principaux, puis « Plus » qui déplie les autres */
+  .tabs a.x { display: none; }
+  .tabs a.x.on, .tabs.open a.x { display: inline-block; }
+  .tabs.open { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; row-gap: 4px; }
+  .tabs .more { display: inline-block; flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2);
+    color: var(--text); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .tabs .more::after { content: ' ▾'; color: var(--muted); }
+  .tabs.open .more::after { content: ' ▴'; }
+  .tabs:not(.open) { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .tabs::after { display: none; }
+  /* Rangée de thèmes collante sous l'en-tête sur les longues listes */
+  .pills.stick { position: sticky; top: var(--toph, 96px); z-index: 40; background: var(--bg); margin-top: 0; padding-top: 8px; padding-bottom: 8px; }
   .hero { padding: 14px 0 8px; }
 
   /* Cartes et listes */
   .card { padding: 13px 14px; }
   .grid { gap: 10px; }
   .grid.c2, .grid.c3 { grid-template-columns: 1fr; }
+  .grid.c3.navgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* Entrées « Par où commencer » : icône à gauche, plus compactes */
+  .entries .entry { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; }
+  .entries .entry .ico { grid-row: span 2; font-size: 1.6rem; }
+  .entries .entry h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .entries .entry p { font-size: .88rem; }
   input[type=checkbox] { width: 24px; height: 24px; }
   .chapter-head .num { font-size: 2.3rem; }
   .missions { columns: 1; }
