@@ -1894,6 +1894,33 @@ window.GTA6.eastereggs = {
     "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
    ],
    "added": "2026-12-07"
+  },
+  {
+   "name": "Le mystère des araignées de Red Dead Redemption 2",
+   "category": "unsolved-mystery",
+   "region": "Capri et garage de Brian",
+   "howToFind": "À Capri, une maison a une haie taillée en grand point d'interrogation, une guitare tournée vers un poteau et un portrait amérindien. Suivre la direction de la guitare mène à une fête sur le thème des OVNI. Dans l'arrière-salle du garage de Brian, un panneau annonce que le problème d'araignées est « presque réglé », avec un attrape-rêves, un tambour et un clavier à côté.",
+   "conditions": "Exploration libre, aucune condition connue.",
+   "reward": "Aucune pour l'instant.",
+   "status": "rumor",
+   "sources": [
+    "https://dexerto.com/gta/red-dead-redemption-2s-biggest-mystery-continues-in-gta-6-as-new-clues-discovered-3434473"
+   ],
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Le message caché de « Rhythm of the Night »",
+   "category": "unsolved-mystery",
+   "region": "Radio CircoLoco Records",
+   "howToFind": "En isolant la voix du titre « Rhythm of the Night » de Michael Bibi, à la fin du morceau, un youtubeur a fait apparaître une voix déformée. Elle parle d'une route qui ne devrait pas exister après les marais, d'une ville cachée sous les palmiers, d'un phare qui brûle au large et d'une « ville sous l'herbe ».",
+   "conditions": "Trouvé le 6 décembre ; le texte n'est qu'approximatif et personne ne l'a encore relié à un lieu du jeu.",
+   "reward": "Inconnue.",
+   "status": "rumor",
+   "sources": [
+    "https://ew.com/gta-vi-hidden-radio-message-explained-12356896",
+    "https://www.aol.com/articles/gta-vi-players-discover-creepy-180945000.html"
+   ],
+   "added": "2026-12-09"
   }
  ]
 }

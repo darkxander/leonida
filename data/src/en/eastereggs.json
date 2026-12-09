@@ -2003,6 +2003,35 @@
    ],
    "_k": "Les petites voitures de GTA III, Vice City et San Andreas",
    "added": "2026-12-07"
+  },
+  {
+   "name": "The Red Dead Redemption 2 spider mystery",
+   "category": "unsolved-mystery",
+   "region": "Capri and Brian's lockup",
+   "howToFind": "In Capri, a house has a hedge trimmed into a big question mark, a guitar pointing at a pole and a Native American portrait. Following the guitar's direction leads to a UFO-themed party. In the back room of Brian's lockup, a sign says the spider problem is \"mostly resolved\", with a dreamcatcher, a drum and a keyboard next to it.",
+   "conditions": "Free exploration, no known conditions.",
+   "reward": "None so far.",
+   "status": "rumor",
+   "sources": [
+    "https://dexerto.com/gta/red-dead-redemption-2s-biggest-mystery-continues-in-gta-6-as-new-clues-discovered-3434473"
+   ],
+   "_k": "Le mystère des araignées de Red Dead Redemption 2",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The hidden message in \"Rhythm of the Night\"",
+   "category": "unsolved-mystery",
+   "region": "CircoLoco Records radio",
+   "howToFind": "By isolating the vocals of Michael Bibi's \"Rhythm of the Night\", near the end of the track, a YouTuber brought out a distorted voice. It speaks of a road that shouldn't exist past the marshes, a town hidden under the palms, a lighthouse burning offshore and a \"city under grass\".",
+   "conditions": "Found on December 6; the wording is only approximate and nobody has tied it to an in-game place yet.",
+   "reward": "Unknown.",
+   "status": "rumor",
+   "sources": [
+    "https://ew.com/gta-vi-hidden-radio-message-explained-12356896",
+    "https://www.aol.com/articles/gta-vi-players-discover-creepy-180945000.html"
+   ],
+   "_k": "Le message caché de « Rhythm of the Night »",
+   "added": "2026-12-09"
   }
  ]
 }

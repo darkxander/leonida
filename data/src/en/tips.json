@@ -271,19 +271,21 @@
      "_k": "Aucun guide post-sortie ne décrit de marché boursier, d'investissement ou de commerce à racheter dans le mode histoire. Les seuls achats immobiliers sont les garages (appli Vice City Real Estate)."
     },
     {
-     "title": "The loot bag duplication glitch (viral)",
-     "text": "Widely shared on TikTok and YouTube: crouch, drop a stash bag from the weapon wheel and pick it back up without moving, and its value goes up. Each pickup adds the starting value ($10,000, $20,000, $30,000…) and it stops after about a dozen pickups: sell the bag and start again. Insider Gaming says it tested it successfully after the November 30 update, whose notes don't mention the glitch. Other outlets confirm it after the patch, with inconsistent results: the value can also drop.",
-     "why": "Still works according to the press, but will probably be patched; do it on a separate save if you try it, because it strips the game's economy of its point.",
+     "title": "The loot bag duplication glitch (patched)",
+     "text": "Widely shared on TikTok and YouTube: crouching, dropping a stash bag from the weapon wheel and picking it back up without moving raised its value, up to about a dozen times. It survived the November 30 patch. Since the December 8 update, the bag can still be dropped and picked up, but the cash, drugs and jewelry no longer duplicate, according to Insider Gaming (on Xbox) and Vice. Rockstar's notes don't mention it.",
+     "why": "No point trying it on an updated game; players are already looking for another method, so be wary of videos promising a new glitch.",
      "platform": "tiktok",
      "confidence": "verified",
      "sources": [
+      "https://comicbook.com/gaming/news/new-gta-6-update-just-removed-the-games-infinite-money-glitch-but-players-are-already-scrambling-to-find-another",
+      "https://endgametools.com/en/gta-6/news/gta-6-update-1-003-001",
       "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
       "https://www.tiktok.com/@joeyrahmz/video/7709684305974398228",
       "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html",
       "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/",
       "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969"
      ],
-     "_k": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmente sa valeur. Chaque reprise ajoute la valeur de départ (10 000, 20 000, 30 000 $…) et l'effet s'arrête après une douzaine de reprises : on vend alors le sac et on recommence. Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch. D'autres médias confirment après le patch, avec des résultats irréguliers : la valeur peut aussi redescendre."
+     "_k": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmentait sa valeur, jusqu'à une douzaine de fois. Il avait survécu au patch du 30 novembre. Depuis la mise à jour du 8 décembre, le sac se lâche et se reprend toujours, mais l'argent, la drogue et les bijoux ne se dupliquent plus, d'après Insider Gaming (sur Xbox) et Vice. Les notes de Rockstar n'en parlent pas."
     },
     {
      "title": "The Apollo Aggregates loot loop (fixed)",
@@ -1258,14 +1260,15 @@
     },
     {
      "title": "Yasmani's jobs: ATMs and armored trucks",
-     "text": "In Chapter 3, Yasmani unlocks ATM thefts (you need a vehicle with a winch) and armored trucks (sticky bombs), in addition to jewelry stores.",
+     "text": "In Chapter 3, Yasmani unlocks ATM thefts and armored trucks (sticky bombs), in addition to jewelry stores. For an ATM: fit a tow hook (Bodywork section of a mod shop), hook an outdoor ATM, rip it out by driving off, then blow it up or drag it until it breaks. Indoor ATMs can't be stolen this way.",
      "why": "Diversifies your income when the banks are in a hot zone.",
      "platform": "press",
      "confidence": "single",
      "sources": [
-      "https://gtaculture.com/guides/how-to-make-money-gta-6"
+      "https://gtaculture.com/guides/how-to-make-money-gta-6",
+      "https://everythingedinburgh.com/games/gaming/gta-6-hidden-features/"
      ],
-     "_k": "Au chapitre 3, Yasmani débloque les vols de distributeurs (il faut un véhicule avec treuil) et les fourgons blindés (bombes collantes), en plus des bijouteries."
+     "_k": "Au chapitre 3, Yasmani débloque les vols de distributeurs et les fourgons blindés (bombes collantes), en plus des bijouteries. Pour un distributeur : installez un crochet de remorquage (section Carrosserie d'un garage), accrochez un distributeur extérieur, arrachez-le en roulant puis faites-le sauter ou traînez-le jusqu'à ce qu'il cède. Ceux à l'intérieur des bâtiments ne se volent pas ainsi."
     },
     {
      "title": "Leisure activities extend the Focus meter",
@@ -1726,16 +1729,17 @@
    "tips": [
     {
      "title": "Update history",
-     "text": "Two patches before release (1.002.000 on November 13, 1.002.001 on the 16th) with no notes. On November 23, 1.002.002: seven fixes (crashes, frozen weather, autosave, calls that don't trigger, stars impossible to lose, deadlift bar, bags not handed over to the fence). On November 30, update 930.087.001 (shown as 1.003.000 on PS5, about 1.2 GB; 2.3 GB on Xbox): about 117 fixes.",
+     "text": "Two patches before release (1.002.000 on November 13, 1.002.001 on the 16th) with no notes. On November 23, 1.002.002: seven fixes (crashes, frozen weather, autosave, calls that don't trigger, stars impossible to lose, deadlift bar, bags not handed over to the fence). On November 30, update 930.087.001 (shown as 1.003.000 on PS5, about 1.2 GB; 2.3 GB on Xbox): about 117 fixes. On December 8, 01.003.001 (1.0.3.1 on Xbox, about 600 MB on PS5): 13 fixes, including three stuck missions.",
      "why": "Install the latest version before concluding that a mission is stuck.",
      "platform": "press",
      "confidence": "verified",
      "sources": [
       "https://www.gamebrief.net/gta-6/gta-6-patch-notes",
       "https://www.shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
-      "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/"
+      "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/",
+      "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes"
      ],
-     "_k": "Deux patchs avant la sortie (1.002.000 le 13 novembre, 1.002.001 le 16) sans notes. Le 23 novembre, 1.002.002 : sept correctifs (plantages, météo figée, sauvegarde auto, appels qui ne se déclenchent pas, étoiles impossibles à perdre, barre de soulevé de terre, sacs non remis au receleur). Le 30 novembre, mise à jour 930.087.001 (affichée 1.003.000 sur PS5, environ 1,2 Go ; 2,3 Go sur Xbox) : environ 117 correctifs."
+     "_k": "Deux patchs avant la sortie (1.002.000 le 13 novembre, 1.002.001 le 16) sans notes. Le 23 novembre, 1.002.002 : sept correctifs (plantages, météo figée, sauvegarde auto, appels qui ne se déclenchent pas, étoiles impossibles à perdre, barre de soulevé de terre, sacs non remis au receleur). Le 30 novembre, mise à jour 930.087.001 (affichée 1.003.000 sur PS5, environ 1,2 Go ; 2,3 Go sur Xbox) : environ 117 correctifs. Le 8 décembre, 01.003.001 (1.0.3.1 sur Xbox, environ 600 Mo sur PS5) : 13 correctifs, dont trois missions bloquées."
     },
     {
      "title": "What the November 30 patch fixes",
@@ -1748,6 +1752,20 @@
       "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/"
      ],
      "_k": "Blocages de progression dans tous les chapitres (Catering Truck en double, impossibilité de changer de personnage après Missing Tourists, repère de It's a Date disparu, heure figée au chapitre 2), nombreux plantages, faux message « sauvegarde auto impossible », étoiles attribuées sans témoin, alarmes et destruction de caméras défaillantes, véhicules qui apparaissent ou tombent sous le sol, applis du téléphone indisponibles."
+    },
+    {
+     "title": "What the December 8 patch fixes",
+     "text": "Three missions that stopped progressing: Fully Catered (listed twice, crash on completion), Power Play (unable to photograph the items or flip the whiteboard) and The Cartel Heist (explosive bags missing from the van after dying). Also: improved autosave, invisible or merged characters, getting stuck in Joey's Mod Shop, falling through the map with the phone, wrong wanted levels.",
+     "why": "If you were stuck in one of these missions, update the game and replay it before restarting a chapter.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+      "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/"
+     ],
+     "added": "2026-12-09",
+     "_k": "Trois missions qui ne progressaient plus : Fully Catered (en double dans la liste, plantage à la fin), Power Play (impossible de photographier les objets ou de retourner le tableau blanc) et The Cartel Heist (sacs d'explosifs absents de la camionnette après une mort). Aussi : sauvegarde auto améliorée, personnages invisibles ou fusionnés, blocage dans Joey's Mod Shop, chute à travers la carte avec le téléphone, étoiles mal appliquées."
     },
     {
      "title": "No call or marker after a mission",
@@ -2071,15 +2089,16 @@
     },
     {
      "title": "FALSE: a patch is announced for 7 December",
-     "text": "The date comes from articles extending the pattern of the first two patches, released on Mondays 23 and 30 November. Rockstar has announced no date and no update schedule.",
-     "why": "A patch may come out that day, but nothing official says so: don't put your game on hold waiting for it.",
+     "text": "The date comes from articles extending the pattern of the first two patches, released on Mondays 23 and 30 November. Rockstar has announced no date and no update schedule. The patch finally came out on Monday, December 8, with no prior announcement.",
+     "why": "Rockstar gives no notice: just check for updates when you start the game.",
      "platform": "press",
      "confidence": "debunked",
      "sources": [
       "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
-      "https://gta6bugs.com/patch-notes"
+      "https://gta6bugs.com/patch-notes",
+      "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/"
      ],
-     "_k": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour.",
+     "_k": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour. Le patch est finalement sorti le lundi 8 décembre, sans annonce préalable.",
      "added": "2026-12-05"
     },
     {

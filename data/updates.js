@@ -2,18 +2,66 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publie ses notes de mise à jour en anglais sur son site d'assistance. Voici leur traduction complète, ce que chaque patch change concrètement pour votre partie, et les problèmes que les joueurs signalent encore.",
  "next": {
-  "text": "Au 7 décembre, aucune nouvelle mise à jour n'est sortie ni annoncée : la version 1.003 du 30 novembre reste la dernière, et le « patch du 7 décembre » n'était qu'une supposition de la presse. À venir côté Rockstar : une performance live « The Music of Grand Theft Auto VI » aux Game Awards le 10 décembre (vers 1 h 30 du matin le 11, heure de Paris), puis la bande originale composée par Justice le 11 décembre. Ni GTA Online pour GTA 6 ni une version PC n'ont de date officielle.",
+  "text": "Au 9 décembre, la version 01.003.001 du 8 décembre est la dernière. Rockstar publie un correctif chaque semaine depuis la sortie, en général en début de semaine, mais n'annonce jamais la date à l'avance. À venir : une performance live « The Music of Grand Theft Auto VI » aux Game Awards le 10 décembre (vers 1 h 30 du matin le 11, heure de Paris), puis la bande originale composée par Justice le 11 décembre. Ni GTA Online pour GTA 6 ni une version PC n'ont de date officielle.",
   "sources": [
-   "https://www.playstationinfo.de/en/2026/12/07/gta-6-is-the-next-update-coming-today-rockstar-could-continue-its-previous-release-rhythm/",
-   "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
-   "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
-   "https://gta6bugs.com/patch-notes",
+   "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
    "https://insider-gaming.com/music-of-gta-6-live-game-awards/",
    "https://www.gtavice.net/news/rockstar-officially-announces-gta-vi-original-score-by-justice-coming-december-11",
    "https://www.dexerto.com/gta/gta-6-pc-release-gets-a-fresh-update-as-take-two-targets-unofficial-port-3433882/"
   ]
  },
  "updates": [
+  {
+   "version": "01.003.001",
+   "title": "Petit correctif : trois missions débloquées",
+   "date": "2026-12-08",
+   "platforms": "PS5 · Xbox Series X|S",
+   "size": "environ 600 Mo sur PS5 · environ 1,8 Go sur Xbox",
+   "summary": "13 corrections, sans nouveau contenu. Version 01.003.001 (PS5) et 1.0.3.1 (Xbox). Les notes de Rockstar restent sous le même titre, Title Update 930.087.001. Déploiement progressif sur PS5.",
+   "confidence": "verified",
+   "guide": [
+    "Si vous étiez bloqué dans Fully Catered, Power Play ou The Cartel Heist, installez la mise à jour puis relancez la mission. Les notes ne disent pas si une sauvegarde déjà bloquée repart d'elle-même.",
+    "La sauvegarde automatique est seulement « améliorée » : gardez une sauvegarde manuelle sur un autre emplacement.",
+    "Le glitch de duplication des sacs de butin ne marche plus d'après Insider Gaming et Vice, alors que les notes n'en parlent pas.",
+    "Si la mise à jour n'apparaît pas encore sur PS5, cherchez-la à la main depuis le menu du jeu : elle arrive par vagues."
+   ],
+   "groups": [
+    {
+     "title": "Missions qui ne progressaient plus",
+     "items": [
+      "Fully Catered : la mission apparaissait deux fois dans la liste et faisait planter le jeu à la fin.",
+      "Power Play : impossible de photographier les objets demandés ou de retourner le tableau blanc.",
+      "The Cartel Heist : les sacs d'explosifs disparaissaient de la camionnette après une mort pendant la mission."
+     ]
+    },
+    {
+     "title": "Général",
+     "items": [
+      "Sauvegardes automatiques qui ne fonctionnaient pas comme prévu (amélioration).",
+      "Défaut graphique de l'effet de brume de chaleur.",
+      "Modèles des personnages qui apparaissaient fusionnés.",
+      "Modèles des personnages invisibles.",
+      "Joueur bloqué dans le garage Joey's Mod Shop.",
+      "Joueur qui passait à travers la carte en utilisant son téléphone.",
+      "Indices de recherche mal appliqués.",
+      "Liens incorrects sur les vignettes de la page Boutique.",
+      "Apparitions brusques de décors et d'objets (LOD).",
+      "Textes du jeu erronés dans plusieurs langues."
+     ]
+    }
+   ],
+   "known": [
+    "L'erreur CE-108255-1 et les plantages signalés sur PS5 ne sont pas mentionnés.",
+    "Les notes ne disent pas si l'image plus floue signalée depuis le 23 novembre est concernée.",
+    "Tailles annoncées différentes selon les médias : de 600 Mo à moins de 1 Go sur PS5, de 1,77 à 1,8 Go sur Xbox."
+   ],
+   "sources": [
+    "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+    "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
+    "https://endgametools.com/en/gta-6/news/gta-6-update-1-003-001"
+   ]
+  },
   {
    "version": "01.003.000",
    "title": "Title Update 930.087.001 : le gros patch correctif",

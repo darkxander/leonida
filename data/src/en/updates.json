@@ -1,18 +1,66 @@
 {
  "intro": "Rockstar publishes its update notes on its support site. Here they are in full, with what each patch actually changes for your game and the issues players still report.",
  "next": {
-  "text": "As of December 7, no new update has been released or announced: version 1.003 from November 30 is still the latest, and the \"December 7 patch\" was only press speculation. Coming from Rockstar: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
+  "text": "As of December 9, version 01.003.001 from December 8 is the latest. Rockstar has released a fix every week since launch, usually early in the week, but never announces the date in advance. Coming up: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
   "sources": [
-   "https://www.playstationinfo.de/en/2026/12/07/gta-6-is-the-next-update-coming-today-rockstar-could-continue-its-previous-release-rhythm/",
-   "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
-   "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
-   "https://gta6bugs.com/patch-notes",
+   "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
    "https://insider-gaming.com/music-of-gta-6-live-game-awards/",
    "https://www.gtavice.net/news/rockstar-officially-announces-gta-vi-original-score-by-justice-coming-december-11",
    "https://www.dexerto.com/gta/gta-6-pc-release-gets-a-fresh-update-as-take-two-targets-unofficial-port-3433882/"
   ]
  },
  "updates": [
+  {
+   "version": "01.003.001",
+   "title": "Small fix: three missions unblocked",
+   "date": "2026-12-08",
+   "platforms": "PS5 · Xbox Series X|S",
+   "size": "about 600 MB on PS5 · about 1.8 GB on Xbox",
+   "summary": "13 fixes, no new content. Version 01.003.001 (PS5) and 1.0.3.1 (Xbox). Rockstar's notes stay under the same heading, Title Update 930.087.001. Staggered rollout on PS5.",
+   "confidence": "verified",
+   "guide": [
+    "If you were stuck in Fully Catered, Power Play or The Cartel Heist, install the update and replay the mission. The notes don't say whether a save that is already stuck moves on by itself.",
+    "Autosave is only \"improved\": keep a manual save in another slot.",
+    "The loot bag duplication glitch no longer works according to Insider Gaming and Vice, even though the notes don't mention it.",
+    "If the update doesn't show up yet on PS5, check for it manually from the game's menu: it is rolling out in waves."
+   ],
+   "groups": [
+    {
+     "title": "Missions that stopped progressing",
+     "items": [
+      "Fully Catered: the mission appeared twice in the list and crashed the game on completion.",
+      "Power Play: unable to photograph the objective items or flip the whiteboard.",
+      "The Cartel Heist: the explosive bags went missing from the van after dying during the mission."
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      "Autosaves not working as expected (improved).",
+      "Graphics issue with the heat haze effect.",
+      "Player models appearing merged.",
+      "Player models appearing invisible.",
+      "Player getting stuck in Joey's Mod Shop.",
+      "Player clipping through the map when using the phone.",
+      "Wanted levels not applied correctly.",
+      "Incorrect links on Store page tiles.",
+      "Scenery and objects popping in (LOD).",
+      "Wrong in-game text in several languages."
+     ]
+    }
+   ],
+   "known": [
+    "Error CE-108255-1 and the crashes reported on PS5 are not mentioned.",
+    "The notes don't say whether the blurrier image reported since November 23 is addressed.",
+    "Reported sizes vary by outlet: from 600 MB to under 1 GB on PS5, 1.77 to 1.8 GB on Xbox."
+   ],
+   "sources": [
+    "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+    "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
+    "https://endgametools.com/en/gta-6/news/gta-6-update-1-003-001"
+   ]
+  },
   {
    "version": "01.003.000",
    "title": "Title Update 930.087.001: the big bug-fix patch",

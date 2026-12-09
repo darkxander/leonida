@@ -250,12 +250,14 @@
      ]
     },
     {
-     "title": "Le glitch de duplication des sacs de butin (viral)",
-     "text": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmente sa valeur. Chaque reprise ajoute la valeur de départ (10 000, 20 000, 30 000 $…) et l'effet s'arrête après une douzaine de reprises : on vend alors le sac et on recommence. Insider Gaming dit l'avoir testé avec succès après la mise à jour du 30 novembre, dont les notes ne mentionnent pas le glitch. D'autres médias confirment après le patch, avec des résultats irréguliers : la valeur peut aussi redescendre.",
-     "why": "Fonctionne encore selon la presse, mais sera probablement corrigé ; à faire sur une sauvegarde séparée si vous tentez, car cela vide l'économie du jeu de son intérêt.",
+     "title": "Le glitch de duplication des sacs de butin (corrigé)",
+     "text": "Très partagé sur TikTok et YouTube : s'accroupir, lâcher un sac de butin via la roue des armes puis le reprendre sans bouger augmentait sa valeur, jusqu'à une douzaine de fois. Il avait survécu au patch du 30 novembre. Depuis la mise à jour du 8 décembre, le sac se lâche et se reprend toujours, mais l'argent, la drogue et les bijoux ne se dupliquent plus, d'après Insider Gaming (sur Xbox) et Vice. Les notes de Rockstar n'en parlent pas.",
+     "why": "Inutile de le tenter sur une partie à jour ; des joueurs cherchent déjà une autre méthode, méfiez-vous des vidéos qui promettent un nouveau glitch.",
      "platform": "tiktok",
      "confidence": "verified",
      "sources": [
+      "https://comicbook.com/gaming/news/new-gta-6-update-just-removed-the-games-infinite-money-glitch-but-players-are-already-scrambling-to-find-another",
+      "https://endgametools.com/en/gta-6/news/gta-6-update-1-003-001",
       "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
       "https://www.tiktok.com/@joeyrahmz/video/7709684305974398228",
       "https://www.tweaktown.com/news/114814/gta-6-already-has-an-infinite-money-glitch-but-many-players-are-skipping-it/index.html",
@@ -1159,12 +1161,13 @@
     },
     {
      "title": "Jobs de Yasmani : distributeurs et fourgons",
-     "text": "Au chapitre 3, Yasmani débloque les vols de distributeurs (il faut un véhicule avec treuil) et les fourgons blindés (bombes collantes), en plus des bijouteries.",
+     "text": "Au chapitre 3, Yasmani débloque les vols de distributeurs et les fourgons blindés (bombes collantes), en plus des bijouteries. Pour un distributeur : installez un crochet de remorquage (section Carrosserie d'un garage), accrochez un distributeur extérieur, arrachez-le en roulant puis faites-le sauter ou traînez-le jusqu'à ce qu'il cède. Ceux à l'intérieur des bâtiments ne se volent pas ainsi.",
      "why": "Diversifie les revenus quand les banques sont en zone chaude.",
      "platform": "press",
      "confidence": "single",
      "sources": [
-      "https://gtaculture.com/guides/how-to-make-money-gta-6"
+      "https://gtaculture.com/guides/how-to-make-money-gta-6",
+      "https://everythingedinburgh.com/games/gaming/gta-6-hidden-features/"
      ]
     },
     {
@@ -1590,14 +1593,15 @@
    "tips": [
     {
      "title": "Historique des mises à jour",
-     "text": "Deux patchs avant la sortie (1.002.000 le 13 novembre, 1.002.001 le 16) sans notes. Le 23 novembre, 1.002.002 : sept correctifs (plantages, météo figée, sauvegarde auto, appels qui ne se déclenchent pas, étoiles impossibles à perdre, barre de soulevé de terre, sacs non remis au receleur). Le 30 novembre, mise à jour 930.087.001 (affichée 1.003.000 sur PS5, environ 1,2 Go ; 2,3 Go sur Xbox) : environ 117 correctifs.",
+     "text": "Deux patchs avant la sortie (1.002.000 le 13 novembre, 1.002.001 le 16) sans notes. Le 23 novembre, 1.002.002 : sept correctifs (plantages, météo figée, sauvegarde auto, appels qui ne se déclenchent pas, étoiles impossibles à perdre, barre de soulevé de terre, sacs non remis au receleur). Le 30 novembre, mise à jour 930.087.001 (affichée 1.003.000 sur PS5, environ 1,2 Go ; 2,3 Go sur Xbox) : environ 117 correctifs. Le 8 décembre, 01.003.001 (1.0.3.1 sur Xbox, environ 600 Mo sur PS5) : 13 correctifs, dont trois missions bloquées.",
      "why": "Installez la dernière version avant de conclure qu'une mission est bloquée.",
      "platform": "press",
      "confidence": "verified",
      "sources": [
       "https://www.gamebrief.net/gta-6/gta-6-patch-notes",
       "https://www.shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
-      "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/"
+      "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/",
+      "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes"
      ]
     },
     {
@@ -1610,6 +1614,19 @@
       "https://www.shacknews.com/article/151506/gta-6-title-update-patch-notes-11-30-26",
       "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/"
      ]
+    },
+    {
+     "title": "Ce que corrige le patch du 8 décembre",
+     "text": "Trois missions qui ne progressaient plus : Fully Catered (en double dans la liste, plantage à la fin), Power Play (impossible de photographier les objets ou de retourner le tableau blanc) et The Cartel Heist (sacs d'explosifs absents de la camionnette après une mort). Aussi : sauvegarde auto améliorée, personnages invisibles ou fusionnés, blocage dans Joey's Mod Shop, chute à travers la carte avec le téléphone, étoiles mal appliquées.",
+     "why": "Si vous étiez bloqué dans l'une de ces missions, mettez le jeu à jour et relancez-la avant de recommencer un chapitre.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+      "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/"
+     ],
+     "added": "2026-12-09"
     },
     {
      "title": "Plus d'appel ni de repère après une mission",
@@ -1906,13 +1923,14 @@
     },
     {
      "title": "FAUX : un patch est annoncé pour le 7 décembre",
-     "text": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour.",
-     "why": "Un patch peut sortir ce jour-là, mais rien d'officiel ne l'annonce : ne mettez pas votre partie en pause en l'attendant.",
+     "text": "La date vient d'articles qui prolongent le rythme des deux premiers patchs, sortis les lundis 23 et 30 novembre. Rockstar n'a annoncé ni date ni calendrier de mises à jour. Le patch est finalement sorti le lundi 8 décembre, sans annonce préalable.",
+     "why": "Rockstar ne prévient pas : vérifiez simplement les mises à jour au lancement du jeu.",
      "platform": "press",
      "confidence": "debunked",
      "sources": [
       "https://gamerant.com/gta-6-future-updates-release-december-7-2026/",
-      "https://gta6bugs.com/patch-notes"
+      "https://gta6bugs.com/patch-notes",
+      "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/"
      ],
      "added": "2026-12-05"
     },
