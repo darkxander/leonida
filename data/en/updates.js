@@ -2,11 +2,12 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publishes its update notes on its support site. Here they are in full, with what each patch actually changes for your game and the issues players still report.",
  "next": {
-  "text": "As of December 9, version 01.003.001 from December 8 is the latest. Rockstar has released a fix every week since launch, usually early in the week, but never announces the date in advance. Coming up: a live performance, \"The Music of Grand Theft Auto VI\", at The Game Awards on December 10 (7:30 p.m. ET), then the original score by Justice on December 11. Neither GTA Online for GTA 6 nor a PC version has an official date.",
+  "text": "As of December 14, version 01.003.001 from December 8 is still the latest; Rockstar releases its fixes without announcing them, often early in the week. At The Game Awards on December 10, GTA VI was named Game of the Year and won 8 awards out of 9 nominations (including direction, narrative, score, audio and the Players' Voice), and Justice presented the game's music with The Weeknd and Michael McDonald. Justice's original score came out on December 11 in digital, double CD and triple vinyl. Nothing was announced for GTA Online, a PC version or additional content.",
   "sources": [
-   "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
-   "https://insider-gaming.com/music-of-gta-6-live-game-awards/",
-   "https://www.gtavice.net/news/rockstar-officially-announces-gta-vi-original-score-by-justice-coming-december-11",
+   "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
+   "https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/",
+   "https://thenextweb.com/news/gta-vi-game-of-the-year-game-awards-2026-winners",
+   "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
    "https://www.dexerto.com/gta/gta-6-pc-release-gets-a-fresh-update-as-take-two-targets-unofficial-port-3433882/"
   ]
  },

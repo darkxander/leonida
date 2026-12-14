@@ -287,6 +287,29 @@
       "https://www.gamingbible.com/news/gta-6-easter-eggs-778903-20261120",
       "https://www.tiktok.com/@sniryt/video/7711044653625199904"
      ]
+    },
+    {
+     "title": "Le nouveau glitch du sac passé au partenaire (viral)",
+     "text": "Apparu après le patch du 8 décembre : Jason et Lucia côte à côte près d'un mur ou d'une voiture, lancez « Remettre le sac », puis interrompez l'animation en vous mettant à couvert pour qu'une deuxième remise apparaisse. Le contenu du sac doublerait. Le timing est difficile, plusieurs joueurs n'y arrivent pas, et la valeur affichée ne correspond pas toujours au prix de revente.",
+     "why": "Non vérifié par la presse et probablement corrigé au prochain patch : à faire sur une sauvegarde séparée si vous essayez.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://comicbook.com/gaming/feature/gta-6-players-find-new-money-glitch-after-patch-its-just-as-good-as-before/",
+      "https://stealthygaming.com/gta-6-money-glitch/"
+     ],
+     "added": "2026-12-14"
+    },
+    {
+     "title": "Le « mode dieu » de la course de drones (viral)",
+     "text": "Méthode relayée depuis le 9 décembre : payer une course de drones Top Fun, rendre hostile le figurant à la tablette, ouvrir la portière de la camionnette et lancer la course au moment où il vous pousse. Si l'animation est interrompue, la police ne vous remarque plus, mais le téléphone et les repères de mission cessent de fonctionner ; une réparation payée à une station-service rétablit tout.",
+     "why": "Effets secondaires lourds et rien de confirmé par la presse : sauvegardez à la main avant, et n'essayez pas en pleine mission.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://stealthygaming.com/gta-6-money-glitch/"
+     ],
+     "added": "2026-12-14"
     }
    ]
   },
@@ -878,6 +901,28 @@
       "https://everythingedinburgh.com/games/news/gta-6-another-99-incredible-details"
      ],
      "added": "2026-12-07"
+    },
+    {
+     "title": "Éviter le péage de 5 $ en sortant de la voiture",
+     "text": "Partagé par un compte fan sur X : ralentir à l'approche du péage, appuyer deux fois sur Triangle (PS5) ou Y (Xbox) pour sortir en laissant le moteur tourner, passer la barrière à pied puis remonter.",
+     "why": "Une économie minime, et l'astuce n'a pas été vérifiée : à tester par curiosité plus que par nécessité.",
+     "platform": "x",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://happygamer.com/gta-6-toll-booth-trick-skip-5-dollar-charge-195791"
+     ],
+     "added": "2026-12-14"
+    },
+    {
+     "title": "La voiture-bélier sans conducteur",
+     "text": "Dans un véhicule à l'arrêt, maintenez accélérateur et frein ensemble (L2+R2 sur PS5, LT+RT sur Xbox) pour faire monter le moteur, puis appuyez deux fois sur Triangle ou Y pour sauter dehors : la voiture part seule à pleine vitesse. Visez une cible immobile, et posez une bombe collante avant pour un effet plus radical.",
+     "why": "Selon Game Rant, les témoins ne peuvent pas vous identifier, donc l'accident ne vous vaut pas d'étoile. À confirmer selon les situations.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gamerant.com/gta-6-brake-boosting-car-trick-hidden"
+     ],
+     "added": "2026-12-14"
     }
    ]
   },
@@ -1256,14 +1301,15 @@
     },
     {
      "title": "Café et thé rechargent la Concentration",
-     "text": "Le café et le thé accélèrent la récupération de Concentration ; certains guides parlent aussi d'un bonus d'endurance. Vérifiez l'icône de l'objet.",
+     "text": "Le café et le thé accélèrent la récupération de Concentration ; certains guides parlent aussi d'un bonus d'endurance. Vérifiez l'icône de l'objet. Un joueur assure aussi qu'un café fait passer la fatigue sans retourner dormir à la planque, mais elle revient plus vite qu'après une vraie nuit.",
      "why": "À boire juste avant un braquage.",
      "platform": "press",
      "confidence": "verified",
      "sources": [
       "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
       "https://www.6cheats.com/en/guides/gta-6-get-fat-weight-gain-food-gym",
-      "https://www.actugaming.net/gta-6-guide-debutant-conseils-834089/"
+      "https://www.actugaming.net/gta-6-guide-debutant-conseils-834089/",
+      "https://www.gamebyte.com/gta-6-sleep/"
      ]
     },
     {

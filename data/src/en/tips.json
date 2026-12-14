@@ -311,6 +311,31 @@
       "https://www.tiktok.com/@sniryt/video/7711044653625199904"
      ],
      "_k": "Dans un magasin d'alcool des Keys, une bagarre éclate avec des clients ; les perroquets commentent la scène et l'un d'eux révèle une planque d'argent près d'un générateur."
+    },
+    {
+     "title": "The new partner bag handoff glitch (viral)",
+     "text": "Appeared after the December 8 patch: with Jason and Lucia side by side near a wall or a car, start \"Hand Over Bag\", then interrupt the animation by taking cover so a second handoff prompt appears. The bag's contents would double. The timing is tricky, several players can't reproduce it, and the displayed value doesn't always match the resale price.",
+     "why": "Not verified by the press and probably patched in the next update: use a separate save if you try it.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://comicbook.com/gaming/feature/gta-6-players-find-new-money-glitch-after-patch-its-just-as-good-as-before/",
+      "https://stealthygaming.com/gta-6-money-glitch/"
+     ],
+     "_k": "Apparu après le patch du 8 décembre : Jason et Lucia côte à côte près d'un mur ou d'une voiture, lancez « Remettre le sac », puis interrompez l'animation en vous mettant à couvert pour qu'une deuxième remise apparaisse. Le contenu du sac doublerait. Le timing est difficile, plusieurs joueurs n'y arrivent pas, et la valeur affichée ne correspond pas toujours au prix de revente.",
+     "added": "2026-12-14"
+    },
+    {
+     "title": "The drone race \"god mode\" (viral)",
+     "text": "Method shared since December 9: pay for a Top Fun drone race, make the extra holding the tablet hostile, open the van door and start the race as he shoves you. If the animation is interrupted, the police stop noticing you, but the phone and mission markers stop working; paying for a repair at a gas station restores everything.",
+     "why": "Heavy side effects and nothing confirmed by the press: save manually first, and don't try it mid-mission.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://stealthygaming.com/gta-6-money-glitch/"
+     ],
+     "_k": "Méthode relayée depuis le 9 décembre : payer une course de drones Top Fun, rendre hostile le figurant à la tablette, ouvrir la portière de la camionnette et lancer la course au moment où il vous pousse. Si l'animation est interrompue, la police ne vous remarque plus, mais le téléphone et les repères de mission cessent de fonctionner ; une réparation payée à une station-service rétablit tout.",
+     "added": "2026-12-14"
     }
    ]
   },
@@ -953,6 +978,30 @@
      ],
      "_k": "Tirer sur les sangles d'un camion fait tomber sa cargaison (elle se renverse aussi en cas d'accident). Un bateau percé sous la ligne de flottaison finit par couler.",
      "added": "2026-12-07"
+    },
+    {
+     "title": "Skipping the $5 toll by getting out of the car",
+     "text": "Shared by a fan account on X: slow down as you approach the toll booth, double-tap Triangle (PS5) or Y (Xbox) to get out with the engine running, walk past the barrier and get back in.",
+     "why": "A tiny saving, and the trick hasn't been verified: try it out of curiosity rather than need.",
+     "platform": "x",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://happygamer.com/gta-6-toll-booth-trick-skip-5-dollar-charge-195791"
+     ],
+     "_k": "Partagé par un compte fan sur X : ralentir à l'approche du péage, appuyer deux fois sur Triangle (PS5) ou Y (Xbox) pour sortir en laissant le moteur tourner, passer la barrière à pied puis remonter.",
+     "added": "2026-12-14"
+    },
+    {
+     "title": "The driverless ramming car",
+     "text": "In a stationary vehicle, hold accelerator and brake together (L2+R2 on PS5, LT+RT on Xbox) to rev the engine, then double-tap Triangle or Y to jump out: the car takes off on its own at full speed. Aim at a stationary target, and attach a sticky bomb first for a more radical effect.",
+     "why": "According to Game Rant, witnesses can't identify you, so the crash doesn't earn you a star. Results may vary by situation.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gamerant.com/gta-6-brake-boosting-car-trick-hidden"
+     ],
+     "_k": "Dans un véhicule à l'arrêt, maintenez accélérateur et frein ensemble (L2+R2 sur PS5, LT+RT sur Xbox) pour faire monter le moteur, puis appuyez deux fois sur Triangle ou Y pour sauter dehors : la voiture part seule à pleine vitesse. Visez une cible immobile, et posez une bombe collante avant pour un effet plus radical.",
+     "added": "2026-12-14"
     }
    ]
   },
@@ -1363,16 +1412,17 @@
     },
     {
      "title": "Coffee and tea recharge Focus",
-     "text": "Coffee and tea speed up Focus recovery; some guides also mention a stamina bonus. Check the item's icon.",
+     "text": "Coffee and tea speed up Focus recovery; some guides also mention a stamina bonus. Check the item's icon. One player also says a coffee clears tiredness without going back to sleep at the safehouse, but it returns sooner than after a real night's sleep.",
      "why": "Drink it right before a robbery.",
      "platform": "press",
      "confidence": "verified",
      "sources": [
       "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-guide-20-things-game-doesnt-tell-you/",
       "https://www.6cheats.com/en/guides/gta-6-get-fat-weight-gain-food-gym",
-      "https://www.actugaming.net/gta-6-guide-debutant-conseils-834089/"
+      "https://www.actugaming.net/gta-6-guide-debutant-conseils-834089/",
+      "https://www.gamebyte.com/gta-6-sleep/"
      ],
-     "_k": "Le café et le thé accélèrent la récupération de Concentration ; certains guides parlent aussi d'un bonus d'endurance. Vérifiez l'icône de l'objet."
+     "_k": "Le café et le thé accélèrent la récupération de Concentration ; certains guides parlent aussi d'un bonus d'endurance. Vérifiez l'icône de l'objet. Un joueur assure aussi qu'un café fait passer la fatigue sans retourner dormir à la planque, mais elle revient plus vite qu'après une vraie nuit."
     },
     {
      "title": "Protein after your workout",

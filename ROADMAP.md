@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 9 décembre 2026 (version 1.13.1). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
+État au 14 décembre 2026 (version 1.13.2). Le site est en ligne sur https://darkxander.github.io/leonida/, en français et en anglais.
 
 ## Déjà fait
 
