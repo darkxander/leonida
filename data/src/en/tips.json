@@ -527,6 +527,18 @@
      ],
      "_k": "Avec une seule étoile, rangez votre arme, maintenez L2 sur l'agent et choisissez l'option pacifique (« Désamorcer ») : si elle réussit, l'étoile disparaît. Ça ne marche plus une fois que les policiers ont ouvert le feu.",
      "added": "2026-12-03"
+    },
+    {
+     "title": "Losing five stars by swimming underwater",
+     "text": "Spotted in a video on December 14: head for the water, get out of the vehicle and swim below the surface, coming up only to breathe, until you reach the far bank or leave the search area. Once on land, change outfits and put on glasses: the successful escape message appears. Works up to five stars, not six.",
+     "why": "An emergency exit when the roads are blocked; watch your breath and the sharks.",
+     "platform": "x",
+     "confidence": "single",
+     "sources": [
+      "https://www.playstationlifestyle.net/2026/12/15/gta-6-player-escapes-five-star-wanted-level-underwater-trick"
+     ],
+     "_k": "Repéré dans une vidéo le 14 décembre : foncez vers l'eau, sortez du véhicule et nagez sous la surface en remontant juste pour respirer, jusqu'à l'autre rive ou hors de la zone de recherche. Une fois à terre, changez de tenue et mettez des lunettes : le message d'évasion réussie apparaît. Fonctionne jusqu'à cinq étoiles, pas à six.",
+     "added": "2026-12-18"
     }
    ]
   },
@@ -724,6 +736,19 @@
      ],
      "_k": "Placez-vous au-dessus d'une arme au sol et maintenez L1 (LB sur Xbox) : ses statistiques s'affichent avant de la prendre. Pratique, car on ne porte que quatre armes à la fois.",
      "added": "2026-12-07"
+    },
+    {
+     "title": "Bluegrass's hidden weapons warehouse",
+     "text": "In the north-west of South Vice-Dale, in Bluegrass, a construction-site hangar near the railroad is locked. Steal the excavator parked nearby and hit the side of the building with the arm until the door gives way. Inside: assault rifles, SMGs, a shotgun, pistols (including the Kalinga .50), often with attachments, plus knives, grenades and body armor.",
+     "why": "The stock restocks every in-game day, and the door stays open after the first time: a free arsenal to visit regularly.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://screenrant.com/gta-6-hidden-warehouse-secret-weapons/",
+      "https://gta6info.com/wiki/Bluegrass_Weapons_Warehouse"
+     ],
+     "_k": "Au nord-ouest de Vice-Dale sud, à Bluegrass, un hangar de chantier près de la voie ferrée est fermé à clé. Volez la pelleteuse garée à côté et frappez le flanc du bâtiment avec le bras jusqu'à ce que la porte cède. Dedans : fusils d'assaut, mitraillettes, fusil à pompe, pistolets (dont le Kalinga .50), souvent avec accessoires, plus couteaux, grenades et gilet pare-balles.",
+     "added": "2026-12-18"
     }
    ]
   },
@@ -1002,6 +1027,19 @@
      ],
      "_k": "Dans un véhicule à l'arrêt, maintenez accélérateur et frein ensemble (L2+R2 sur PS5, LT+RT sur Xbox) pour faire monter le moteur, puis appuyez deux fois sur Triangle ou Y pour sauter dehors : la voiture part seule à pleine vitesse. Visez une cible immobile, et posez une bombe collante avant pour un effet plus radical.",
      "added": "2026-12-14"
+    },
+    {
+     "title": "A 10-slot trunk on any car (glitch)",
+     "text": "Park two stolen cars with no tracker in the house's parking spots. Steal two vans with 10 slots, register one to Jason and the other to Lucia, split the characters up and put each one next to their van. Switch characters several times (about ten in Game Rant's test) until a van is replaced by one of the cars: it keeps 10 trunk slots, even a supercar.",
+     "why": "Tested by Game Rant: the slots stay after a Scooter Bros call and a day parked. A van can vanish along the way, and a patch could fix it.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://gamerant.com/gta-6-car-storage-expanded-van-glitch-guide/",
+      "https://comicbook.com/gaming/feature/gta-6-trunk-storage-glitch-gives-any-car-10-slots/"
+     ],
+     "_k": "Garez deux voitures volées sans traceur sur les places de la maison. Volez deux fourgons à 10 places, enregistrez l'un à Jason et l'autre à Lucia, séparez les personnages et placez chacun près de son fourgon. Changez de personnage plusieurs fois (une dizaine dans le test de Game Rant) jusqu'à ce qu'un fourgon soit remplacé par une des voitures : elle garde 10 places de coffre, même une supercar.",
+     "added": "2026-12-18"
     }
    ]
   },
@@ -1391,6 +1429,19 @@
      ],
      "_k": "Astuce très discutée sur Reddit : les adversaires accélèrent quand vous menez, alors restez en 2e ou 3e position, au propre, et ne doublez que dans les 10 à 30 derniers pour cent, nitro gardée pour la dernière ligne droite. Pour réessayer, recommencez depuis le menu pause : selon un guide, le bouton Réessayer de l'écran de résultats refait payer l'inscription.",
      "added": "2026-12-03"
+    },
+    {
+     "title": "Clearing out a jewelry store with manure",
+     "text": "Steal a tractor fitted with a manure spreader, park it at the entrance of a jewelry store and spray: staff, customers and guards run out. All that's left is to rob the empty store, cutting the alarm and wiping the cameras if you can.",
+     "why": "No witnesses, no stars: a jewelry store would bring in $20,000 to $40,000. Shared on video, not tested by the press.",
+     "platform": "x",
+     "confidence": "single",
+     "sources": [
+      "https://www.playstationlifestyle.net/2026/12/15/gta-6-easy-money-robbing-with-manure",
+      "https://gta6info.com/wiki/Glitches:_Working_and_Patched"
+     ],
+     "_k": "Volez un tracteur équipé d'un épandeur à lisier, garez-le devant l'entrée d'une bijouterie et arrosez : employés, clients et vigiles sortent en courant. Il ne reste qu'à braquer le magasin vide, en coupant l'alarme et en effaçant les caméras si possible.",
+     "added": "2026-12-18"
     }
    ]
   },

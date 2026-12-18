@@ -486,6 +486,17 @@
       "https://space4games.com/en/games-en/gta-6-lower-wanted-level-guide/"
      ],
      "added": "2026-12-03"
+    },
+    {
+     "title": "Semer cinq étoiles en nageant sous l'eau",
+     "text": "Repéré dans une vidéo le 14 décembre : foncez vers l'eau, sortez du véhicule et nagez sous la surface en remontant juste pour respirer, jusqu'à l'autre rive ou hors de la zone de recherche. Une fois à terre, changez de tenue et mettez des lunettes : le message d'évasion réussie apparaît. Fonctionne jusqu'à cinq étoiles, pas à six.",
+     "why": "Une sortie de secours quand la route est bloquée ; surveillez votre souffle et les requins.",
+     "platform": "x",
+     "confidence": "single",
+     "sources": [
+      "https://www.playstationlifestyle.net/2026/12/15/gta-6-player-escapes-five-star-wanted-level-underwater-trick"
+     ],
+     "added": "2026-12-18"
     }
    ]
   },
@@ -667,6 +678,18 @@
       "https://gta6.house/guides/gta-6-hidden-tricks-mechanics-tips"
      ],
      "added": "2026-12-07"
+    },
+    {
+     "title": "L'entrepôt d'armes caché de Bluegrass",
+     "text": "Au nord-ouest de Vice-Dale sud, à Bluegrass, un hangar de chantier près de la voie ferrée est fermé à clé. Volez la pelleteuse garée à côté et frappez le flanc du bâtiment avec le bras jusqu'à ce que la porte cède. Dedans : fusils d'assaut, mitraillettes, fusil à pompe, pistolets (dont le Kalinga .50), souvent avec accessoires, plus couteaux, grenades et gilet pare-balles.",
+     "why": "Le stock se renouvelle chaque jour de jeu, et la porte reste ouverte après la première fois : un arsenal gratuit à visiter régulièrement.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://screenrant.com/gta-6-hidden-warehouse-secret-weapons/",
+      "https://gta6info.com/wiki/Bluegrass_Weapons_Warehouse"
+     ],
+     "added": "2026-12-18"
     }
    ]
   },
@@ -923,6 +946,18 @@
       "https://gamerant.com/gta-6-brake-boosting-car-trick-hidden"
      ],
      "added": "2026-12-14"
+    },
+    {
+     "title": "Un coffre de 10 places sur n'importe quelle voiture (glitch)",
+     "text": "Garez deux voitures volées sans traceur sur les places de la maison. Volez deux fourgons à 10 places, enregistrez l'un à Jason et l'autre à Lucia, séparez les personnages et placez chacun près de son fourgon. Changez de personnage plusieurs fois (une dizaine dans le test de Game Rant) jusqu'à ce qu'un fourgon soit remplacé par une des voitures : elle garde 10 places de coffre, même une supercar.",
+     "why": "Testé par Game Rant : les places restent après un appel à Scooter Bros et une journée garée. Un fourgon peut disparaître en route, et un patch pourrait le corriger.",
+     "platform": "press",
+     "confidence": "verified",
+     "sources": [
+      "https://gamerant.com/gta-6-car-storage-expanded-van-glitch-guide/",
+      "https://comicbook.com/gaming/feature/gta-6-trunk-storage-glitch-gives-any-car-10-slots/"
+     ],
+     "added": "2026-12-18"
     }
    ]
   },
@@ -1281,6 +1316,18 @@
       "https://timesaver.gg/blog/gta-6-races"
      ],
      "added": "2026-12-03"
+    },
+    {
+     "title": "Vider une bijouterie au lisier",
+     "text": "Volez un tracteur équipé d'un épandeur à lisier, garez-le devant l'entrée d'une bijouterie et arrosez : employés, clients et vigiles sortent en courant. Il ne reste qu'à braquer le magasin vide, en coupant l'alarme et en effaçant les caméras si possible.",
+     "why": "Sans témoin, pas d'étoile : une bijouterie rapporterait 20 000 à 40 000 $. Partagé en vidéo, non testé par la presse.",
+     "platform": "x",
+     "confidence": "single",
+     "sources": [
+      "https://www.playstationlifestyle.net/2026/12/15/gta-6-easy-money-robbing-with-manure",
+      "https://gta6info.com/wiki/Glitches:_Working_and_Patched"
+     ],
+     "added": "2026-12-18"
     }
    ]
   },

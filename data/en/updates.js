@@ -2,13 +2,14 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publishes its update notes on its support site. Here they are in full, with what each patch actually changes for your game and the issues players still report.",
  "next": {
-  "text": "As of December 14, version 01.003.001 from December 8 is still the latest; Rockstar releases its fixes without announcing them, often early in the week. At The Game Awards on December 10, GTA VI was named Game of the Year and won 8 awards out of 9 nominations (including direction, narrative, score, audio and the Players' Voice), and Justice presented the game's music with The Weeknd and Michael McDonald. Justice's original score came out on December 11 in digital, double CD and triple vinyl. Nothing was announced for GTA Online, a PC version or additional content.",
+  "text": "As of December 18, version 01.003.001 from December 8 is still the latest: no patch this week, and Rockstar never announces its fixes in advance. On the online side, nothing official: according to Kotaku (December 9, anonymous sources), it isn't ready and wouldn't arrive before summer 2027, possibly as a beta. No PC version has been announced. As a reminder, GTA VI was named Game of the Year at The Game Awards on December 10 (8 awards), and Justice's score came out on the 11th.",
   "sources": [
+   "https://vicecitypedia.com/en/help/updates/",
    "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
+   "https://outsidergaming.com/gta-6-online-release-date/",
+   "https://insider-gaming.com/gta-6-online-reportedly-wont-release-until-at-least-summer-2027/",
    "https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/",
-   "https://thenextweb.com/news/gta-vi-game-of-the-year-game-awards-2026-winners",
-   "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score",
-   "https://www.dexerto.com/gta/gta-6-pc-release-gets-a-fresh-update-as-take-two-targets-unofficial-port-3433882/"
+   "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score"
   ]
  },
  "updates": [
