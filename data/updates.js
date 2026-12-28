@@ -2,14 +2,13 @@ window.GTA6 = window.GTA6 || {};
 window.GTA6.updates = {
  "intro": "Rockstar publie ses notes de mise à jour en anglais sur son site d'assistance. Voici leur traduction complète, ce que chaque patch change concrètement pour votre partie, et les problèmes que les joueurs signalent encore.",
  "next": {
-  "text": "Au 18 décembre, la version 01.003.001 du 8 décembre reste la dernière : pas de patch cette semaine, et Rockstar n'annonce jamais ses correctifs à l'avance. Côté mode en ligne, rien d'officiel : selon Kotaku (9 décembre, sources anonymes), il n'est pas prêt et n'arriverait pas avant l'été 2027, peut-être sous forme de bêta. Aucune version PC n'est annoncée. Pour rappel, GTA VI a été élu jeu de l'année aux Game Awards du 10 décembre (8 prix), et la bande originale de Justice est sortie le 11.",
+  "text": "Au 28 décembre, la version 01.003.001 du 8 décembre reste la dernière : trois semaines sans patch, une pause inhabituelle après le rythme d'un correctif par semaine, sans doute liée aux fêtes. Rockstar n'a donné ni date ni notes pour le prochain, que les joueurs appellent déjà 1.004. Un dataminer a repéré dans les fichiers une option « Réduire le vignettage », présente mais pas encore activée. Pas d'événement de Noël officiel ni de neige à Leonida : les décorations trouvées dans le jeu sont permanentes. Ni le mode en ligne ni la version PC n'ont de date.",
   "sources": [
-   "https://vicecitypedia.com/en/help/updates/",
-   "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker",
+   "https://gtaplaybook.com/gta6/answers/patch-notes/",
+   "https://gamerant.com/gta-6-update-patch-notes-december-8-2026/",
+   "https://www.vice.com/en/article/gta-6-christmas-easter-eggs-locations/",
    "https://outsidergaming.com/gta-6-online-release-date/",
-   "https://insider-gaming.com/gta-6-online-reportedly-wont-release-until-at-least-summer-2027/",
-   "https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/",
-   "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI:_Original_Score"
+   "https://gtabest.com/news/is-gta-6-coming-to-pc"
   ]
  },
  "updates": [

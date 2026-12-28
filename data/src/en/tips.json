@@ -336,6 +336,19 @@
      ],
      "_k": "Méthode relayée depuis le 9 décembre : payer une course de drones Top Fun, rendre hostile le figurant à la tablette, ouvrir la portière de la camionnette et lancer la course au moment où il vous pousse. Si l'animation est interrompue, la police ne vous remarque plus, mais le téléphone et les repères de mission cessent de fonctionner ; une réparation payée à une station-service rétablit tout.",
      "added": "2026-12-14"
+    },
+    {
+     "title": "The ladder glitch, doable solo (viral)",
+     "text": "Fill a stash bag, stand to the left of a ladder, drop the bag from the wheel (L1 or LB, Items tab, hold Circle or B), then turn your back to the ladder and pick it up (Triangle or Y). As soon as the bag goes over the shoulder, turn to face the ladder: the character climbs and the contents double. A variant on the roof of Yasmani's shop, in Little Cuba, has been going around since December 28 (Yasmani must be unlocked, Chapter 3).",
+     "why": "Tested by Vice, which says it passed $450,000 in two minutes. Above about $300,000, the bag drops back to around $180,000. Use a separate save: the next patch will most likely fix it.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://www.vice.com/en/article/gta-6-new-money-glitch-ladder/",
+      "https://www.vice.com/en/article/gta-6-money-glitch-yasmani-roof/"
+     ],
+     "_k": "Remplissez un sac de butin, placez-vous à gauche d'une échelle, lâchez le sac depuis la roue (L1 ou LB, onglet Objets, maintenir Rond ou B), puis tournez le dos à l'échelle et ramassez-le (Triangle ou Y). Dès que le sac passe sur l'épaule, tournez-vous vers l'échelle : le personnage grimpe et le contenu double. Une variante sur le toit de la boutique de Yasmani, à Little Cuba, circule depuis le 28 décembre (Yasmani doit être débloqué, chapitre 3).",
+     "added": "2026-12-28"
     }
    ]
   },
@@ -1040,6 +1053,18 @@
      ],
      "_k": "Garez deux voitures volées sans traceur sur les places de la maison. Volez deux fourgons à 10 places, enregistrez l'un à Jason et l'autre à Lucia, séparez les personnages et placez chacun près de son fourgon. Changez de personnage plusieurs fois (une dizaine dans le test de Game Rant) jusqu'à ce qu'un fourgon soit remplacé par une des voitures : elle garde 10 places de coffre, même une supercar.",
      "added": "2026-12-18"
+    },
+    {
+     "title": "Keeping and customizing the tank (glitch)",
+     "text": "Once you have the tank from President Russo's bunker quests, play the Chapter 2 mission where you bring a vehicle to Moses. With another SUV, push a pile of tires under the Watkins Auto Parts shutter so it stays open, then drive in with the tank: Moses registers it, and you can then customize it and take it out like a car.",
+     "why": "Picked up by Kotaku from a viral video, not tested by the outlet. Save before the mission: a patch could remove it.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://kotaku.com/newly-discovered-gta-6-glitch-lets-you-keep-and-customize-the-tank-2001011124"
+     ],
+     "_k": "Une fois le char obtenu par les quêtes des bunkers du président Russo, jouez la mission du chapitre 2 où l'on amène un véhicule à Moses. Avec un autre SUV, poussez une pile de pneus sous le rideau du garage Watkins Auto Parts pour qu'il reste ouvert, puis entrez avec le char : Moses l'enregistre, et on peut ensuite le personnaliser et le ressortir comme une voiture.",
+     "added": "2026-12-28"
     }
    ]
   },
@@ -1994,6 +2019,18 @@
      ],
      "_k": "Au début de cette mission, le jeu demande de s'habiller, mais chez certains joueurs la garde-robe ne propose que « Quitter » et l'histoire est bloquée. Le patch du 30 novembre ne corrige pas ce bug, et redémarrer, recharger un checkpoint ou réinstaller n'y change rien. Les joueurs touchés ont souvent acheté beaucoup de vêtements, sans que la cause soit confirmée ; une seule personne dit s'en être sortie en changeant de personnage.",
      "added": "2026-12-05"
+    },
+    {
+     "title": "What the December 8 patch didn't fix",
+     "text": "Still reported at the end of December: weather stuck on sunny for some, Ultimate Edition outfits disappearing, upgrades on registered cars reverting to stock (often after a Scooter Bros delivery), body armor shown as \"Owned\", the BOB RU plate on every car, and error CE-108255-1 on PS5. Raul's call may never come after Photo Shoot or Heavy Lifting: finish the pending jewelry sale at Yasmani's with the character who did the job, then wait as Lucia.",
+     "why": "No need to restart a playthrough for these bugs: most are cosmetic, and Raul's call has a workaround.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gtaplaybook.com/gta6/answers/known-bugs/"
+     ],
+     "_k": "Toujours signalés fin décembre : météo bloquée au beau temps pour certains, tenues de l'Édition Ultime qui disparaissent, améliorations de voitures enregistrées qui reviennent d'origine (souvent après une livraison Scooter Bros), gilet affiché « Possédé », plaque BOB RU sur toutes les voitures, et l'erreur CE-108255-1 sur PS5. L'appel de Raul peut ne jamais arriver après Photo Shoot ou Heavy Lifting : terminez la vente de bijoux en cours chez Yasmani avec le personnage qui a fait le coup, puis attendez avec Lucia.",
+     "added": "2026-12-28"
     }
    ]
   },

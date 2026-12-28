@@ -2047,6 +2047,36 @@
    ],
    "_k": "Le cargo Platypus IV et l'indice Liberty City",
    "added": "2026-12-18"
+  },
+  {
+   "name": "The Key Lento Christmas house and the Rudolph speedboat",
+   "category": "funny-detail",
+   "region": "Key Lento (Sunset Drive)",
+   "howToFind": "From the Key Lento Fleeca Bank, head west to the waterfront: on Sunset Drive, a red-and-white stilt house has Santa and his reindeer on the roof, snowmen and lit-up candy canes. A poodle with green-dyed paws guards the yard, and a red-nosed Nagasaki \"Rudolph\" speedboat waits on its trailer.",
+   "conditions": "Decorated all year round, best at night. The speedboat can be stolen with a vehicle that has a tow hitch; it has an alarm but no tracker.",
+   "reward": "The house and the poodle are added to WAiNK; the speedboat can be kept.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.vice.com/en/article/gta-6-christmas-easter-eggs-locations/",
+    "https://www.keengamer.com/articles/guides/gta-6-how-to-find-the-christmas-house-easter-egg/",
+    "https://playfront.de/en/gta-6-hat-endlich-sein-weihnachts-easter-egg-inklusive-klau-und-fahrbarem-rentier-speedboot/"
+   ],
+   "_k": "La maison de Noël de Key Lento et le hors-bord Rudolph",
+   "added": "2026-12-28"
+  },
+  {
+   "name": "The other Christmas surprises (Dubsta, lure, container)",
+   "category": "secret-reward",
+   "region": "North Leonard County, South Ambrosia and Waning Sands",
+   "howToFind": "At One-Eyed Willie's Auto Shop, north of Lake Leonida: the $995 \"Mystery Paint Job\" (Cosmetics, Willie's Creations) dresses the Benefactor Dubsta as Santa. In the garage of the Anti-Sugar Residence, in South Ambrosia: a candy-cane fishing lure on the workbench. Behind Evergreen Mall in Waning Sands: a Christmas SCOOP container with a few stacks of cash.",
+   "conditions": "The paint job is Ultimate Edition only; the container needs the Chapter 3 tool.",
+   "reward": "A Christmas livery, a lure and a little cash.",
+   "status": "rumor",
+   "sources": [
+    "https://www.vice.com/en/article/gta-6-christmas-easter-eggs-locations/"
+   ],
+   "_k": "Les autres surprises de Noël (Dubsta, leurre, conteneur)",
+   "added": "2026-12-28"
   }
  ]
 }

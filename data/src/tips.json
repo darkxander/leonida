@@ -310,6 +310,18 @@
       "https://stealthygaming.com/gta-6-money-glitch/"
      ],
      "added": "2026-12-14"
+    },
+    {
+     "title": "Le glitch de l'échelle, faisable en solo (viral)",
+     "text": "Remplissez un sac de butin, placez-vous à gauche d'une échelle, lâchez le sac depuis la roue (L1 ou LB, onglet Objets, maintenir Rond ou B), puis tournez le dos à l'échelle et ramassez-le (Triangle ou Y). Dès que le sac passe sur l'épaule, tournez-vous vers l'échelle : le personnage grimpe et le contenu double. Une variante sur le toit de la boutique de Yasmani, à Little Cuba, circule depuis le 28 décembre (Yasmani doit être débloqué, chapitre 3).",
+     "why": "Testé par Vice, qui dit avoir dépassé 450 000 $ en deux minutes. Au-delà d'environ 300 000 $, le sac retombe vers 180 000 $. À faire sur une sauvegarde séparée : le prochain patch le corrigera sûrement.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://www.vice.com/en/article/gta-6-new-money-glitch-ladder/",
+      "https://www.vice.com/en/article/gta-6-money-glitch-yasmani-roof/"
+     ],
+     "added": "2026-12-28"
     }
    ]
   },
@@ -958,6 +970,17 @@
       "https://comicbook.com/gaming/feature/gta-6-trunk-storage-glitch-gives-any-car-10-slots/"
      ],
      "added": "2026-12-18"
+    },
+    {
+     "title": "Garder et personnaliser le char (glitch)",
+     "text": "Une fois le char obtenu par les quêtes des bunkers du président Russo, jouez la mission du chapitre 2 où l'on amène un véhicule à Moses. Avec un autre SUV, poussez une pile de pneus sous le rideau du garage Watkins Auto Parts pour qu'il reste ouvert, puis entrez avec le char : Moses l'enregistre, et on peut ensuite le personnaliser et le ressortir comme une voiture.",
+     "why": "Repris d'une vidéo virale par Kotaku, sans test de la rédaction. Sauvegardez avant la mission : un patch pourrait le supprimer.",
+     "platform": "press",
+     "confidence": "viral-unverified",
+     "sources": [
+      "https://kotaku.com/newly-discovered-gta-6-glitch-lets-you-keep-and-customize-the-tank-2001011124"
+     ],
+     "added": "2026-12-28"
     }
    ]
   },
@@ -1836,6 +1859,17 @@
       "https://gta6bugs.com/news/gta-6-chapter-5-wardrobe-softlock-players-who-bought-lots-of-clothes"
      ],
      "added": "2026-12-05"
+    },
+    {
+     "title": "Ce que le patch du 8 décembre n'a pas corrigé",
+     "text": "Toujours signalés fin décembre : météo bloquée au beau temps pour certains, tenues de l'Édition Ultime qui disparaissent, améliorations de voitures enregistrées qui reviennent d'origine (souvent après une livraison Scooter Bros), gilet affiché « Possédé », plaque BOB RU sur toutes les voitures, et l'erreur CE-108255-1 sur PS5. L'appel de Raul peut ne jamais arriver après Photo Shoot ou Heavy Lifting : terminez la vente de bijoux en cours chez Yasmani avec le personnage qui a fait le coup, puis attendez avec Lucia.",
+     "why": "Inutile de recommencer une partie pour ces bugs : la plupart sont cosmétiques, et l'appel de Raul a une parade.",
+     "platform": "press",
+     "confidence": "single",
+     "sources": [
+      "https://gtaplaybook.com/gta6/answers/known-bugs/"
+     ],
+     "added": "2026-12-28"
     }
    ]
   },

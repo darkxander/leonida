@@ -1934,6 +1934,34 @@
     "https://www.comingsoon.net/games/news/2242930-gta-6-liberty-city-clue-gta-4-comeback"
    ],
    "added": "2026-12-18"
+  },
+  {
+   "name": "La maison de Noël de Key Lento et le hors-bord Rudolph",
+   "category": "funny-detail",
+   "region": "Key Lento (Sunset Drive)",
+   "howToFind": "Depuis la Fleeca Bank de Key Lento, partez vers l'ouest jusqu'au bord de l'eau : sur Sunset Drive, une maison sur pilotis rouge et blanche a un Père Noël et ses rennes sur le toit, des bonhommes de neige et des sucres d'orge lumineux. Un caniche aux pattes teintes en vert garde le jardin, et un hors-bord Nagasaki « Rudolph » au nez rouge attend sur sa remorque.",
+   "conditions": "Décorée toute l'année, plus belle de nuit. Le hors-bord se vole avec un véhicule équipé d'un attelage ; il a une alarme mais pas de traceur.",
+   "reward": "La maison et le caniche s'ajoutent à WAiNK ; le hors-bord peut se garder.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.vice.com/en/article/gta-6-christmas-easter-eggs-locations/",
+    "https://www.keengamer.com/articles/guides/gta-6-how-to-find-the-christmas-house-easter-egg/",
+    "https://playfront.de/en/gta-6-hat-endlich-sein-weihnachts-easter-egg-inklusive-klau-und-fahrbarem-rentier-speedboot/"
+   ],
+   "added": "2026-12-28"
+  },
+  {
+   "name": "Les autres surprises de Noël (Dubsta, leurre, conteneur)",
+   "category": "secret-reward",
+   "region": "North Leonard County, South Ambrosia et Waning Sands",
+   "howToFind": "Chez One-Eyed Willie's Auto Shop, au nord du lac Leonida : la « Mystery Paint Job » à 995 $ (Cosmétiques, Willie's Creations) habille le Benefactor Dubsta en Père Noël. Dans le garage de l'Anti-Sugar Residence, à South Ambrosia : un leurre de pêche en sucre d'orge sur l'établi. Derrière l'Evergreen Mall de Waning Sands : un conteneur SCOOP de Noël avec quelques liasses de billets.",
+   "conditions": "La peinture est réservée à l'Édition Ultime ; le conteneur demande l'outil du chapitre 3.",
+   "reward": "Une livrée de Noël, un leurre et un peu d'argent.",
+   "status": "rumor",
+   "sources": [
+    "https://www.vice.com/en/article/gta-6-christmas-easter-eggs-locations/"
+   ],
+   "added": "2026-12-28"
   }
  ]
 }
